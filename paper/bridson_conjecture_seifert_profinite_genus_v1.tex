@@ -1,0 +1,1151 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Bridson's Conjecture Proven, Settling When Finite Quotients Identify Seifert 3-Manifold Groups},
+  pdfauthor={Dave Goel}
+}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Bridson's Conjecture and Seifert 3-Manifold Groups]{Bridson's Conjecture Proven, Settling When Finite Quotients Identify Seifert 3-Manifold Groups}
+\author{Dave Goel}
+\subjclass[2020]{Primary 20E18, 20E26; Secondary 20H10, 57K30}
+\keywords{Profinite rigidity, Bridson's conjecture, Fuchsian groups, Seifert 3-manifolds, profinite genus, Grothendieck embeddings, Stallings--Bieri groups}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25439878}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that every continuous epimorphism from the profinite completion of a finitely generated group onto the profinite completion of a non-elementary finitely generated Fuchsian group with topologically finitely generated kernel comes from a discrete epimorphism up to an automorphism of the target completion, and the discrete kernel is dense in the profinite kernel. As applications, we prove Bridson's conjecture on finite direct products of free groups and resolve the embedding question of Bridson, Reid and Spitler: every finitely generated residually finite group with the same finite quotients as a finite product of non-elementary finitely generated Fuchsian groups and a finitely generated free abelian group embeds in that product inducing an isomorphism of profinite completions, and under rational $\mathrm{FP}_2$ the embedding is onto (and likewise for a family of subdirect products including the Stallings--Bieri groups). We also classify all finitely generated residually finite groups with the same finite quotients as the fundamental group of any compact orientable Seifert three-manifold. For nonempty boundary the group is determined uniquely; for closed manifolds, ambiguity occurs only when the base is hyperbolic and the Euler number vanishes, governed by a single common unit acting on the exceptional fibre residues. Over nonorientable bases this yields nonisomorphic pairs with finite abelianization that do not fibre over the circle, correcting the periodic surface-bundle description of Wilkes, and realizes every positive integer as the size of the absolute profinite genus of a Seifert rational homology three-sphere.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 05:45 UTC} --- v1 (Zenodo / DataCite DOI \& GitHub): Registered \href{https://doi.org/10.5281/zenodo.25439878}{doi:10.5281/zenodo.25439878} (latest version at \href{https://doi.org/10.5281/zenodo.25439877}{doi:10.5281/zenodo.25439877}); GitHub (tag \texttt{v1}):\\ \url{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction}
+
+A list of finite quotients can determine an infinite group even
+when the list for its direct square leaves infinitely many possibilities.
+Nonabelian free groups provide such an example
+\cite[Theorem A]{GoelFree}, \cite[Theorem 4.3]{Bridson}.
+We show that in the square all the possibilities occur as
+subgroups inducing isomorphisms of completions, and that only the
+square itself is finitely presented. The underlying principle is a
+way to recover individual discrete quotients inside a profinite diagram.
+
+For a finitely generated group $G$, write $\widehat G$ for its
+profinite completion. Its \emph{absolute profinite genus} consists
+of the isomorphism classes of finitely generated residually finite
+groups with the same finite quotients. Equivalently their completions
+are isomorphic. Indeed, if every finite quotient of one group is a
+quotient of the other, compactness applied to the finite sets of
+epimorphisms onto these quotients gives a continuous surjection of
+completions in the reverse direction. Compatibility for finitely many
+quotients follows by taking their common refinement. A surjective
+endomorphism of a finitely generated profinite group is injective,
+since preimage permutes the finite set of open normal subgroups of
+each index. This proves the equivalence.
+
+\paragraph{The main result.}
+Let $P$ have an open subgroup isomorphic to the completion of
+a nonabelian free group of finite rank or of a closed orientable
+surface group of genus at least two. If an epimorphism
+$\widehat G\to P$ has topologically finitely generated kernel, the
+image of $G$ in $P$ carries its full profinite topology
+(Theorem~\ref{thm:kernel-density}). In particular, individual
+recognition results for discrete subgroups of
+$\mathrm{PSL}_2(\mathbb R)$
+\cite{GoelFree,GoelSurf,GoelCoc,GoelNonCoc}
+recover a discrete Fuchsian quotient
+(Corollary~\ref{cor:fuchsian-recovery}).
+The group $G$ need only be finitely generated.
+No particular identification of a completed Fuchsian group with itself
+is required to preserve its discrete subgroup.
+
+Both restrictions on the profinite map matter. Choose
+$\lambda\in\widehat{\mathbb Z}$ with irrational $2$-adic component.
+The map $(x,y)\mapsto x+\lambda y$ from
+$\widehat{\mathbb Z}^{\,2}$ to $\widehat{\mathbb Z}$ has procyclic
+kernel meeting $\mathbb Z^2$ trivially. For an example with nonabelian
+target, send a free basis of $F_3$ to $x,y,x^\lambda$ in
+$\widehat F_2$ for a basis $x,y$ of $F_2$. The discrete image has
+abelianization of rank three, as seen by projecting into
+$\widehat{\mathbb Z}^{\,2}$. Its completion cannot be $\widehat F_2$.
+In this example the completed map must have kernel that is not
+topologically finitely generated.
+
+\paragraph{Applications.}
+Bridson's conjecture \cite[Conjecture 4.4]{Bridson} concerns two
+free factors. Fruchter and Morales \cite[Theorem F]{FM} proved
+rigidity of products of free and surface groups among finitely
+presented residually free groups. Hughes, Llosa Isenrich, Py, Stover
+and Vidussi \cite[Theorems A--C]{Kahler} recovered products and
+orbifold quotients in the K\"ahler setting.
+Bridson, Reid and Spitler \cite[Theorem 1.1 and p.~2]{BRS} obtained
+the embedding and rigidity conclusions for squares of certain Seifert
+groups and proposed the free group case. Theorem~\ref{thm:products}
+and Corollary~\ref{cor:bridson} give the conclusions for products
+with arbitrary numbers of non-elementary Fuchsian and infinite cyclic
+factors, keeping the distinction between existence of an embedding
+inducing an isomorphism on completions and realizing a prescribed
+profinite identification without automorphisms of the target factors.
+Theorem~\ref{thm:stallings} treats kernels of sums of
+epimorphisms from free groups to a common free abelian group.
+
+For Seifert manifolds we remove the assumption that the competing
+group comes from a manifold. In the closed case we give the exact
+list in Theorem~\ref{thm:closed-genus}. The distinction between
+orientability of the total space and of the base is essential.
+The pair in Proposition~\ref{prop:nonorientable-example} has finite
+abelianizations and therefore cannot arise from bundles over the
+circle. Corollary~\ref{cor:prescribed} gives any prescribed positive
+finite genus. Theorem~\ref{thm:boundary} gives rigidity when the
+boundary is nonempty.
+
+\paragraph{Idea of the proof.}
+The extra kernel of the completion of a dense subgroup need not
+be visible in its discrete presentation. We count representations
+over finite fields of characteristic two on large covers. The cost
+of prescribing a map on the extra kernel stays bounded in the
+exponent of the field size, while a nontrivial restriction imposes
+a centralizer condition on each new generator. Consequently there
+is a unique component of maximal dimension. Comparing completed
+local rings at just two points on it proves injectivity into a
+specified pro-$2$ quotient. Two towers of covers can now be made
+to have the same intersection. A finite presentation preserving
+one mod-two Betti number suffices to compare them, even when the
+original group is infinitely presented.
+
+\section{Recovering discrete quotients}\label{sec:recovery}
+
+Write $P^{(2)}$ for the maximal pro-$2$ quotient of a profinite group $P$.
+All maps of profinite groups are continuous.
+For a group $B$ and field $k$, put $b_1(B;k)=\dim_k H_1(B;k)$.
+
+\begin{theorem}[Kernel density]\label{thm:kernel-density}
+Let $G$ be a finitely generated group and $f:\widehat G\twoheadrightarrow P$
+an epimorphism with topologically finitely generated kernel.
+Suppose $P$ has an open subgroup isomorphic to the profinite completion
+of a nonabelian free group of finite rank or of a closed orientable
+surface group of genus at least two.
+Then the kernel of $G\to P$ has dense image in $\ker f$.
+Equivalently, for the actual image $A$ of $G$ in $P$, the natural map
+$\widehat A\to P$ is an isomorphism.
+\end{theorem}
+
+Indeed, the completion of a quotient is the quotient of the completion
+by the closure of the image of the kernel, by the universal property.
+Thus we have an exact sequence
+\[
+  1\longrightarrow C\longrightarrow\widehat A
+    \xrightarrow{\pi} P\longrightarrow 1,
+\]
+where $C$ is a continuous quotient of $\ker f$.
+We will prove $C=1$.
+For every open subgroup $P_0$ of $P$, the completion of
+$A_0=A\cap P_0$ is $\pi^{-1}(P_0)$, with the same kernel $C$.
+Here and below we use that a finite-index subgroup inherits the
+full profinite topology, by taking normal cores.
+We may therefore replace $P$ by the open subgroup in the theorem,
+and $A$ by its intersection with that subgroup.
+
+Set $\delta=0$ in the free case and $\delta=1$ in the surface case.
+Let $r$ be the rank of the abelianization of the corresponding discrete
+model. Each open $P_0\le P$ has a model of the same kind, obtained by
+passing to a finite cover. Its rank $r_0$ satisfies
+\[
+   r_0-1-\delta=[P:P_0](r-1-\delta)
+\]
+by Euler characteristic. In particular $r-1-\delta>0$.
+In addition, $\dim_{\mathbb F_2}\operatorname{Hom}_{\rm cont}
+(P_0,\mathbb F_2)=r_0$.
+
+\subsection{Detecting the image at one prime}
+
+We adapt the use of representation schemes in
+Jaikin-Zapirain~\cite[\S 2]{JZ}.
+Here $C$ may contribute extra components. Passing to a large cover
+will isolate a single component of maximal dimension.
+
+\begin{lemma}\label{lem:pro-two-detection}
+For $P$ itself the completion of one of the free or surface models
+above, the given map $A\hookrightarrow P\to P^{(2)}$ is injective.
+\end{lemma}
+
+\begin{proof}
+Suppose it kills $h\ne 1$. A finite quotient of $P$ detects $h$.
+Via permutation matrices (which have determinant $1$ over $\mathbb F_2$)
+and padding with trivial coordinates, embed
+this quotient in $\mathrm{SL}_n(\mathbb F_2)$ for a power of two $n\ge 2$.
+Put $m=n^2-1$ and let $d$ be a number of topological generators of $C$.
+Choose an open normal subgroup $P_0\le P$ of $2$-power index with
+\[
+                      r_0>(d+1)m+2.
+\]
+Such subgroups exist by cyclic covers. We have $h\in A_0$ and $h$ dies in
+$P_0^{(2)}$, since the core in $P$ of an open normal subgroup of $2$-power
+index in $P_0$ again has $2$-power index. The chosen representation still
+detects $h$ on restriction to $P_0$.
+
+Let $Y$ be the affine scheme of representations of $A_0$ into
+$\mathrm{SL}_n$ over $\mathbb F_2$. It is of finite type since $A_0$
+is finitely generated, even if there are infinitely many relators.
+Write $D=(r_0-\delta)m$. We claim that
+\begin{equation}\label{eq:top-count}
+           \#Y(\mathbb F_q)=(1+o(1))q^D
+             \qquad(q=2^a,\ a\to\infty).
+\end{equation}
+These points correspond to representations of $\widehat A_0$ in
+$J=\mathrm{SL}_n(\mathbb F_q)$, since $J$ is finite.
+We have $|J|=(1+o(1))q^m$.
+
+First count those factoring through $P_0$. In the free case there are
+$|J|^{r_0}$. For a surface, $r_0$ is twice the genus and hence even,
+and the product-of-commutators formula gives
+\[
+                 |J|^{r_0-1}
+                 \sum_{\chi\in\operatorname{Irr}_{\mathbb C}(J)}
+                 \chi(1)^{2-r_0}.
+\]
+Indeed, by Schur orthogonality a commutator of independent uniform
+elements acts on average by the scalar $\chi(1)^{-2}$ in the irreducible
+representation of character $\chi$. Take the product of $r_0/2$ independent
+commutators and use the regular character to test for the identity.
+Each nontrivial irreducible representation has dimension at least $q-1$.
+Its restriction to the elementary subgroup
+$\{I+xE_{12}:x\in\mathbb F_q\}$ contains a nontrivial character
+since conjugates of the subgroup generate $J$.
+The diagonal matrices with entries $t,t^{-1},1,\ldots,1$ act on the
+parameter by all nonzero squares, hence by all of $\mathbb F_q^\times$.
+This action is transitive on nontrivial additive characters, so all
+$q-1$ occur. Thus the nontrivial terms sum to at most
+$|J|(q-1)^{2-r_0}=o(1)$.
+
+There are at most $|J|^d$ restrictions to $C$.
+For a fixed nontrivial restriction, the image of each of $r_0$ fixed
+lifts of generators of $P_0$ is constrained to a single coset of the
+centralizer of the image of $C$, if an extension exists. Indeed its
+conjugation on this image is prescribed by the lift's action on $C$.
+Together with the restriction these choices determine the representation.
+As $n$ is a power of two, $J$ has trivial center.
+The commutant in the matrix algebra of a nonscalar element has dimension
+at most $n^2-1$. On this subspace $\det-1$ is a nonzero polynomial of
+degree at most $n$, as seen at zero. Its zero count is $O_n(q^{m-1})$,
+by the elementary polynomial bound obtained by induction on the number
+of variables. Hence representations nontrivial on $C$ contribute at most
+\[
+                  O\big(q^{dm+(m-1)r_0}\big)=o(q^D).
+\]
+This proves \eqref{eq:top-count}. Applying the Lang--Weil estimate~\cite{LW}
+in its affine form~\cite[Theorem 9.0.3]{TaoLW} to the
+reduced geometric components along extension degrees divisible by a
+common field-of-definition degree, we obtain dimension $D$ and exactly
+one geometric component of dimension $D$. Indeed, intersections of
+distinct top components have smaller dimension.
+
+Consider the two representations of $P_0$ over $\mathbb F_2$ given
+by the trivial representation and the one detecting $h$. For either
+one let $y\in Y(\mathbb F_2)$ denote its restriction to $A_0$ and
+let $R$ be the completed local ring of the representation scheme
+of the discrete model of $P_0$ at the corresponding point.
+We claim there is a continuous surjection
+\[
+                      \widehat{\mathcal O}_{Y,y}\twoheadrightarrow R.
+\]
+Indeed, modulo every power of the maximal ideal of $R$, the
+tautological representation of the model takes values in a finite
+group. It therefore extends uniquely to $P_0$. Passing to the limit
+and restricting to $A_0$ gives the displayed local homomorphism.
+Its image is closed since the source is an inverse limit of finite
+rings and hence compact. The image contains the matrix entries
+of the representation on $A_0$, hence by density those on all of
+$P_0$. In particular it contains the entries on the model generators.
+These entries topologically generate $R$ over $\mathbb F_2$, since
+their differences from their residue values generate its maximal
+ideal. This proves surjectivity.
+
+The dimension of $R$ is at least $D$. Indeed $\mathrm{SL}_n^{r_0}$
+is smooth of dimension $r_0m$. The single surface relation, when
+present, pulls back the ideal of the identity in $\mathrm{SL}_n$,
+locally generated by $m$ parameters. Smoothness here holds also in
+characteristic two, since the differential of the determinant at the
+identity is the trace and takes value one on $E_{11}$. Now apply the
+height theorem and invariance of local dimension under completion.
+
+At the trivial point the extended representation into
+$\mathrm{SL}_n(R)$ lands in a pro-$2$ group by the maximal ideal
+filtration. It therefore kills $h$, so the surjection factors through
+the completed local ring of the closed locus $h=1$ in $Y$. This locus
+has dimension at least $D$ at the trivial point. It must contain the
+unique geometric component of dimension $D$. Yet the same construction
+at the detecting point shows that $Y$ has local dimension at least
+$D$ there, placing that point on this very component, a contradiction.
+\end{proof}
+
+\subsection{Comparing two towers of covers}
+
+We use the following form of the matrix approximation argument.
+Both towers will be built from a single finite presentation chosen
+to preserve one prescribed Betti number.
+
+\begin{lemma}\label{lem:compare-towers}
+Let $J$ be finitely presented. For descending sequences of finite-index
+normal subgroups $J_i$ of $J$, the limit
+\[
+                  \lim_i \frac{b_1(J_i;\mathbb Q)}{[J:J_i]}
+\]
+exists and depends only on their intersection for fixed $J$.
+\end{lemma}
+
+\begin{proof}
+Use the two cellular boundary matrices of the universal cover of
+a finite presentation complex of $J$. The matrices over $\mathbb ZJ$
+induce the matrices for the corresponding finite covers on replacing
+each group element by its regular action on $J/J_i$.
+For either matrix $M$ write $M_i$ for its induced matrix and
+$T_i=M_i^*M_i$. Normalize traces by $[J:J_i]$.
+The normalized trace of each fixed power of $T_i$ is eventually
+the sum of the identity coefficients on the diagonal of the same
+power of $M^*M$ over $J/(\bigcap_i J_i)$. This follows from finite
+support and normality.
+
+All spectra are in a fixed interval $[0,L]$, $L>1$, by the triangle
+inequality for the finitely many permutation operators in the matrix.
+Thus integrals of continuous functions against the normalized counting
+measures converge by polynomial approximation, with limits determined
+by the intersection. The product of the nonzero eigenvalues of $T_i$
+is at least one, by the characteristic polynomial over $\mathbb Z$.
+If $M$ has $s$ columns, the normalized mass in $(0,\varepsilon]$,
+$0<\varepsilon<1$, is therefore at most
+$s\log L/\log(1/\varepsilon)$. A continuous cutoff equal to one at
+zero and decreasing linearly to zero at $\varepsilon$ now gives the
+same conclusion for the mass at zero. This is the normalized nullity
+of $M_i$. The result follows by subtracting the two normalized ranks
+from the number of one-cells downstairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kernel-density}]
+Suppose $C\ne 1$. Take an open normal subgroup $U$ of $\widehat A$
+with $e=[C:C\cap U]>1$. Choose an open subgroup $P_0\le \pi(U)$
+of sufficiently large index in $P$, set $A_0=A\cap P_0$, and
+put $B=A_0\cap U$, using the natural embedding $A\hookrightarrow\widehat A$.
+The latter exists since $A$ is a subgroup of $P$ and residually finite.
+Set $V=\pi^{-1}(P_0)$ and $W=U\cap V$. Since $\pi(W)=P_0$,
+we have $V=CW$ and $[V:W]=[C:C\cap U]=e$.
+The completions of $A_0$ and $B$ are $V$ and $W$, respectively.
+Thus $B$ is normal of index $e$ in $A_0$ and is dense in $P_0$.
+Restricting continuous homomorphisms $W\to\mathbb F_2$ to $C\cap U$ gives
+\[
+ b_1(B;\mathbb F_2)\le r_0+
+ \dim_{\mathbb F_2}\operatorname{Hom}_{\rm cont}(C\cap U,\mathbb F_2).
+\]
+The second term is fixed and finite by the open subgroup property for
+topological finite generation. We choose $P_0$ so that, with
+$c_0=r_0-1-\delta$,
+\begin{equation}\label{eq:gap-two}
+               b_1(B;\mathbb F_2)-1<e c_0.
+\end{equation}
+
+Apply Lemma~\ref{lem:pro-two-detection} afresh to
+$A_0\hookrightarrow P_0$, since $[P:P_0]$ need not be a power of two.
+Pull back along $A_0\to P_0^{(2)}$ a
+descending chain of open normal subgroups of trivial intersection in
+$P_0^{(2)}$ to get $A_i\triangleleft A_0$, $i\ge1$.
+Such a chain exists by finite generation.
+Their intersection is trivial and the indices $s_i=[A_0:A_i]$
+tend to infinity. Since $B$ is dense in $P_0$,
+$[B:B\cap A_i]=s_i$. Each $A_i$ is dense in the corresponding open
+subgroup of $P_0$, whose profinite abelianization is free profinite
+abelian of rank $1+\delta+c_0s_i$. Consequently
+\[
+                        b_1(A_i;\mathbb Q)\ge 1+\delta+c_0s_i.
+\]
+Indeed the completion of $A_i$ surjects onto that open subgroup and
+the rank of a finitely generated abelian group can be read from the
+torsion-free rank of its pro-$2$ completion.
+
+Choose a finitely presented group $J$ surjecting onto $A_0$ so that
+the inverse image $B'$ of $B$ satisfies
+$b_1(B';\mathbb F_2)=b_1(B;\mathbb F_2)$.
+For this, start with a free group of finite rank mapping onto $A_0$.
+The inverse image of $B$ is finitely generated. In its mod-two
+abelianization, the image of the kernel of the free presentation is
+spanned by the images of finitely many elements of that kernel.
+Quotient the free group by the normal closure of these elements.
+This closure is contained in the kernel and still gives its full
+image in the mod-two abelianization, as required.
+
+Let $J_i$ be the preimage of $A_i$ in $J$.
+The two sequences $J_i$ and $J_i\cap B'$ consist of finite-index
+normal subgroups of $J$ and have common intersection $\ker(J\to A_0)$.
+Their indices in $J$ are $s_i$ and $e s_i$.
+The first normalized rational Betti number has limit at least $c_0$,
+by surjection of $J_i$ onto $A_i$. On the other hand, $J_i\cap B'$
+is normal of $2$-power index $s_i$ in $B'$. Hence
+\[
+ b_1(J_i\cap B';\mathbb Q)
+ \le b_1(J_i\cap B';\mathbb F_2)
+ \le 1+s_i\big(b_1(B';\mathbb F_2)-1\big).
+\]
+For the last inequality, the subgroup inherits the full pro-$2$
+topology by the core argument. Its pro-$2$ completion is an open
+subgroup of index $s_i$ in that of $B'$. Apply Schreier's bound
+to a dense subgroup on a minimal topological generating set, whose
+size is the mod-two first Betti number by the Frattini criterion.
+After division by $e s_i$ the limiting upper bound is strictly less
+than $c_0$ by \eqref{eq:gap-two}. This contradicts
+Lemma~\ref{lem:compare-towers}.
+\end{proof}
+
+\subsection{Fuchsian quotients}
+
+\begin{corollary}\label{cor:fuchsian-recovery}
+Let $\Gamma$ be a non-elementary finitely generated Fuchsian group,
+and let $G$ be finitely generated. For every continuous epimorphism
+$f:\widehat G\to\widehat\Gamma$ with topologically finitely generated
+kernel, there are an epimorphism $u:G\to\Gamma$ and a continuous
+automorphism $\alpha$ of $\widehat\Gamma$ such that
+$f=\alpha\circ\widehat u$ and $\overline{\ker u}=\ker f$.
+Here closure is taken after mapping into $\widehat G$.
+\end{corollary}
+
+\begin{proof}
+A cocompact Fuchsian group has a finite-index closed orientable
+hyperbolic surface subgroup, by passage to a torsion-free subgroup
+of finite index. A finitely generated non-cocompact Fuchsian group is
+virtually free, with a finite-index free subgroup of rank at least
+two in the non-elementary case. Thus Theorem~\ref{thm:kernel-density}
+identifies the completion of the image $A$ with $\widehat\Gamma$ via
+the given map. This image is finitely generated and residually finite.
+By the individual recognition theorems
+\cite[Theorem 1.1]{GoelCoc} and \cite[Corollary B]{GoelNonCoc},
+respectively, there exists an abstract isomorphism $v:A\to\Gamma$.
+Compose the given map to $A$ with $v$ to obtain $u$.
+The isomorphism $\widehat A\to\widehat\Gamma$ coming from inclusion
+composed with $\widehat v^{-1}$ gives $\alpha$.
+\end{proof}
+
+\section{Products and their profinite genus}\label{sec:products}
+
+An embedding is called a \emph{Grothendieck embedding} here if it induces
+an isomorphism of profinite completions. It may be surjective.
+Recall that a group is of type $\mathrm{FP}_2(\mathbb Q)$ if the trivial
+module has a projective resolution over its rational group ring with
+finitely generated terms through degree two. A finite presentation
+suffices, by using the universal cover of the presentation complex
+through degree two.
+
+\begin{theorem}\label{thm:products}
+Let $X=\prod_{j=1}^{s}\Gamma_j$ be a finite product of non-elementary
+finitely generated Fuchsian groups, and let $D=X\times\mathbb Z^b$
+with $b\ge 0$. If $G$ is finitely generated and residually finite and
+$\widehat G\cong\widehat D$, then there is a Grothendieck embedding
+$G\hookrightarrow D$. For $b=0$ it realizes any prescribed isomorphism
+of completions up to postcomposition by automorphisms of the individual
+completed factors. If $G$ is of type $\mathrm{FP}_2(\mathbb Q)$,
+the embedding is onto.
+\end{theorem}
+
+\begin{proof}
+Fix an identification
+$\widehat G=\prod_j\widehat\Gamma_j\times\widehat{\mathbb Z}^{\,b}$.
+The completion of a finite direct product is the product of the
+completions, since maps to a finite group factor through the product
+of the finite images of the factors. The kernel of each projection to
+$\widehat\Gamma_j$ is topologically finitely generated. By
+Corollary~\ref{cor:fuchsian-recovery}, after changing the identification
+by automorphisms of the individual factors, the projection onto
+$\widehat X$ is $\widehat u$ for a map $u:G\to X$. At this point
+$u$ is known to be onto in each coordinate.
+
+We recover the free abelian coordinate integrally. Write $G_{\rm ab}$
+and $X_{\rm ab}$ for the discrete abelianizations. The map
+$u_{\rm ab}:G_{\rm ab}\to X_{\rm ab}$ is onto since its image is dense
+and its cokernel is finitely generated abelian. Put $K=\ker u_{\rm ab}$.
+Abelianization followed by completion agrees with topological
+abelianization of the completion, by the universal property. Completion
+is exact on finitely generated abelian groups, as is seen by Smith
+normal form. Thus
+\[
+ \widehat{G_{\rm ab}}=\widehat{X_{\rm ab}}\times\widehat{\mathbb Z}^{\,b},
+ \qquad
+ \widehat K=\{0\}\times\widehat{\mathbb Z}^{\,b}.
+\]
+In particular $K\cong\mathbb Z^b$, and the inclusion of $K$ splits.
+Indeed, a retraction exists after completion. Prescribing its values
+on a basis of $K$ and requiring it to kill the relations of
+$G_{\rm ab}$ gives a finite system of integral linear equations.
+Solvability over $\widehat{\mathbb Z}$ implies solvability over
+$\mathbb Z$ by Smith normal form, since divisibility by each nonzero
+integer can be tested modulo that integer.
+
+Let $v:G\to K$ be the composite with an integral retraction.
+The completion of $(u,v)$ maps to $\widehat X$ by projection and
+maps the kernel of this projection isomorphically onto $\widehat K$.
+It is therefore an isomorphism onto $\widehat X\times\widehat K$.
+Residual finiteness gives injectivity on $G$.
+
+Suppose now that $G$ is of type $\mathrm{FP}_2(\mathbb Q)$.
+Take a finite-index subgroup $D_0$ of $D$ by replacing each
+$\Gamma_j$ by a finite-index free or closed orientable surface group
+of negative Euler characteristic. Then $D_0$ is residually free
+\cite[pp.~1--2]{BW}, meaning that each nonidentity element survives
+under some map to a free group. Put $G_0=G\cap D_0$ using the embedding
+just constructed. It is dense in the profinite topology of $D_0$,
+since $G$ is dense in $D$ and $D_0$ is open with the induced topology.
+It inherits $\mathrm{FP}_2(\mathbb Q)$ by restricting a resolution
+to a finite-index subgroup. As a subgroup of $D_0$, it is also
+residually free. By Bridson--Howie--Miller--Short
+\cite[Theorem D]{BHMS}, $G_0$ is finitely presented.
+Bridson--Wilton \cite[Theorem B]{BW} now shows it is closed in $D_0$.
+Thus $G_0=D_0$. Since $G$ meets every coset of $D_0$, it equals $D$.
+\end{proof}
+
+\begin{corollary}[Bridson's conjecture]\label{cor:bridson}
+Finite products of free groups of finite rank are determined by
+their finite quotients among residually finite groups of type
+$\mathrm{FP}_2(\mathbb Q)$. For $r\ge2$ the profinite genus of
+$F_r\times F_r$ among finitely generated residually finite groups
+is countably infinite. Each member embeds in the product inducing
+an isomorphism on completions.
+\end{corollary}
+
+\begin{proof}
+The nonabelian free factors are non-elementary Fuchsian groups
+(for example use punctured spheres), and the cyclic factors are
+accounted for by $b$. Type $\mathrm{FP}_2(\mathbb Q)$ implies finite
+generation. For clarity, a finite generating set for the augmentation
+ideal exists by $\mathrm{FP}_1$ and Schanuel's lemma. The finitely many
+group elements in the supports of those generators generate the group,
+since otherwise the map from the group ring to the permutation module
+on their subgroup's cosets annihilates that ideal but has image of
+dimension greater than one.
+
+There are only countably many finitely generated subgroups of a
+countable group, which gives the upper bound by
+Theorem~\ref{thm:products}. For the lower bound one may use
+\cite[Theorem 4.3]{Bridson}. Explicitly, in
+\cite[Theorem 8.1, \S 8.6 and Lemma 8.8]{BRS} take both auxiliary groups
+$\Gamma=\Delta=C_2*C_3$. This non-elementary virtually free group
+has $H_2(\Gamma,\mathbb Z)=0$ by the free product formula and
+$H_2(C_k,\mathbb Z)=0$ for finite cyclic groups. Its commutator subgroup is free of
+rank two, by its index six, freeness of its action on the Bass--Serre
+tree, and Euler characteristic $-1/6$. Hence $F_r$ maps onto
+$[\Gamma,\Gamma]$, and $F_r$ is a central extension of itself by the trivial group,
+with cyclic centralizers of nonidentity elements. Moreover, any epimorphism
+from $F_r$ onto an infinite group with no nontrivial finite quotients
+has nontrivial kernel by residual finiteness of $F_r$, hence infinite kernel
+by torsion-freeness. The cited results supply infinitely many
+pairwise nonisomorphic finitely generated subgroups with the stated
+completion.
+\end{proof}
+
+\subsection{A subdirect application}
+
+The argument also applies when the completed projections have a
+joint constraint. We give a family including the Stallings--Bieri
+groups. This time there is no abelian factor in the ambient product.
+
+\begin{theorem}\label{thm:stallings}
+Let $D=\prod_{i=1}^s F_{r_i}$, where $s\ge3$ and $2\le r_i<\infty$.
+Let $\chi:D\to\mathbb Z^m$ restrict to a surjection on every factor.
+Then $S=\ker\chi$ is determined by its finite quotients among
+residually finite groups of type $\mathrm{FP}_2(\mathbb Q)$.
+\end{theorem}
+
+\begin{proof}
+Since the remaining factors can cancel any prescribed sum on two
+factors, $S$ projects onto each pair. By
+\cite[Theorem A and Proposition 3.2(3)]{BHMS}, $S$ is finitely
+presented and each projection $S\to F_{r_i}$ has finitely generated
+kernel. Moreover $\widehat S$ identifies with the closure of $S$
+in $\widehat D$. Indeed every finite-index subgroup of $S$ is
+finitely presented and hence closed in $D$ by \cite[Theorem B]{BW}.
+Separating representatives of the finitely many nonidentity cosets
+from that subgroup shows that $S$ inherits the full profinite
+topology of $D$. Its closure is $\ker\widehat\chi$ by right exactness.
+
+Identify $\widehat G$ with this closure for a competitor $G$.
+Each projection has topologically finitely generated kernel by
+completion of the corresponding map from $S$.
+As in Theorem~\ref{thm:products} we obtain an embedding
+of $G$ with image $T\le D$ for which the closure is
+$\ker\lambda$, where $\lambda:\widehat D\to\widehat{\mathbb Z}^{\,m}$
+is $\widehat\chi$ precomposed by a product of coordinate
+automorphisms. In particular, $\lambda$ is onto on each completed
+factor. Again $T$ is residually free and of type
+$\mathrm{FP}_2(\mathbb Q)$, hence finitely presented and closed in
+$D$ by \cite[Theorem D]{BHMS} and \cite[Theorem B]{BW}.
+
+Consequently $T=\ker(\lambda|_D)$ and $D/T$ is finitely generated
+abelian. Its completion is
+$\widehat D/\overline T\cong\widehat{\mathbb Z}^{\,m}$,
+so $D/T\cong\mathbb Z^m$. Each factor maps onto $D/T$ since its
+image is dense and the quotient by that image is finitely generated
+abelian. Finally any two surjections $F_r\to\mathbb Z^m$ differ
+by precomposition by an automorphism of $F_r$. Choose lifts of
+the target basis and a basis of the kernel in $\mathbb Z^r$,
+and lift the resulting change of basis by elementary Nielsen moves.
+Applying these changes separately identifies the kernels $S$ and $T$.
+\end{proof}
+
+\section{Closed orientable Seifert manifolds}\label{sec:closed-seifert}
+
+We classify the groups themselves, allowing arbitrary finitely generated
+residually finite competitors. We use the Seifert conventions of
+\cite[Section~4]{WilkesPublished}. Write the normalized symbol as
+\[
+       (b,\Sigma;(p_1,q_1),\ldots,(p_r,q_r)),\qquad
+       e=-\left(b+\sum_i q_i/p_i\right).
+\]
+Here $\Sigma$ is the underlying closed surface of the base orbifold,
+$p_i>1$, $0<q_i<p_i$, and $\gcd(p_i,q_i)=1$.
+The orientation of the total space need not orient the base.
+
+\begin{theorem}\label{thm:closed-genus}
+Let $M$ be a closed orientable Seifert three-manifold.
+Its fundamental group is determined by its finite quotients among finitely
+generated residually finite groups unless the base is hyperbolic and $e=0$.
+In that case put $d=\operatorname{lcm}_i p_i$, with $d=1$ and a single
+multiplier acting trivially for an empty list.
+The complete list of groups with those finite quotients is obtained by
+keeping the base, replacing
+\[
+                 q_i\longmapsto u q_i \pmod {p_i}
+                  \qquad (u\in(\mathbb Z/d\mathbb Z)^\times),
+\]
+using the same $u$ throughout, and setting $b$ to keep $e=0$ after
+normalization. Identify lists under permutations of equal orders and
+simultaneous negation of all residues. There are no further identifications.
+\end{theorem}
+
+For an orientable base these are the coprime powers of periodic monodromy
+described by Hempel \cite[Theorem~4.1, Lemma~4.4 and Proposition~5.1]{Hempel}.
+The power and the multiplier are inverse modulo $d$.
+The description by residues applies also to a nonorientable base.
+Proposition~\ref{prop:nonorientable-example} below explains why the bundle
+description in \cite[Theorems~1.2 and 5.1]{WilkesPublished} needs this
+qualification. We give the comparison of residues directly.
+The proof of Theorem~\ref{thm:closed-genus} occupies Subsections~4.1--4.3 below.
+
+\subsection{The fibre and its topology}
+
+\begin{lemma}\label{lem:cyclic-kernel}
+Suppose $1\to K\to G\to B\to 1$ is exact, $G$ is finitely generated,
+$B$ is finitely presented, and $K$ is abelian with every element of $G$
+acting on it by the identity or inversion. Suppose $B$ has a finite-index
+subgroup which is free or a closed orientable surface group of positive genus.
+Then $K$ is finitely generated and $\widehat K\to\widehat G$ is injective.
+If the closure of the image of $K$ in $\widehat G$ is isomorphic to
+$\widehat{\mathbb Z}$, then $K\cong\mathbb Z$.
+\end{lemma}
+
+\begin{proof}
+Present $B$ on the images of a finite generating set of $G$.
+The lifted relators normally generate $K$, so the sign action makes them
+ordinary generators. Pass to the inverse image of a finite-index free or
+surface subgroup acting trivially on $K$. For each $m>0$, reduction
+modulo $mK$ is now a central extension by the finite group $K/mK$.
+It splits over a free group. Over a closed orientable surface group, the
+class belongs to $H^2(B_0;K/mK)\cong K/mK$ for this finite-index base $B_0$.
+Pullback to a connected oriented cover of degree $m$ multiplies evaluation
+on the fundamental class by $m$, hence kills the class. Such covers exist
+by mapping onto $\mathbb Z/m\mathbb Z$. In both cases a complement lifts
+to a finite-index subgroup of $G$ meeting $K$ in $mK$. The cores of these
+subgroups induce the full profinite topology on $K$. The last assertion
+follows by the structure theorem for finitely generated abelian groups.
+\end{proof}
+
+For a Euclidean or hyperbolic base, write $\Gamma=\pi_1 M$, $B$ for its
+orbifold group and $h$ for the regular fibre. The group $\Gamma$ is an
+extension of $B$ by $\langle h\rangle\cong\mathbb Z$, with action given
+by the orientation character of $B$
+\cite[Propositions~4.3 and 4.5]{WilkesPublished}.
+Such a base is covered by a closed orientable surface. In particular
+Lemma~\ref{lem:cyclic-kernel} gives
+\begin{equation}\label{eq:seifert-extension}
+  1\longrightarrow H=\overline{\langle h\rangle}
+    \cong\widehat{\mathbb Z}\longrightarrow\widehat\Gamma
+    \stackrel{\pi}{\longrightarrow}\widehat B\longrightarrow 1 .
+\end{equation}
+Here and below exactness at the middle and right follows from the
+universal property of completion. These groups $\Gamma$ are residually
+finite, also seen from the lemma and residual finiteness of $B$.
+The universal cover is contractible by the geometry list
+\cite[Proposition~4.6]{WilkesPublished}. Thus $\widehat\Gamma$ is
+torsion-free by goodness \cite[Corollary~2.3]{WilkesPublished}
+and \cite[Corollary~2.16]{BCR}.
+
+We will use a simple fact about extensions with normal lattice $L\cong\mathbb Z^j$
+and finite quotient $F$ acting faithfully on $L$. Such a group acts
+crystallographically on $L\otimes\mathbb R$, with translations $L$.
+Indeed, choose lifts of $F$ and write their multiplication cocycle
+as $c(x,y)\in L$. The vectors $t_x=|F|^{-1}\sum_{z\in F}c(x,z)$ satisfy
+$t_x+xt_y-t_{xy}=c(x,y)$ by the cocycle identity. Send each lift to
+$v\mapsto xv+t_x$ and use an $F$-invariant inner product. Faithfulness
+of the linear action and discreteness of the lattice give the assertion.
+If the group is torsion-free this action is free, since point stabilizers
+are finite.
+
+\subsection{Recognition of the competing group}
+
+Begin the proof of Theorem~\ref{thm:closed-genus}.
+Identify any finitely generated residually finite competitor $G$
+with a dense subgroup of $\widehat\Gamma$ via the given isomorphism
+of completions. We use the six geometries listed in
+\cite[Proposition~4.6]{WilkesPublished}.
+
+\paragraph{Spherical and $\mathbb S^2\times\mathbb R$.}
+A finite completion gives the same finite group. In the second geometry
+the group is $\mathbb Z$ or the infinite dihedral group. Indeed projection
+of the deck group to the isometries of the line has trivial kernel
+because an orientation-preserving isometry of the sphere has a fixed point.
+The projection is discrete and cocompact by compactness of the sphere.
+A finitely generated residually finite competitor of $\mathbb Z$ is
+abelian and hence is $\mathbb Z$. In the dihedral case the intersection
+of $G$ with the completed translation subgroup is therefore infinite cyclic
+of index two, and every element outside it inverts it and squares to one.
+
+\paragraph{Flat.}
+Take the full translation lattice $L$ of $\Gamma$ and put
+$L'=G\cap\widehat L$. Then $\widehat{L'}=\widehat L$ by finite index,
+and $L'\cong\mathbb Z^3$ since $L'$ is finitely generated abelian.
+The finite quotient $F=\Gamma/L=G/L'$ acts faithfully with determinant one
+on $L'$ because its actions on the completed lattices agree.
+Thus $G$ is the group of an orientable closed flat three-manifold.
+The six groups are distinguished by their abelianizations
+\cite[Table~6]{Platycosms}, which are seen in the completion.
+
+\paragraph{Hyperbolic base.}
+Put $A=\pi(G)\leq\widehat B$ and $K=G\cap H$.
+Theorem~\ref{thm:kernel-density} applied to~\eqref{eq:seifert-extension}
+gives $\widehat A=\widehat B$ under the specified inclusion and
+$\overline K=H$. For orientable base, $A$ is isomorphic to $B$
+by \cite[Theorem~1.1]{GoelCoc}. For nonorientable base,
+\cite[Theorem~A and Proposition~8.3]{GoelNEC} realizes $A$ as a cocompact discrete
+group of hyperbolic isometries with the orientation character carried
+to that of $B$ under the specified isomorphism of completions.
+In either case $A$ is finitely presented, and its orientation character
+gives the action on $K$. Lemma~\ref{lem:cyclic-kernel} gives
+$K\cong\mathbb Z$.
+
+\paragraph{Nil.}
+Again put $A=\pi(G)$ and $K=G\cap H$. Let $L\cong\mathbb Z^2$ be the
+full translation subgroup of the Euclidean base group $B$. The inverse
+image of $L$ in $\Gamma$ is the group of the circle bundle over the torus
+obtained by pullback. Its Euler number is nonzero by
+\cite[Propositions~4.1 and 4.6]{WilkesPublished}, so its abelianization
+has rank two by the bundle presentation. The corresponding finite-index
+subgroup $G_0=G\cap\pi^{-1}(\widehat L)$ has the same completed
+abelianization, hence the same first Betti number.
+Now $L'=A\cap\widehat L=\pi(G_0)$ is a finitely generated torsion-free
+abelian group of rank at most two. It is dense in $\widehat L$, so it
+has rank two and $\widehat{L'}\to\widehat L$ is an isomorphism
+(a surjective square matrix over $\widehat{\mathbb Z}$ is invertible).
+As $A/L'=B/L$, it follows that $\widehat A\to\widehat B$ is also an
+isomorphism. Thus $\overline K=H$. The faithful finite action on $L'$
+has the same determinant character as on $L$ by completion.
+The lattice construction above realizes $A$ as a plane crystallographic
+group with the required orientation character. Lemma~\ref{lem:cyclic-kernel}
+applies again.
+
+\paragraph{Realizing the extension in the last two cases.}
+Write $K=\langle z\rangle$. A reflection in $A$ would lift to an element
+$g\in G$ which inverts $K$ and commutes with $g^2\in K$. This forces
+$g^2=1$, impossible since $G$ is torsion-free. Hence the quotient orbifold
+has only cone points and no mirror boundary.
+Take the standard presentation of $A$ with cone generators $a_i$ of order
+$p_i$ and one surface relation $a_1\cdots a_r W=1$, where $W$ is a product
+of commutators for an orientable surface and a product of squares of
+crosscap generators otherwise. Lifts to $G$ give
+\begin{equation}\label{eq:seifert-relators}
+             a_i^{p_i}=z^{-q_i},\qquad a_1\cdots a_r W=z^b .
+\end{equation}
+Here we temporarily allow unnormalized $q_i$. The conjugation relations
+are the sign action, so the cone lifts commute with $z$. These relations
+present $G$ because the presented group surjects onto $G$ with kernel
+contained in $\langle z\rangle$, which maps injectively.
+If $c=\gcd(p_i,q_i)>1$, the element $a_i^{p_i/c}z^{q_i/c}$ has order $c$,
+again impossible. Change lifts by powers of $z$ to normalize the $q_i$.
+This is exactly the orientable Seifert presentation
+\cite[Proposition~4.3]{WilkesPublished}. Indeed over the surface punctured
+at the cone points and one ordinary point take the circle bundle with
+section and the indicated sign action. Fill the boundary tori with meridian
+slopes $a_i^{p_i}z^{q_i}$ and at the ordinary point with slope $a_0 z^b$,
+where $a_1\cdots a_r W a_0=1$. These slopes are primitive and the fibre
+signs make the total space orientable. This also realizes every normalized
+symbol used below.
+
+\subsection{Comparison over the base}
+
+In the hyperbolic-base and Nil cases we have obtained an isomorphism
+of profinite extensions preserving the completed fibre and the base
+orientation character. We now compare two such symbols, using primes
+for the target and $h,h'$ for their fibre generators.
+
+First take orientable bases. The isomorphism of completed base groups
+matches the conjugacy classes of maximal nontrivial finite subgroups,
+which are exactly the cone stabilizers up to conjugacy.
+In the hyperbolic case this follows from \cite[Theorem~5.1]{BCR}.
+Here is a verification in the Euclidean case. The quotient by the full
+translation lattice $L$ is a cyclic rotation group $F$, and every finite
+subgroup of the completion injects into $F$. If a generator projects to
+$f\ne1$, then $(1-f)L$ has finite index in $L$. Hence the translation
+part relative to a chosen discrete lift of $f$ can be made integral
+by conjugating by an element of $\widehat L$. Thus the subgroup is conjugate into
+the discrete group. If two discrete finite cyclic subgroups are conjugate,
+or one conjugates into the other, in the completion, use the same discrete
+lift of the conjugator's image in $F$ and solve for its remaining
+translation. The equation on a generator is $(1-f)x=y$ with $y\in L$,
+and solvability in $\widehat L$ implies solvability in $L$ by reduction
+modulo $(1-f)L$. This proves the assertion about maximal subgroups.
+In both geometries the discrete description follows by taking the unique
+fixed point of a nontrivial rotation. The underlying orientable genus is
+determined by the rank of the abelianization of the base group.
+
+Match the cone orders and reorder the indices accordingly. The completed
+isomorphism sends $h$ to $(h')^\lambda$ for
+$\lambda\in\widehat{\mathbb Z}^{\times}$. Each $a_i$ maps to a conjugate
+of $(a_i')^{k_i}(h')^{m_i}$ with $k_i,m_i\in\widehat{\mathbb Z}$ and
+$k_i$ invertible modulo $p_i$. The first relation in
+\eqref{eq:seifert-relators} gives
+\[
+                   p_i m_i=k_i q_i'-\lambda q_i .
+\]
+In the completed abelianization the second relation gives
+$\sum k_i a_i'+(\sum m_i-\lambda b)h'=0$ in additive notation.
+The relations on these generators are spanned over $\widehat{\mathbb Z}$
+by $\sum a_i'-b'h'$ and the $p_i a_i'+q_i'h'$.
+Indeed these are the discrete abelianized relations and their completed
+span is closed. Thus for some $\kappa,t_i\in\widehat{\mathbb Z}$,
+\[
+          k_i=\kappa+p_i t_i,\qquad
+          \sum_i m_i-\lambda b=-\kappa b'+\sum_i t_i q_i'.
+\]
+Substituting and clearing denominators gives
+\begin{equation}\label{eq:seifert-scale}
+       \lambda q_i\equiv\kappa q_i'\pmod {p_i},
+       \qquad \lambda d e=\kappa d e'.
+\end{equation}
+In particular $\kappa$ is invertible modulo every cone order.
+
+For nonorientable bases take the double covers defined by the base
+orientation characters. These correspond under our isomorphism.
+The underlying genus $g$ in crosscaps gives genus $g-1$ upstairs and
+each cone pair occurs twice with the same normalized residue. Indeed
+the deck transformation reverses both the base and fibre orientations,
+inverting both the peripheral loop and the fibre in the slope relation
+(taking $a_i^{p_i}=h^{-q_i}$ to $(a_i^{-1})^{p_i}=(h^{-1})^{-q_i}$, so
+both lifted residues agree).
+The Euler number doubles by \cite[Proposition~4.1]{WilkesPublished}.
+The comparison upstairs therefore identifies the underlying surfaces.
+Since $\kappa$ is a unit modulo $d$, the congruences match the doubled
+multisets under a single bijection of the residue classes at each order,
+so every matched multiplicity can be halved.
+Halving all multiplicities and cancelling $2$ in the torsion-free additive
+group of $\widehat{\mathbb Z}$ give \eqref{eq:seifert-scale} downstairs.
+
+Apply the same argument to the inverse isomorphism. Then $de$ and $de'$
+generate the same ideal of $\widehat{\mathbb Z}$, hence have the same
+absolute value as integers. For $e\ne0$ we get $\kappa=\pm\lambda$, so
+the data agree up to simultaneous sign. For $e=0$ the congruences give
+precisely the single multiplier $u=\lambda/\kappa$ modulo $d$.
+This exhausts the possibilities, since the Nil case has $e\ne0$.
+
+Conversely let $e=e'=0$ and $q_i'\equiv u q_i\bmod p_i$ for every $i$.
+The sum $\sum_i q_i'/p_i$ is integral, so $b'$ exists.
+Lift $u$ to $\lambda\in\widehat{\mathbb Z}^{\times}$ componentwise
+at primes dividing $d$, taking $1$ elsewhere. In either presentation use
+\[
+       h\longmapsto (h')^\lambda,\qquad
+       a_i\longmapsto a_i'(h')^{(q_i'-\lambda q_i)/p_i}
+\]
+and send the remaining surface generators to their counterparts.
+The cone relations hold and the sum of the exponents added to the
+$a_i'$ is $\lambda b-b'$. Thus the surface relation and sign actions
+also hold. This defines an isomorphism of completions, since it is an
+isomorphism on the fibre and the identity on the base. Permutations of
+the cone data are relabellings of the orbifold, and simultaneous negation
+with the corresponding change of Euler sign is realized discretely by
+reversing and renormalizing the fibre (the same formula with $\lambda=-1$).
+
+To check distinctness in the zero Euler number list, a discrete isomorphism
+must preserve the fibre. Indeed a nontrivial finite cyclic normal subgroup
+of a cocompact hyperbolic orbifold group would fix a point or a geodesic
+preserved by the entire group, and an infinite cyclic normal subgroup would
+give an invariant axis. Both contradict cocompactness.
+Hence every cyclic normal subgroup upstairs lies in
+the fibre. A discrete isomorphism thus takes $h$ to $(h')^{\pm1}$ and
+preserves the sign character. Pass to the base orientation covers if
+needed. An isomorphism of cocompact oriented hyperbolic orbifold groups
+conjugates their actions on the ideal circle by a homeomorphism. Indeed
+the two orbit maps are quasi-isometries and extend to equivariant boundary
+homeomorphisms \cite[Propositions~2.20 and 2.23]{BoundarySurvey}.
+The standard positively oriented cone generators act on that circle
+with rotation numbers $1/p_i$ in a common orientation convention.
+The conjugacy preserves all these numbers or negates all of them.
+Thus the $k_i$ in the discrete cone comparison have one common sign
+modulo their respective $p_i$. The cone relations force the asserted
+simultaneous sign on the residues, and halving multiplicities gives
+the same result downstairs. This proves Theorem~\ref{thm:closed-genus}.
+
+\begin{proposition}\label{prop:nonorientable-example}
+The closed orientable manifolds with symbols
+\[
+  (-1,\mathbb{RP}^{2};(5,1),(5,4)),\qquad
+  (-1,\mathbb{RP}^{2};(5,2),(5,3))
+\]
+have nonisomorphic groups with the same finite quotients. Neither
+manifold fibres over the circle.
+\end{proposition}
+\begin{proof}
+The orbifold Euler characteristic is $1-2(1-1/5)=-3/5$ and both
+Seifert Euler numbers vanish. Multiplication by $2$ modulo $5$
+relates the residues, whereas no simultaneous sign and permutation
+does. Theorem~\ref{thm:closed-genus} applies. In either rational
+abelianization inversion by the crosscap generator kills the fibre,
+the cone relations then kill the cone generators, and the surface
+relation kills twice the crosscap generator. Hence both groups have
+finite abelianization, so neither group surjects onto $\mathbb Z$ and
+neither manifold fibres over the circle.
+\end{proof}
+
+\begin{corollary}\label{cor:prescribed}
+Every positive integer $m$ occurs as the size of the absolute
+profinite genus of the fundamental group of a closed orientable
+Seifert rational homology three-sphere.
+\end{corollary}
+\begin{proof}
+Take a prime $p\ge5$ congruent to $1$ modulo $2m$.
+For instance, for $N=2m$ take a prime divisor of the cyclotomic
+value $\Phi_N(6N)$. This value exceeds one and is coprime to $6N$
+since $\Phi_N(0)=1$. The residue of $6N$ has order $N$ modulo
+the prime, since $X^N-1$ has simple roots there.
+The subgroup $A$ of index $m$ in $\mathbb F_p^\times$ has even
+order, so contains $-1$. Over $\mathbb{RP}^2$ take one cone of
+order $p$ for each member of $A$, using that member as residue.
+Set $b=-|A|/2$. The residues pair to sum to $p$, so $e=0$.
+The orbifold Euler characteristic is $1-|A|(1-1/p)<0$.
+By Theorem~\ref{thm:closed-genus} the isomorphism classes correspond
+exactly to the $m$ cosets of $A$, each already invariant under
+negation. The rational abelianization argument of
+Proposition~\ref{prop:nonorientable-example} applies to every coset.
+Poincar\'e duality gives the rational homology assertion.
+\end{proof}
+
+\section{Seifert groups with boundary}\label{sec:boundary}
+
+\begin{theorem}\label{thm:boundary}
+Let $M$ be a compact connected orientable Seifert fibred three-manifold
+with nonempty boundary. Its fundamental group is determined by its
+finite quotients among finitely generated residually finite groups.
+\end{theorem}
+
+\begin{proof}
+We use the description in Xu~\cite[\S 8.1, in particular the proof of
+Corollary 8.3]{Xu}, where rigidity was proved among Seifert groups
+with nonempty boundary. Write $\Pi=\pi_1 M$ and let $G$ be finitely
+generated and residually finite with $\widehat G\cong\widehat\Pi$.
+
+The solid torus and thickened torus give free abelian groups, for
+which the result follows from the structure theorem for finitely
+generated abelian groups. For the twisted interval bundle over the
+Klein bottle, $\Pi=\mathbb Z\rtimes\mathbb Z$ with inversion action.
+Its completion is $\widehat{\mathbb Z}\rtimes\widehat{\mathbb Z}$
+with the action through parity, by reducing both coordinates modulo
+even integers. In this case $G$ is virtually abelian, as is its
+completion. Moreover $G_{\rm ab}\cong\mathbb Z\oplus C_2$. The map
+from $G$ onto its torsion-free abelianization completes to projection
+onto the acting coordinate up to a unit, since the latter too is
+the torsion-free quotient of the profinite abelianization. Its kernel
+is finitely generated, as $G$ is finitely generated virtually abelian,
+and has closure $\widehat{\mathbb Z}$. It inherits the full profinite
+topology by intersecting with a finite-index free abelian subgroup
+and using exactness of completion there. Hence it is infinite cyclic.
+The extension splits over $\mathbb Z$ and the action is nontrivial,
+which recovers the Klein bottle group.
+
+In the remaining case the orbifold group of the base is
+\[
+       B=F_\ell*C_{p_1}*\cdots*C_{p_a},\qquad p_i\ge2,
+\]
+virtually free of negative Euler characteristic. The virtually free
+base $B$ and infinite cyclic regular fibre with sign action satisfy
+the hypotheses of Lemma~\ref{lem:cyclic-kernel} for $\Pi$, so the
+completed fibration is exact with kernel $\widehat{\mathbb Z}$ generated
+topologically by a regular fibre (see also \cite[(8.1)]{Xu}). Apply
+Theorem~\ref{thm:kernel-density} and \cite[Theorem A]{GoelNonCoc}
+to the map from $\widehat G$ to $\widehat B$. We obtain a discrete
+quotient isomorphic to $B$ whose kernel $K$ is dense in the given
+fibre subgroup. Conjugation acts on $K$ by signs.
+Lemma~\ref{lem:cyclic-kernel} gives $K=\langle h\rangle\cong\mathbb Z$.
+
+The completion of $\Pi$ is torsion-free. Indeed $M$ is aspherical
+(it has a finite cover that is a circle bundle over an aspherical
+surface with boundary), and $\Pi$ is good by
+\cite[Theorem~2.4 and Corollary~2.3]{WilkesPublished}, where
+Theorem~2.4 explicitly covers compact three-manifolds (alternatively,
+\cite[Lemma~2.12]{BCR} applies to the extension of the good virtually
+free base $B$ by the good cyclic fibre kernel, which has finite
+cohomology with finite coefficients). Hence
+\cite[Corollary~2.16]{BCR} applies. In particular $G$ is torsion-free.
+The preimage in $G$ of each $C_{p_i}$ is generated by $h$ and a lift
+$y_i$ with $y_i^{p_i}=h^{d_i}$. Inversion by $y_i$ would force
+$d_i=0$, impossible. The preimage is therefore torsion-free abelian
+and virtually cyclic, hence cyclic with generator $z_i$ chosen so
+that $z_i^{p_i}=h$.
+
+It follows that $G$ has a presentation on $h$, the $z_i$, and
+lifts $x_1,\ldots,x_\ell$ of a free basis, with just
+\[
+ z_i^{p_i}=h,\qquad x_jh x_j^{-1}=h^{\epsilon_j}
+ \quad (\epsilon_j\in\{1,-1\}).
+\]
+Indeed the presented group maps onto $G$, the quotient by the
+normal cyclic subgroup generated by $h$ maps isomorphically onto
+$B$, and $h$ has infinite order in $G$. A basis change in $F_\ell$
+reduces the signs to all positive or exactly one negative.
+These cases are distinguished by whether the given completed fibre
+is central, since $G$ and $K$ are dense in their respective
+completions inside $\widehat\Pi$. The same presentation argument
+applies to $\Pi$ with its regular fibre and base $B$, giving the
+same group.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BCR}
+M.~R.~Bridson, M.~D.~E.~Conder and A.~W.~Reid,
+\emph{Determining Fuchsian groups by their finite quotients},
+Israel J. Math. \textbf{214} (2016), 1--41,
+\href{https://doi.org/10.1007/s11856-016-1341-6}{doi:10.1007/s11856-016-1341-6}.
+
+\bibitem{BHMS}
+M.~R.~Bridson, J.~Howie, C.~F.~Miller III and H.~Short,
+\emph{On the finite presentation of subdirect products and the nature
+of residually free groups}, arXiv:1205.6175v1 (2012).
+
+\bibitem{BRS}
+M.~R.~Bridson, A.~W.~Reid and R.~Spitler,
+\emph{Absolute profinite rigidity, direct products, and finite presentability},
+revised manuscript, 16 February 2025,
+\url{https://math.rice.edu/~ar99/BRS_Revised_Duke_Corrected.pdf}
+
+\bibitem{BW}
+M.~R.~Bridson and H.~Wilton, \emph{Subgroup separability in residually
+free groups}, arXiv:0706.4247v1 (2007).
+
+\bibitem{BoundarySurvey}
+I.~Kapovich and N.~Benakli, \emph{Boundaries of hyperbolic groups},
+arXiv:math/0202286v1 (2002).
+
+\bibitem{Bridson}
+M.~R.~Bridson, \emph{Profinite rigidity and free groups},
+in \emph{Mathematics Going Forward}, 233--240.
+Numbering follows the Oxford manuscript, Conjecture 4.4,
+\url{https://ora.ox.ac.uk/objects/uuid:345e0e5e-ee2a-4bbc-b102-6ffbdb231ad4/files/sfb494960g}
+
+\bibitem{FM}
+J.~Fruchter and I.~Morales, \emph{Virtual homology of limit groups and
+profinite rigidity of direct products}, arXiv:2209.14925v3 (2024).
+
+\bibitem{GoelCoc}
+D.~Goel, \emph{Finite quotients determine every cocompact Fuchsian group},
+preprint, 18 December 2026,
+\href{https://hexagonmath.org/2612.04106}{Hexagon 2612.04106v1},
+\href{https://doi.org/10.5281/zenodo.25338563}{doi:10.5281/zenodo.25338563}.
+
+\bibitem{GoelFree}
+D.~Goel, \emph{Remeslennikov's (1976) conjecture proved\textup{;}
+finite quotients uniquely identify free groups},
+preprint, 17 December 2026,
+\href{https://hexagonmath.org/2612.03296}{Hexagon 2612.03296v2},
+\href{https://doi.org/10.5281/zenodo.25317712}{doi:10.5281/zenodo.25317712}.
+
+\bibitem{GoelNEC}
+D.~Goel, \emph{Finite quotients determine every cocompact hyperbolic triangle
+reflection group}, preprint, 17 December 2026,
+\href{https://hexagonmath.org/2612.04108}{Hexagon 2612.04108v1},
+\href{https://doi.org/10.5281/zenodo.25341101}{doi:10.5281/zenodo.25341101}.
+
+\bibitem{GoelNonCoc}
+D.~Goel, \emph{Finite quotients identify the modular group and its cousins},
+preprint, 17 December 2026,
+\href{https://hexagonmath.org/2612.04543}{Hexagon 2612.04543v1},
+\href{https://doi.org/10.5281/zenodo.25338508}{doi:10.5281/zenodo.25338508}.
+
+\bibitem{GoelSurf}
+D.~Goel, \emph{Finite quotients determine every closed surface group},
+preprint, 18 December 2026,
+\href{https://hexagonmath.org/2612.04105}{Hexagon 2612.04105v1},
+\href{https://doi.org/10.5281/zenodo.25323543}{doi:10.5281/zenodo.25323543}.
+
+\bibitem{Hempel}
+J.~Hempel, \emph{Some 3-manifold groups with the same finite quotients},
+arXiv:1409.3509v2 (2014).
+
+\bibitem{JZ}
+A.~Jaikin-Zapirain,
+\emph{The finite and solvable genus of finitely generated free and surface groups},
+Res. Math. Sci. \textbf{10} (2023), article 44,
+\href{https://doi.org/10.1007/s40687-023-00408-9}{doi:10.1007/s40687-023-00408-9}.
+
+\bibitem{Kahler}
+S.~Hughes, C.~Llosa Isenrich, P.~Py, M.~Stover and S.~Vidussi,
+\emph{Profinite rigidity of K\"ahler groups: Riemann surfaces and
+subdirect products}, arXiv:2501.13761v2 (2026).
+
+\bibitem{LW}
+S.~Lang and A.~Weil,
+\emph{Number of points of varieties in finite fields},
+Amer. J. Math. \textbf{76} (1954), 819--827,
+\href{https://doi.org/10.2307/2372655}{doi:10.2307/2372655}.
+
+\bibitem{Platycosms}
+J.~H.~Conway and J.~P.~Rossetti, \emph{Describing the platycosms},
+arXiv:math/0311476v1 (2003).
+
+\bibitem{TaoLW}
+T.~Tao, \emph{Expansion in finite simple groups of Lie type},
+author's notes, Chapter 9, Theorem 9.0.3, p.~191,
+\url{https://terrytao.wordpress.com/wp-content/uploads/2021/05/expander-book.pdf}
+
+\bibitem{WilkesPublished}
+G.~Wilkes, \emph{Profinite rigidity for Seifert fibre spaces},
+Geom. Dedicata \textbf{188} (2017), 141--163,
+\href{https://doi.org/10.1007/s10711-016-0209-6}{doi:10.1007/s10711-016-0209-6}. References use the published numbering.
+
+\bibitem{Xu}
+X.~Xu, \emph{Profinite almost rigidity in 3-manifolds},
+arXiv:2410.16002v4 (2025).
+\end{thebibliography}
+
+\end{document}
