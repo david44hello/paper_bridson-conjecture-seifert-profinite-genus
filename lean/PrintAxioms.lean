@@ -1,0 +1,41 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import BridsonSeifertProfinite
+
+#check @BridsonSeifertProfinite.thm_kernel_density
+#print axioms BridsonSeifertProfinite.thm_kernel_density
+#check @BridsonSeifertProfinite.lem_pro_two_detection
+#print axioms BridsonSeifertProfinite.lem_pro_two_detection
+#check @BridsonSeifertProfinite.lem_compare_towers
+#print axioms BridsonSeifertProfinite.lem_compare_towers
+#check @BridsonSeifertProfinite.cor_fuchsian_recovery
+#print axioms BridsonSeifertProfinite.cor_fuchsian_recovery
+#check @BridsonSeifertProfinite.thm_products_embedding
+#print axioms BridsonSeifertProfinite.thm_products_embedding
+#check @BridsonSeifertProfinite.thm_products_prescribed_iso
+#print axioms BridsonSeifertProfinite.thm_products_prescribed_iso
+#check @BridsonSeifertProfinite.thm_products_fp2_onto
+#print axioms BridsonSeifertProfinite.thm_products_fp2_onto
+#check @BridsonSeifertProfinite.cor_bridson_fp2_rigidity
+#print axioms BridsonSeifertProfinite.cor_bridson_fp2_rigidity
+#check @BridsonSeifertProfinite.cor_bridson_square_genus_countable_infinite
+#print axioms BridsonSeifertProfinite.cor_bridson_square_genus_countable_infinite
+#check @BridsonSeifertProfinite.cor_bridson_square_embedding
+#print axioms BridsonSeifertProfinite.cor_bridson_square_embedding
+#check @BridsonSeifertProfinite.thm_stallings
+#print axioms BridsonSeifertProfinite.thm_stallings
+#check @BridsonSeifertProfinite.public_abstract_stallings_embedding
+#print axioms BridsonSeifertProfinite.public_abstract_stallings_embedding
+#check @BridsonSeifertProfinite.thm_closed_genus_rigid
+#print axioms BridsonSeifertProfinite.thm_closed_genus_rigid
+#check @BridsonSeifertProfinite.thm_closed_genus_hyperbolic_zero_euler
+#print axioms BridsonSeifertProfinite.thm_closed_genus_hyperbolic_zero_euler
+#check @BridsonSeifertProfinite.lem_cyclic_kernel
+#print axioms BridsonSeifertProfinite.lem_cyclic_kernel
+#check @BridsonSeifertProfinite.prop_nonorientable_example
+#print axioms BridsonSeifertProfinite.prop_nonorientable_example
+#check @BridsonSeifertProfinite.cor_prescribed
+#print axioms BridsonSeifertProfinite.cor_prescribed
+#check @BridsonSeifertProfinite.thm_boundary
+#print axioms BridsonSeifertProfinite.thm_boundary
