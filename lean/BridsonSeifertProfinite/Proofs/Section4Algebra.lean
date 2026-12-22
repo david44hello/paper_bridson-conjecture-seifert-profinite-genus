@@ -615,4 +615,107 @@ theorem nonorientable_example_arithmetic_and_no_surj_int_proof :
       simp [seifertRP2_23, SeifertSymbol.conePairs] at hmem
   · exact fun G _ S P => rp2_presentation_finite_ab_and_no_hom_int G S P
 
+theorem cleared_euler_eq_int (S : SeifertSymbol) :
+    let d := S.lcmOrders
+    ((d : ℚ) * (-S.eulerNumber)) =
+      ((d : ℤ) * S.b + ∑ i : Fin S.cones.length, ((d / (S.cones.get i).p : ℕ) : ℤ) *
+        ((S.cones.get i).q : ℤ) : ℤ) := by
+  intro d
+  unfold SeifertSymbol.eulerNumber
+  have hsum_list : (S.cones.map (fun c => (c.q : ℚ) / (c.p : ℚ))).sum =
+      ∑ i : Fin S.cones.length, ((S.cones.get i).q : ℚ) / ((S.cones.get i).p : ℚ) := by
+    rw [← List.sum_ofFn]; congr 1
+    exact List.ext_getElem (by simp) (fun i _ _ => by simp)
+  rw [hsum_list, neg_neg, mul_add, Finset.mul_sum]
+  simp only [Int.cast_add, Int.cast_mul, Int.cast_sum, Int.cast_natCast]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hdvd : (S.cones.get i).p ∣ d := dvd_lcmOrders_of_mem (List.get_mem _ _)
+  have hp0 : ((S.cones.get i).p : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (by have := (S.cones.get i).hp; omega)
+  have hmul : ((d / (S.cones.get i).p : ℕ) : ℚ) * ((S.cones.get i).p : ℚ) = (d : ℚ) := by
+    rw [← Nat.cast_mul, Nat.div_mul_cancel hdvd]
+  field_simp [hp0]; rw [← hmul]; ring
+
+/-- Construct concrete `IntegerLiftData S S'` unconditionally from `S.CommonUnitRelated S'`. -/
+theorem integerLiftData_of_commonUnitRelated {S S' : SeifertSymbol}
+    (hcur : S.CommonUnitRelated S') : Nonempty (IntegerLiftData S S') := by
+  rcases hcur with ⟨hbase, he0, he'0, u, hu, hperm⟩
+  rcases seifert_common_unit_zero_euler_integrality_proof S he0 u hu with
+    ⟨S_can, _, _, he_can, hpairs_can⟩
+  have hlen : S_can.cones.length = S.cones.length := by
+    have := congrArg List.length hpairs_can
+    simpa [SeifertSymbol.conePairs] using this
+  have hpair_get : ∀ i : Fin S.cones.length,
+      ((S_can.cones.get (i.cast hlen.symm)).p, (S_can.cones.get (i.cast hlen.symm)).q) =
+        ((S.cones.get i).p, (u * (S.cones.get i).q) % (S.cones.get i).p) := by
+    intro i
+    have hidx : i.1 < S_can.conePairs.length := by simp [SeifertSymbol.conePairs, hlen]
+    have h1 : S_can.conePairs[i.1]'hidx =
+        (S.cones.map (fun c => (c.p, (u * c.q) % c.p)))[i.1]'(by simp) := by
+      simp only [hpairs_can]
+    simpa [SeifertSymbol.conePairs] using h1
+  have horders : ∀ i : Fin S.cones.length,
+      (S_can.cones.get (i.cast hlen.symm)).p = (S.cones.get i).p :=
+    fun i => congrArg Prod.fst (hpair_get i)
+  have hq_eq : ∀ i : Fin S.cones.length,
+      (S_can.cones.get (i.cast hlen.symm)).q = (u * (S.cones.get i).q) % (S.cones.get i).p :=
+    fun i => congrArg Prod.snd (hpair_get i)
+  have hperm_can : List.Perm S'.conePairs (S_can.cones.map (fun c => (c.p, c.q))) := by
+    change List.Perm S'.conePairs S_can.conePairs
+    rw [hpairs_can]; exact hperm
+  have hb_can : S_can.b = S'.b :=
+    (eulerNumber_eq_iff_b_eq_of_perm_conePairs hperm_can.symm).mp (he_can.trans he'0.symm)
+  let shifts : Fin S.cones.length → ℤ :=
+    fun i => -(((u * (S.cones.get i).q) / (S.cones.get i).p : ℕ) : ℤ)
+  have hshift_cone : ∀ i : Fin S.cones.length,
+      ((S_can.cones.get (i.cast hlen.symm)).q : ℤ) - (u : ℤ) * ((S.cones.get i).q : ℤ) =
+        ((S.cones.get i).p : ℤ) * shifts i := by
+    intro i
+    rw [hq_eq i]
+    have hdiv : (S.cones.get i).p * ((u * (S.cones.get i).q) / (S.cones.get i).p) +
+        (u * (S.cones.get i).q) % (S.cones.get i).p = u * (S.cones.get i).q :=
+      Nat.div_add_mod (u * (S.cones.get i).q) (S.cones.get i).p
+    have hdivZ : ((S.cones.get i).p : ℤ) * (((u * (S.cones.get i).q) / (S.cones.get i).p : ℕ) : ℤ) +
+        (((u * (S.cones.get i).q) % (S.cones.get i).p : ℕ) : ℤ) =
+        (u : ℤ) * ((S.cones.get i).q : ℤ) := by
+      exact_mod_cast hdiv
+    simp only [shifts]; linarith
+  have hshift_sum : (∑ i : Fin S.cones.length, shifts i) = (u : ℤ) * S.b - S'.b := by
+    apply Int.cast_injective (α := ℚ)
+    have hsum_can : (S_can.cones.map (fun c => (c.q : ℚ) / (c.p : ℚ))).sum = -(S'.b : ℚ) := by
+      unfold SeifertSymbol.eulerNumber at he_can; rw [hb_can] at he_can; linarith
+    have hsum_S : (S.cones.map (fun c => (c.q : ℚ) / (c.p : ℚ))).sum = -(S.b : ℚ) := by
+      unfold SeifertSymbol.eulerNumber at he0; linarith
+    have hlist_S : (S.cones.map (fun c => (c.q : ℚ) / (c.p : ℚ))).sum =
+        ∑ i : Fin S.cones.length, ((S.cones.get i).q : ℚ) / ((S.cones.get i).p : ℚ) := by
+      rw [← List.sum_ofFn]; congr 1
+      exact List.ext_getElem (by simp) (fun i _ _ => by simp)
+    have hlist_can : (S_can.cones.map (fun c => (c.q : ℚ) / (c.p : ℚ))).sum =
+        ∑ i : Fin S.cones.length,
+          ((S_can.cones.get (i.cast hlen.symm)).q : ℚ) / ((S.cones.get i).p : ℚ) := by
+      rw [← List.sum_ofFn]; congr 1
+      refine List.ext_getElem (by simp [hlen]) ?_
+      intro i hi1 hi2
+      have hi : i < S.cones.length := by simpa using hi2
+      have hic : i < S_can.cones.length := by rw [hlen]; exact hi
+      simp only [List.getElem_map, List.getElem_ofFn]
+      have hget : S_can.cones[i]'hic = S_can.cones.get (Fin.cast hlen.symm ⟨i, hi⟩) := rfl
+      rw [hget, horders ⟨i, hi⟩]
+    have hterm : ∀ i : Fin S.cones.length,
+        (shifts i : ℚ) =
+          ((S_can.cones.get (i.cast hlen.symm)).q : ℚ) / ((S.cones.get i).p : ℚ) -
+            (u : ℚ) * (((S.cones.get i).q : ℚ) / ((S.cones.get i).p : ℚ)) := by
+      intro i
+      have hp0 : ((S.cones.get i).p : ℚ) ≠ 0 :=
+        Nat.cast_ne_zero.mpr (by have := (S.cones.get i).hp; omega)
+      have hQ : ((S_can.cones.get (i.cast hlen.symm)).q : ℚ) - (u : ℚ) * ((S.cones.get i).q : ℚ) =
+          ((S.cones.get i).p : ℚ) * (shifts i : ℚ) := by exact_mod_cast hshift_cone i
+      field_simp [hp0]; linarith
+    simp only [Int.cast_sum, Int.cast_sub, Int.cast_mul, Int.cast_natCast]
+    rw [Finset.sum_congr rfl (fun i _ => hterm i), Finset.sum_sub_distrib, ← Finset.mul_sum,
+      ← hlist_can, ← hlist_S, hsum_can, hsum_S]
+    ring
+  exact ⟨⟨hbase, he0, he'0, S_can.cones, hperm_can, hlen, horders, u, hu, shifts, hshift_cone, hshift_sum⟩⟩
+
 end BridsonSeifertProfinite.Proofs

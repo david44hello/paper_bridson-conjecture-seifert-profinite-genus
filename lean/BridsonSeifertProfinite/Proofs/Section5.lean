@@ -3,6 +3,9 @@ module
 
 public import BridsonSeifertProfinite.Defs.Core
 public import BridsonSeifertProfinite.Defs.PaperInterfaces
+public import BridsonSeifertProfinite.Proofs.AbelianRetractionCore
+public import BridsonSeifertProfinite.Proofs.ProfiniteGrothendieckCore
+public import BridsonSeifertProfinite.Proofs.Section4Presentations
 public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.Logic.Relation
 public import Mathlib.Tactic.Group
@@ -304,22 +307,116 @@ theorem boundary_cone_cyclicity_and_sign_norm_proof :
    torsion_free_cone_no_inversion,
    sign_nielsen_equiv_of_iff_all_true⟩
 
+/-! ### Unconditional Free-Abelian Profinite Recognition (`HasSameFiniteQuotientSet G ℤ^r`) -/
+
+private lemma fg_zpow (r : ℕ) : Group.FG (Fin r → Multiplicative ℤ) := by
+  classical
+  let gen : Finset (Fin r → Multiplicative ℤ) :=
+    Finset.univ.image (fun i : Fin r => Pi.mulSingle i (Multiplicative.ofAdd (1 : ℤ)))
+  refine Group.fg_iff.mpr ⟨(gen : Set _), ?_, gen.finite_toSet⟩
+  rw [eq_top_iff]
+  intro f _
+  have hf : f = ∏ i : Fin r, (Pi.mulSingle i (Multiplicative.ofAdd (1 : ℤ))) ^ (Multiplicative.toAdd (f i)) := by
+    funext j
+    rw [Finset.prod_apply, Finset.prod_eq_single j]
+    · change f j = ((Pi.mulSingle j (Multiplicative.ofAdd (1 : ℤ)) : Fin r → Multiplicative ℤ) j) ^
+        (Multiplicative.toAdd (f j))
+      rw [Pi.mulSingle_eq_same]
+      apply Multiplicative.toAdd.injective
+      simp
+    · intro b _ hbj; simp [Pi.mulSingle_eq_of_ne (Ne.symm hbj)]
+    · intro hj; exact (hj (Finset.mem_univ j)).elim
+  rw [hf]
+  refine Subgroup.prod_mem _ fun i _ => Subgroup.zpow_mem _ ?_ _
+  exact Subgroup.subset_closure (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
+
+theorem iso_zpow_of_sameFiniteQuotientSet_zpow
+    (G : Type) [Group G] [Group.FG G] (hRF : IsResiduallyFinite G) (r : ℕ)
+    (hsame : HasSameFiniteQuotientSet G (Fin r → Multiplicative ℤ)) :
+    Nonempty (G ≃* (Fin r → Multiplicative ℤ)) := by
+  have : Group.FG (Fin r → Multiplicative ℤ) := fg_zpow r
+  have hcomm : ∀ x y : G, x * y = y * x := by
+    apply comm_of_rf_and_finite_quotients_comm G hRF
+    intro Q _ _ φ x y
+    have : Finite φ.range := inferInstance
+    obtain ⟨ψ, hψ⟩ := (hsame φ.range).mp ⟨φ.rangeRestrict, φ.rangeRestrict_surjective⟩
+    obtain ⟨a, ha⟩ := hψ (φ.rangeRestrict x)
+    obtain ⟨b, hb⟩ := hψ (φ.rangeRestrict y)
+    have h1 : (ψ a).1 * (ψ b).1 = (ψ b).1 * (ψ a).1 := by
+      have : ψ (a * b) = ψ (b * a) := by rw [mul_comm]
+      simpa only [map_mul, Subgroup.coe_mul] using congrArg Subtype.val this
+    have hax : (ψ a).1 = φ x := congrArg Subtype.val ha
+    have hby : (ψ b).1 = φ y := congrArg Subtype.val hb
+    rwa [hax, hby] at h1
+  let _ : CommGroup G := { ‹Group G› with mul_comm := hcomm }
+  have hcard : ∀ (p : ℕ) [Fact p.Prime], Nat.card (G →* Multiplicative (ZMod p)) = p ^ r := by
+    intro p hp
+    have h1 := hom_card_eq_of_same_finite_quotient_set hsame (Multiplicative (ZMod p))
+    rw [h1]
+    let e : ((Fin r → Multiplicative ℤ) →* Multiplicative (ZMod p)) ≃ (Fin r → ZMod p) :=
+      { toFun := fun φ i => Multiplicative.toAdd (φ (Pi.mulSingle i (Multiplicative.ofAdd (1 : ℤ))))
+        invFun := fun v =>
+          { toFun := fun f =>
+              Multiplicative.ofAdd (∑ i : Fin r, ((Multiplicative.toAdd (f i) : ℤ) : ZMod p) * v i)
+            map_one' := by simp
+            map_mul' := fun f g => by
+              simp only [Pi.mul_apply, toAdd_mul, Int.cast_add, add_mul, Finset.sum_add_distrib, ofAdd_add] }
+        left_inv := fun φ => by
+          apply MonoidHom.ext
+          intro f
+          have hf : f = ∏ i : Fin r,
+              (Pi.mulSingle i (Multiplicative.ofAdd (1 : ℤ))) ^ (Multiplicative.toAdd (f i)) := by
+            funext j
+            rw [Finset.prod_apply, Finset.prod_eq_single j]
+            · change f j = ((Pi.mulSingle j (Multiplicative.ofAdd (1 : ℤ)) : Fin r → Multiplicative ℤ) j) ^
+                (Multiplicative.toAdd (f j))
+              rw [Pi.mulSingle_eq_same]
+              apply Multiplicative.toAdd.injective; simp
+            · intro b _ hbj; simp [Pi.mulSingle_eq_of_ne (Ne.symm hbj)]
+            · intro hj; exact (hj (Finset.mem_univ j)).elim
+          conv_rhs => rw [hf]
+          simp only [map_prod, map_zpow, MonoidHom.coe_mk, OneHom.coe_mk]
+          apply Multiplicative.toAdd.injective
+          simp only [toAdd_ofAdd, toAdd_prod, toAdd_zpow]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [zsmul_eq_mul]
+        right_inv := fun v => by
+          funext j
+          simp only [MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]
+          rw [Finset.sum_eq_single j]
+          · simp
+          · intro b _ hbj
+            have hne : (Pi.mulSingle j (Multiplicative.ofAdd (1 : ℤ)) : Fin r → Multiplicative ℤ) b = 1 :=
+              Pi.mulSingle_eq_of_ne hbj _
+            simp [hne]
+          · intro hj; exact (hj (Finset.mem_univ j)).elim }
+    rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_fun, ZMod.card, Fintype.card_fin]
+  exact fg_commGroup_iso_zpow_of_prime_hom_card r hcard
+
 /-! ### Theorem 5.1 Proof -/
 
 theorem thm_boundary_proof (B : BoundarySeifertSystem) :
     Nonempty (B.G ≃* B.Pi) := by
   cases hcase : B.case with
   | solidOrThickenedTorus =>
-    rcases B.hcase_torus hcase with ⟨r, _, ⟨ePi⟩, hfin_comm, hG_iso⟩
-    have hcomm : ∀ x y : B.G, x * y = y * x :=
-      comm_of_rf_and_finite_quotients_comm B.G B.hG_RF hfin_comm
-    rcases hG_iso hcomm with ⟨eG⟩
+    rcases B.hcase_torus hcase with ⟨r, _, ⟨ePi⟩⟩
+    have hsame_zpow : HasSameFiniteQuotientSet B.G (Fin r → Multiplicative ℤ) := by
+      intro Q _ _
+      rw [B.hsame_quot Q]
+      constructor
+      · rintro ⟨f, hf⟩
+        exact ⟨f.comp ePi.symm.toMonoidHom, hf.comp ePi.symm.surjective⟩
+      · rintro ⟨g, hg⟩
+        exact ⟨g.comp ePi.toMonoidHom, hg.comp ePi.surjective⟩
+    rcases iso_zpow_of_sameFiniteQuotientSet_zpow B.G B.hG_RF r hsame_zpow with ⟨eG⟩
     exact ⟨eG.trans ePi.symm⟩
   | kleinBottleBundle =>
     rcases B.hcase_klein hcase with ⟨⟨sPi⟩, ⟨sG⟩⟩
     exact iso_of_split_inversion_z_by_z B.G B.Pi sG sPi
   | hyperbolicVirtuallyFree =>
-    rcases B.hcase_virtually_free hcase with ⟨ℓ, εG, εPi, hiff, hiso⟩
-    exact hiso (sign_nielsen_equiv_of_iff_all_true ℓ εG εPi hiff)
+    rcases B.hcase_virtually_free hcase with ⟨a, ℓ, p, εG, εPi, ⟨eG⟩, ⟨ePi⟩, hiff⟩
+    have hne : SignNielsenEquiv εG εPi := sign_nielsen_equiv_of_iff_all_true ℓ εG εPi hiff
+    rcases boundarySeifertGroup_iso_of_signNielsenEquiv p hne with ⟨eMid⟩
+    exact ⟨eG.trans (eMid.trans ePi.symm)⟩
 
 end BridsonSeifertProfinite.Proofs

@@ -4,3 +4,4 @@ module
 public import BridsonSeifertProfinite.Defs.Core
 public import BridsonSeifertProfinite.Defs.PaperInterfaces
 public import BridsonSeifertProfinite.Paper.Statements
+public import BridsonSeifertProfinite.Paper.MainTheorems

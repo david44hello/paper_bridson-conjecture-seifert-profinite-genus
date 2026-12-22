@@ -1,0 +1,32 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "BridsonSeifertProfinite.paper_lem_2_2_pro_two_detection",
+    "BridsonSeifertProfinite.paper_lem_2_3_compare_towers",
+    "BridsonSeifertProfinite.paper_thm_2_1_kernel_density",
+    "BridsonSeifertProfinite.paper_cor_2_4_fuchsian_recovery",
+    "BridsonSeifertProfinite.paper_thm_3_1_products",
+    "BridsonSeifertProfinite.paper_cor_3_2a_bridson_conjecture",
+    "BridsonSeifertProfinite.paper_cor_3_2bc_square_genus",
+    "BridsonSeifertProfinite.paper_abstract_stallings_embedding",
+    "BridsonSeifertProfinite.paper_thm_3_3_stallings",
+    "BridsonSeifertProfinite.paper_lem_4_2_cyclic_kernel",
+    "BridsonSeifertProfinite.paper_prop_4_3_nonorientable_example",
+    "BridsonSeifertProfinite.paper_thm_4_1a_rigid",
+    "BridsonSeifertProfinite.paper_thm_4_1b_genus",
+    "BridsonSeifertProfinite.paper_cor_4_4_prescribed",
+    "BridsonSeifertProfinite.paper_thm_5_1_boundary",
+    "BridsonSeifertProfinite.stallings_bieri_factor_surj",
+    "BridsonSeifertProfinite.prop_nonorientable_example_unconditional",
+    "BridsonSeifertProfinite.group_fg_of_augmentation_ideal_fg",
+    "BridsonSeifertProfinite.isGrothendieckHom_iff_profiniteCompletion_isIso"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
