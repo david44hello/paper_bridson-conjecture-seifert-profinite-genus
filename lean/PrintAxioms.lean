@@ -1,0 +1,48 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import BridsonSeifertProfinite
+
+/-! ### Main Theorems (All 12 Numbered Claims + Abstract Subdirect Embedding — 15 Declarations) -/
+
+#check @BridsonSeifertProfinite.paper_lem_2_2_pro_two_detection
+#print axioms BridsonSeifertProfinite.paper_lem_2_2_pro_two_detection
+#check @BridsonSeifertProfinite.paper_lem_2_3_compare_towers
+#print axioms BridsonSeifertProfinite.paper_lem_2_3_compare_towers
+#check @BridsonSeifertProfinite.paper_thm_2_1_kernel_density
+#print axioms BridsonSeifertProfinite.paper_thm_2_1_kernel_density
+#check @BridsonSeifertProfinite.paper_cor_2_4_fuchsian_recovery
+#print axioms BridsonSeifertProfinite.paper_cor_2_4_fuchsian_recovery
+#check @BridsonSeifertProfinite.paper_thm_3_1_products
+#print axioms BridsonSeifertProfinite.paper_thm_3_1_products
+#check @BridsonSeifertProfinite.paper_cor_3_2a_bridson_conjecture
+#print axioms BridsonSeifertProfinite.paper_cor_3_2a_bridson_conjecture
+#check @BridsonSeifertProfinite.paper_cor_3_2bc_square_genus
+#print axioms BridsonSeifertProfinite.paper_cor_3_2bc_square_genus
+#check @BridsonSeifertProfinite.paper_abstract_stallings_embedding
+#print axioms BridsonSeifertProfinite.paper_abstract_stallings_embedding
+#check @BridsonSeifertProfinite.paper_thm_3_3_stallings
+#print axioms BridsonSeifertProfinite.paper_thm_3_3_stallings
+#check @BridsonSeifertProfinite.paper_lem_4_2_cyclic_kernel
+#print axioms BridsonSeifertProfinite.paper_lem_4_2_cyclic_kernel
+#check @BridsonSeifertProfinite.paper_prop_4_3_nonorientable_example
+#print axioms BridsonSeifertProfinite.paper_prop_4_3_nonorientable_example
+#check @BridsonSeifertProfinite.paper_thm_4_1a_rigid
+#print axioms BridsonSeifertProfinite.paper_thm_4_1a_rigid
+#check @BridsonSeifertProfinite.paper_thm_4_1b_genus
+#print axioms BridsonSeifertProfinite.paper_thm_4_1b_genus
+#check @BridsonSeifertProfinite.paper_cor_4_4_prescribed
+#print axioms BridsonSeifertProfinite.paper_cor_4_4_prescribed
+#check @BridsonSeifertProfinite.paper_thm_5_1_boundary
+#print axioms BridsonSeifertProfinite.paper_thm_5_1_boundary
+
+/-! ### Standalone Declarations Proved with No Outside Input (4 Declarations) -/
+
+#check @BridsonSeifertProfinite.stallings_bieri_factor_surj
+#print axioms BridsonSeifertProfinite.stallings_bieri_factor_surj
+#check @BridsonSeifertProfinite.prop_nonorientable_example_unconditional
+#print axioms BridsonSeifertProfinite.prop_nonorientable_example_unconditional
+#check @BridsonSeifertProfinite.group_fg_of_augmentation_ideal_fg
+#print axioms BridsonSeifertProfinite.group_fg_of_augmentation_ideal_fg
+#check @BridsonSeifertProfinite.isGrothendieckHom_iff_profiniteCompletion_isIso
+#print axioms BridsonSeifertProfinite.isGrothendieckHom_iff_profiniteCompletion_isIso
