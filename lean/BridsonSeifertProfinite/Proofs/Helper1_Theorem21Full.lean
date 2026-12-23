@@ -27,7 +27,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Filter Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 1: Closing Theorem 2.1 (Kernel Density) & Corollary 2.4 (Fuchsian Recovery)
+/-! ### Closing Theorem 2.1 (Kernel Density) & Corollary 2.4 (Fuchsian Recovery)
 from ONLY Lemma 2.2 (`ProTwoDetection`) and `[GoelCoc Thm 1.1, GoelNonCoc Cor B]` -/
 
 /-- A discrete model `M` is either a nonabelian free group `FreeGroup (Fin r)` (`r ≥ 2`, `δ = 0`)
@@ -55,13 +55,10 @@ def FuchsianBaseModel.IsSurface : FuchsianBaseModel → Prop
   | .free _ _ => False
   | .surface _ _ => True
 
-/-- **Pro-2 detection statement (printed Lemma 2.2):**
-For a discrete model `M` (nonabelian finite-rank free or genus `≥ 2` closed orientable surface)
-and a finitely generated subgroup `A ≤ completion (GrpCat.of M.grp)` whose completion surjects
-onto `completion (GrpCat.of M.grp)` with topologically finitely generated kernel, the map from
-`A` to the maximal pro-2 quotient of `completion (GrpCat.of M.grp)` is injective — equivalently,
-every nonidentity `a ∈ A` survives in some finite 2-group continuous quotient of
-`completion (GrpCat.of M.grp)`. -/
+/-- **Pro-2 detection statement (printed Lemma 2.2).** Let `M` be a discrete model, `G` a finitely
+generated group and `f : Ĝ → M̂` a continuous surjection with topologically finitely generated
+kernel, and let `A` (finitely generated) be the image of `G` in `M̂`. Then every nonidentity `a ∈ A`
+survives in a finite continuous 2-group quotient of `M̂`, so `A` injects into the pro-2 quotient. -/
 def ProTwoDetectionStmt : Prop :=
   ∀ (M : FuchsianBaseModel) (A : Subgroup (completion (GrpCat.of M.grp)))
     [Group.FG A],

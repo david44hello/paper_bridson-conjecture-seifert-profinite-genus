@@ -19,7 +19,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 9: Full Printed Assembly of Theorem 5.1 (Seifert Groups with Boundary)
+/-! ### Full Printed Assembly of Theorem 5.1 (Seifert Groups with Boundary)
 
 Assembles ALL THREE cases of Theorem 5.1 (`[Xu §8.1]`, Section 5) directly from our proved
 modules (`Section5`, `Helper4_Theorem51Boundary`, `Lemma42Main`, `Helper1_Theorem21Full`,

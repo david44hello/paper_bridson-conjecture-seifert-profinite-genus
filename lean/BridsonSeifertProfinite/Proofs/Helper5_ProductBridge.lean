@@ -14,7 +14,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 5: Finite-Product Profinite Completion Bridge for Theorems 3.1 & 3.3
+/-! ### Finite-Product Profinite Completion Bridge for Theorems 3.1 & 3.3
 1. `profiniteCompletion_pi_iso`: `completion (∀ j, Γ j) ≃ₜ* ∀ j, completion (Γ j)`
 2. `exists_factor_aut_product`: combining factor automorphisms `α j` into one product automorphism
 3. `exists_adjusted_product_iso`: exact bridge closing `ProductProfiniteSystem.habelian_retraction`

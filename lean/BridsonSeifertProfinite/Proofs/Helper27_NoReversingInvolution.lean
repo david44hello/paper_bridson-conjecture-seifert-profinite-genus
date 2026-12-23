@@ -15,7 +15,7 @@ namespace BridsonSeifertProfinite.Proofs
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 open Equiv (Perm)
 
-/-! ### Helper 27: No orientation-reversing involutions over a nonorientable base
+/-! ### No orientation-reversing involutions over a nonorientable base
 
 Let `B` be the group of a closed 2-orbifold with nonorientable underlying surface and orientation
 character `ε`. A transitive action of `B` on a finite set `X` with an even number of points lifts

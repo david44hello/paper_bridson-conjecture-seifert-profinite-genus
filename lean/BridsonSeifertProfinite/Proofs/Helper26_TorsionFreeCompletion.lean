@@ -14,7 +14,7 @@ namespace BridsonSeifertProfinite.Proofs
 
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 26: Torsion-free completions of infinite cyclic extensions
+/-! ### Torsion-free completions of infinite cyclic extensions
 
 Let `1 → ⟨h⟩ → Π → B → 1` be an extension with infinite cyclic kernel, on which `Π` acts by signs,
 over a residually finite, virtually free or virtually surface group `B`. If `Π` is torsion-free and

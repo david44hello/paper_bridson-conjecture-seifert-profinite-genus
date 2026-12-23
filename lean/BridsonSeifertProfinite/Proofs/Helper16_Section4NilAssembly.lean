@@ -20,20 +20,20 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 16: Section 4 Nil Competitor Recognition Assembly (Subsection 4.2, Nil)
+/-! ### Section 4 Nil Competitor Recognition Assembly (Subsection 4.2, Nil)
 
-Assembles the complete Nil recognition step directly from `Helper 10`, `Helper 11`, `Helper 13`,
-`Lemma42Main`, and `Helper 3`:
+Assembles the complete Nil recognition step directly from `Helper10_Section4GeometriesCore`, `Helper11_BridgeAndSection4Prep`, `Helper13_Section4AssemblyCore`,
+`Lemma42Main`, and `Helper3_Section4RealizeAndScale`:
 Given a Nil Seifert extension `1 → ⟨hPi⟩ ≅ ℤ → Π → B → 1` over a Euclidean orbifold base `B`
 with normal finite-index translation lattice `L ≃* ℤ²` such that the pullback `πPi⁻¹(L)` is
 isomorphic to the torus circle bundle `SeifertGroup (b₀, Σ₁; ∅)` with `b₀ ≠ 0`
 (`[Wilkes Props 4.1, 4.6]`), and `completion Π` is torsion-free,
 for ANY finitely generated residually finite competitor `G` with `Φ : completion G ≅ completion Π`:
 1. `rationalB1 G₀ = 2` (derived from `torus_circle_bundle_rationalB1_eq_two` + `abelianization_iso_of_sameFiniteQuotientSet`!),
-2. `L' = A ∩ cl(L) ≃* ℤ²`, `completion A ≅ completion B`, and `closure K = H` (from `Helper 10`!),
+2. `L' = A ∩ cl(L) ≃* ℤ²`, `completion A ≅ completion B`, and `closure K = H` (from `Helper10_Section4GeometriesCore`!),
 3. `G` is torsion-free,
 4. `A ⧸ L' ≃* B ⧸ L` acts faithfully on `L'` with the same determinant character as `B ⧸ L` on `L`
-   (and `Helper 3` `bieberbach_cocycle_averaging` produces the plane crystallographic action!),
+   (and `Helper3_Section4RealizeAndScale` `bieberbach_cocycle_averaging` produces the plane crystallographic action!),
 5. Given the resulting plane crystallographic orbifold realization `eA : A ≃* OrbifoldGroup base' orders'`
    with exact cone orders and positive-genus surface cover (matching the orientation character),
    `K ≃* ℤ` (Lemma 4.2) and `∃ S', S'.base = base' ∧ S'.cones.map (·.p) = orders' ∧ Nonempty (G ≃* SeifertGroup S')`! -/

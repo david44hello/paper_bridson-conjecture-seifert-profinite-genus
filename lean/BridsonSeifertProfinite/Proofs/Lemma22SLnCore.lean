@@ -20,7 +20,7 @@ namespace BridsonSeifertProfinite.Proofs
 
 open scoped BigOperators Classical Matrix
 
-/-! ### Section 2.1 Deepened Unconditional Cores for Lemma 2.2:
+/-! ### Section 2.1 Unconditional Cores for Lemma 2.2:
 1. Nontrivial-on-`C` representation count `≤ |SL_{2^k}(K)|^d * (2^k * |K|^{(2^k)^2 - 2})^{r₀}`
 2. Minimum nontrivial complex representation dimension `|K| - 1 ≤ finrank ℂ V` of `SL_{2^k}(K)`
    over any finite field `K` of characteristic `2` (`k ≥ 1`). -/

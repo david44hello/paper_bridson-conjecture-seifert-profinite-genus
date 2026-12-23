@@ -24,13 +24,13 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical Matrix
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 24: Pieces X1 & X2 (Eliminating the Last Two Paper Arguments from Section 4 Inputs)
+/-! ### Eliminating the Last Two Paper Arguments from Section 4 Inputs
 
-1. **Piece X1 (`surfaceGroup_no_cyclic_normal`, `hyperbolic_base_no_cyclic_normal`):**
+1. **`surfaceGroup_no_cyclic_normal`, `hyperbolic_base_no_cyclic_normal`:**
    Proves that a closed orientable surface group of genus `g ≥ 2` has no nontrivial cyclic normal
    subgroup (via Riemann–Hurwitz + Schreier Betti bounds), and deduces from `[BCR, Cor. 5.2]`
    that a hyperbolic 2-orbifold base group has no nontrivial cyclic normal subgroup (Subsection 4.3, distinctness).
-2. **Piece X2 (`planeCrystallographic_of_concrete_action`):**
+2. **`planeCrystallographic_of_concrete_action`:**
    Proves the Zassenhaus / Bieberbach cocycle-averaging step in dimension 2 (Subsection 4.1, crystallographic lattice),
    reducing `PlaneLatticeRecognition` to the textbook classification of concrete reflection-free
    affine crystallographic actions on `ℝ²` (`PlaneCrystallographicActionInput`). -/
@@ -124,7 +124,7 @@ private lemma exists_generators_of_surfaceGroup_surjective {g : ℕ} {W : Type*}
   rw [hrange, ← MonoidHom.map_closure, PresentedGroup.closure_range_of,
     Subgroup.map_top_of_surjective q hq]
 
-/-- **Piece X1a:** A residually finite orientable surface group of genus `g ≥ 2` has no
+/-- A residually finite orientable surface group of genus `g ≥ 2` has no
 nontrivial cyclic normal subgroup (Riemann–Hurwitz + Schreier Betti-number count). -/
 theorem surfaceGroup_no_cyclic_normal
     {g : ℕ} (hg : 2 ≤ g) (hRF : IsResiduallyFinite (OrientableSurfaceGroup g))
@@ -191,7 +191,7 @@ private lemma normal_map_etaHom_of_finite {X : Type} [Group X] (F : Subgroup X) 
   obtain ⟨f, hf, rfl⟩ := hy
   exact ⟨x * f * x⁻¹, (inferInstance : F.Normal).conj_mem f hf x, by simp⟩
 
-/-- **Piece X1b:** Every hyperbolic 2-orbifold base group has no nontrivial cyclic normal
+/-- Every hyperbolic 2-orbifold base group has no nontrivial cyclic normal
 subgroup (from `OrbifoldBaseFactsInput`, `[BCR, Cor. 5.2]`, and finite-order classification). -/
 theorem hyperbolic_base_no_cyclic_normal
     (hOrb : OrbifoldBaseFactsInput) (hBCR52 : BCRNoFiniteNormalInput)
@@ -271,7 +271,7 @@ def PlaneCrystallographicActionInput : Prop :=
       ∃ eA : A ≃* OrbifoldGroup base' orders',
         ∀ x : A, (orbifoldOrientationChar base' orders' (eA x) : ℤ) = (M x).1.det
 
-/-- **Piece X2 (2D Bieberbach / Zassenhaus Cocycle Averaging, Subsection 4.1):**
+/-- **2D Bieberbach / Zassenhaus Cocycle Averaging, Subsection 4.1:**
 Constructs the concrete 2D affine crystallographic action `v ↦ M(x) v + t(x)` from algebraic
 lattice data `(L', eL', hfaith)`, reducing `PlaneLatticeRecognition` to
 `PlaneCrystallographicActionInput`. -/

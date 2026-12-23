@@ -3,7 +3,7 @@ module
 
 import BridsonSeifertProfinite
 
-/-! ### Deepened Printed Main Theorems (All 12 Numbered Claims + Abstract Subdirect Embedding — 15 Declarations) -/
+/-! ### Main Theorems (All 12 Numbered Claims + Abstract Subdirect Embedding — 15 Declarations) -/
 
 #check @BridsonSeifertProfinite.paper_lem_2_2_pro_two_detection
 #print axioms BridsonSeifertProfinite.paper_lem_2_2_pro_two_detection

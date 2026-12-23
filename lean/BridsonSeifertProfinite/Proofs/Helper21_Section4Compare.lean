@@ -26,9 +26,9 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 21: Piece P1 — Unified Seifert Comparison for All Bases with `χ ≤ 0`
+/-! ### Unified Seifert Comparison for All Bases with `χ ≤ 0`
 
-Joins `Helper 13`, `Helper 15`, `Helper 17`, `Helper 18`, `Lemma42Main`, and
+Joins `Helper13_Section4AssemblyCore`, `Helper15_Section4PieceT_CrossedHom`, `Helper17_Section4ConeBijection`, `Helper18_Section4CrossedMatchBridge`, `Lemma42Main`, and
 `Section4NonorientableB1` into a single theorem `seifert_compare_of_completed_fibre_iso`
 comparing any two closed orientable Seifert symbols `S₁, S₂` with `χ ≤ 0` from a profinite
 completion isomorphism `Φ` preserving the completed fibre. -/
@@ -322,10 +322,10 @@ private lemma crossed_match_of_base (S₁ S₂ : SeifertSymbol)
     rw [← ha₁, ← ha₂, hΦB] at hk
     exact hk
 
-/-- **Piece P1 (Unified Completed-Fibre Comparison for `χ ≤ 0`, Subsection 4.3):**
+/-- **Unified Completed-Fibre Comparison for `χ ≤ 0`, Subsection 4.3:**
 Let `S₁, S₂` be Seifert symbols with `χ(S₁) ≤ 0`, `χ(S₂) ≤ 0`, infinite-order fibres `h₁, h₂`,
 orbifold base facts (`OrbifoldBaseFactsInput`), and the three finite-subgroup clauses for both
-orientation-preserving base subgroups `P₁, P₂` (from `[BCR 5.1]` when `χ < 0` or `Helper 20` P2
+orientation-preserving base subgroups `P₁, P₂` (from `[BCR 5.1]` when `χ < 0` or `Helper20_Section4P2AndP5`
 when `χ = 0`).
 If `Φ : completion (SeifertGroup S₁) ≅ completion (SeifertGroup S₂)` preserves the completed
 fibre (`x ∈ seifertCompletedFibre S₁ ↔ Φ x ∈ seifertCompletedFibre S₂`), then:

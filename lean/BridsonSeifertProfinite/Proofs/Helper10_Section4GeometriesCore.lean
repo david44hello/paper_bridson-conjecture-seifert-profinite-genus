@@ -22,7 +22,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 10: Section 4 Remaining Own Steps (Abelianization, Flat, Nil, Euclidean Max Finite)
+/-! ### Section 4 (Abelianization, Flat, Nil, Euclidean Max Finite)
 
 Proves four completely unconditional Section 4 cores (Subsections 4.2–4.3):
 1. `abelianization_iso_of_sameFiniteQuotientSet`: f.g. groups with the same finite quotients have
@@ -560,9 +560,11 @@ theorem abelianization_iso_of_sameFiniteQuotientSet
 def conjOnNormal {A : Type} [Group A] (N : Subgroup A) [N.Normal] (a : A) : N ≃* N where
   toFun y := ⟨a * y.1 * a⁻¹, ‹N.Normal›.conj_mem y.1 y.2 a⟩
   invFun y := ⟨a⁻¹ * y.1 * a, by simpa using ‹N.Normal›.conj_mem y.1 y.2 a⁻¹⟩
-  left_inv y := Subtype.ext (by group)
-  right_inv y := Subtype.ext (by group)
-  map_mul' y₁ y₂ := Subtype.ext (by simp only [Subgroup.coe_mul]; group)
+  left_inv y := Subtype.ext (by
+    simp only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one])
+  right_inv y := Subtype.ext (by
+    simp only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one])
+  map_mul' _ _ := Subtype.ext conj_mul.symm
 
 /-- **Step 2 (Flat Geometry Lattice, Quotient Action & Abelianization Recognition, Subsection 4.2, Flat):**
 Let `Π` be finitely generated with a normal finite-index translation lattice `L ≃* ℤ^d`, and let

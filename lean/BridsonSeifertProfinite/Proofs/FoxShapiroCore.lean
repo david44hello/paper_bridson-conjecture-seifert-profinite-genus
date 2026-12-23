@@ -24,7 +24,7 @@ open Filter Topology
 
 /-! ### 100% Unconditional Lemma 2.3 via Fox Derivatives and Shapiro's Lemma -/
 
-/-- `ℚ`-vector space `Hom(N, ℚ)` whose `ℚ`-dimension is the rational first Betti number `b₁(N; ℚ)`. -/
+/-- `ℚ`-vector space `Hom(N, ℚ)`. For finitely generated `N` its dimension is the rational first Betti number `b₁(N; ℚ)`. -/
 abbrev HomToRat (N : Type*) [Group N] := Additive (N →* Multiplicative ℚ)
 
 noncomputable instance instModuleRatHomToRat (N : Type*) [Group N] :
@@ -65,7 +65,7 @@ noncomputable instance instModuleRatHomToRat (N : Type*) [Group N] :
     change Multiplicative.ofAdd (0 * Multiplicative.toAdd (Additive.toMul f n)) = 1
     simp
 
-/-- Rational first Betti number `b₁(N; ℚ) = dim_ℚ Hom(N, ℚ)` (via `Module.finrank`). -/
+/-- `Module.finrank` of `Hom(N, ℚ)` over `ℚ`. For finitely generated `N` this is the dimension, the rational first Betti number `b₁(N; ℚ)`. -/
 noncomputable def rationalB1 (N : Type*) [Group N] : ℕ :=
   Module.finrank ℚ (HomToRat N)
 

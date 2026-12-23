@@ -13,9 +13,9 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 17: Cone-Order-Preserving Bijection from `[BCR, Theorem 5.1]` on `P = ker(ε)`
+/-! ### Cone-Order-Preserving Bijection from `[BCR, Theorem 5.1]` on `P = ker(ε)`
 
-Uses `Helper 14`'s canonical `SeifertBaseGroup`, `orbifoldOrientationChar`, and `seifertBaseConeGen`,
+Uses `Helper14_Section4PieceD_Distinctness`'s canonical `SeifertBaseGroup`, `orbifoldOrientationChar`, and `seifertBaseConeGen`,
 with the `C ≠ ⊥` guard in `hexh₁` / `hexh₂` so bases without cone points work cleanly. -/
 
 lemma seifertBaseConeGen_mem_oriChar_ker (S : SeifertSymbol) (i : Fin S.cones.length) :

@@ -152,9 +152,7 @@ theorem surjective_of_fg_abelian_dense {A B : Type*} [AddCommGroup A] [AddCommGr
 
 /-! ### 3. Unconditional Profinite Recognition of Finitely Generated Free Abelian Groups -/
 
-/-- Unconditional discharge of `CyclicKernelSystem.hiso_Z_of_fg_inj`, `BoundarySeifertSystem.hcase_torus`,
-and `ClosedSeifertSystem.hs2xR_models` (abelian case):
-any finitely generated commutative group `G` that has the same number of homomorphisms into
+/-- Any finitely generated commutative group `G` that has the same number of homomorphisms into
 every prime-order cyclic group `Multiplicative (ZMod p)` as `ℤ^r` is isomorphic to
 `Fin r → Multiplicative ℤ`! -/
 theorem fg_commGroup_iso_zpow_of_prime_hom_card {G : Type*} [CommGroup G] [Group.FG G] (r : ℕ)

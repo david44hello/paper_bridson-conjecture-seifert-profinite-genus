@@ -20,7 +20,7 @@ namespace BridsonSeifertProfinite.Proofs
 
 open scoped BigOperators Classical
 
-/-! ### Helper 3: Section 4 Pure-Algebraic Cores (Bieberbach Cocycle Averaging,
+/-! ### Section 4 Pure-Algebraic Cores (Bieberbach Cocycle Averaging,
 Torsion-Free Seifert Extension Realization, and Completed-Abelianization Scaling Equations) -/
 
 /-- **Step 1 (Bieberbach Cocycle Averaging, Subsection 4.1, crystallographic lattice):**
@@ -112,8 +112,8 @@ theorem bieberbach_cocycle_averaging
     linear_combination -hsum
 
 /-- Concrete standard 2-orbifold group (no mirror boundary) for a base surface `base` and cone
-orders `orders : List ℕ` (each `> 1`):
-`⟨a_i, surfU_j, surfV_j, crosscap_j | a_i^{p_i} = 1, (∏ a_i) * surfaceWord = 1⟩`. -/
+orders `orders : List ℕ` (the statements take each `> 1`):
+`⟨a_i, surfU_j, surfV_j, crosscap_j | a_i^{p_i} = 1, (∏ a_i) * orbifoldSurfaceWord = 1⟩`. -/
 inductive OrbifoldGen (base : BaseSurface) (k : ℕ) where
   | a (i : Fin k)
   | surfU (j : Fin base.orientGenus)

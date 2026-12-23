@@ -14,23 +14,23 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 15: Section 4 Piece A (Arithmetic) + Piece T (Crossed-Hom Comparison, No Double Cover)
+/-! ### Section 4: Arithmetic and Crossed-Hom Comparison, No Double Cover
 
-Proves both Piece A and Piece T, comparing any two closed orientable Seifert symbols `S₁, S₂`
+Proves the arithmetic step and the crossed-hom step, comparing any two closed orientable Seifert symbols `S₁, S₂`
 (orientable or nonorientable base) directly without an index-2 Reidemeister–Schreier double-cover
 isomorphism:
-1. `SeifertSymbol.clearedEuler` and `seifert_match_of_finite_levels` (Piece A, proved without
+1. `SeifertSymbol.clearedEuler` and `seifert_match_of_finite_levels` (arithmetic, proved without
    inputs).
 2. Orientation character `seifertOriChar : SeifertGroup S →* ℤˣ` and the finite crossed-hom
    target `SignedSemidirect M = M ⋊ ℤˣ`.
-3. `seifert_compare_via_crossed_hom` (Piece T + Piece A, proved without inputs). -/
+3. `seifert_compare_via_crossed_hom` (crossed-hom comparison, proved without inputs). -/
 
 /-- Cleared integer Euler numerator `d * b + ∑ (d / p_i) * q_i` where `d = S.lcmOrders`. -/
 def _root_.BridsonSeifertProfinite.SeifertSymbol.clearedEuler (S : SeifertSymbol) : ℤ :=
   (S.lcmOrders : ℤ) * S.b + ∑ i : Fin S.cones.length,
     ((S.lcmOrders / (S.cones.get i).p : ℕ) : ℤ) * ((S.cones.get i).q : ℤ)
 
-/-! ### Arithmetic lemmas for Piece A -/
+/-! ### Arithmetic lemmas -/
 
 private lemma lcmOrders_dvd_of_forall (S : SeifertSymbol) (m : ℕ)
     (h : ∀ i, (S.cones.get i).p ∣ m) : S.lcmOrders ∣ m := by
@@ -164,7 +164,7 @@ private lemma nat_eq_of_cast_eq {p q q' : ℕ} (hq : q < p) (hq' : q' < p)
   have h1 := (ZMod.natCast_eq_natCast_iff' _ _ _).mp h
   rwa [Nat.mod_eq_of_lt hq, Nat.mod_eq_of_lt hq'] at h1
 
-/-- **Step 1 (Piece A — Pure Arithmetic, 100% Unconditional, Orientable & Nonorientable):** -/
+/-- **Step 1 (Pure Arithmetic, 100% Unconditional, Orientable & Nonorientable):** -/
 theorem seifert_match_of_finite_levels
     (S₁ S₂ : SeifertSymbol) (hbase : S₁.base = S₂.base)
     (σ : Fin S₁.cones.length ≃ Fin S₂.cones.length)
@@ -725,7 +725,7 @@ private lemma scaling_of_crossed_match {S₁ S₂ : SeifertSymbol}
     simp only [Int.cast_add, Int.cast_mul, Int.cast_sum, Int.cast_natCast]
     exact hscale.2
 
-/-- **Step 2 (Piece T + Piece A — Unified Orientable & Nonorientable Seifert Comparison!):** -/
+/-- **Step 2 (Unified Orientable & Nonorientable Seifert Comparison!):** -/
 theorem seifert_compare_via_crossed_hom
     (S₁ S₂ : SeifertSymbol) (hbase : S₁.base = S₂.base)
     (σ : Fin S₁.cones.length ≃ Fin S₂.cones.length)

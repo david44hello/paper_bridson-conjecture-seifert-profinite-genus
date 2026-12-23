@@ -136,8 +136,7 @@ private lemma exists_two_hom_agree_on_subgroup {F : Type} [Group F] [Finite F]
     rw [hL, hR] at hval
     cases hval
 
-/-- Unconditional discharge of `ProductProfiniteSystem.hinj_of_prof_iso`:
-a residually finite group embeds injectively under any Grothendieck homomorphism. -/
+/-- A residually finite group embeds injectively under any Grothendieck homomorphism. -/
 theorem injective_of_rf_of_isGrothendieckHom {G D : Type} [Group G] [Group D]
     (φ : G →* D) (hRF : IsResiduallyFinite G) (hG : IsGrothendieckHom φ) :
     Function.Injective φ := by
@@ -173,8 +172,7 @@ theorem surjective_comp_of_isGrothendieckHom {G D F : Type} [Group G] [Group D]
   obtain ⟨d, rfl⟩ := hπ y
   exact congrArg (fun f : D →* Q => f d) hpi_eq
 
-/-- Unconditional discharge of `ProductProfiniteSystem.hD0_coset_meeting`:
-for ANY finite-index subgroup `D₀ ≤ D`, the image of a Grothendieck homomorphism `φ : G →* D`
+/-- For any finite-index subgroup `D₀ ≤ D`, the image of a Grothendieck homomorphism `φ : G →* D`
 meets every left coset of `D₀`. -/
 theorem coset_meeting_of_isGrothendieckHom {G D : Type} [Group G] [Group D]
     (φ : G →* D) (hG : IsGrothendieckHom φ) (D₀ : Subgroup D) [D₀.FiniteIndex] :
@@ -196,8 +194,7 @@ theorem coset_meeting_of_isGrothendieckHom {G D : Type} [Group G] [Group D]
   refine ⟨φ x, ⟨x, rfl⟩, (φ x)⁻¹ * d, Subgroup.normalCore_le D₀ hmemN, ?_⟩
   group
 
-/-- Unconditional discharge of `ProductProfiniteSystem.hD0_dense`:
-for ANY finite-index subgroup `D₀ ≤ D`, `φ.range ∩ D₀` is profinitely dense in `D₀`. -/
+/-- For any finite-index subgroup `D₀ ≤ D`, `φ.range ∩ D₀` is profinitely dense in `D₀`. -/
 theorem dense_in_finiteIndex_of_isGrothendieckHom {G D : Type} [Group G] [Group D]
     (φ : G →* D) (hG : IsGrothendieckHom φ) (D₀ : Subgroup D) [D₀.FiniteIndex]
     (Q : Type) [Group Q] [Finite Q] (q : D₀ →* Q) (x : D₀) :

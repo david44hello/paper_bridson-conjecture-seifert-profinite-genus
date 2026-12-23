@@ -353,7 +353,7 @@ theorem thm_stallings_of_fuchsianRecovery (hFuchs : FuchsianRecoveryProp)
   obtain ⟨φ, hinj, _, hsurj⟩ := public_abstract_stallings_embedding_of_fuchsianRecovery hFuchs St
   exact ⟨MulEquiv.ofBijective φ ⟨hinj, hsurj hfp2⟩⟩
 
-/-- Concrete Stallings-Bieri specialization (`s ≥ 3`, `rank i = 2`, `m = 1`, `stallingsBieriSum s`). -/
+/-- The sum `stallingsBieriSum s` maps each factor `F_2` onto `ℤ`. Theorem 3.3 needs this as a hypothesis. -/
 theorem stallings_bieri_factor_surj (s : ℕ) (i : Fin s) :
     Function.Surjective (fun x : FreeGroup (Fin 2) => stallingsBieriSum s (Pi.mulSingle i x)) := by
   intro v
@@ -374,7 +374,7 @@ theorem stallings_bieri_factor_surj (s : ℕ) (i : Fin s) :
   · intro hi
     exact (hi (Finset.mem_univ i)).elim
 
-/-! ### Unconditional Corollary 3.2(b) on the Actual Quotient of F.G. Grothendieck Subgroups of `F_r × F_r` -/
+/-! ### Corollary 3.2(b) on the actual quotient of f.g. Grothendieck subgroups of `F_r × F_r`: countable without input, infinite from `bridsonFamily` -/
 
 /-- Finitely generated Grothendieck subgroups of `FreeGroup (Fin r) × FreeGroup (Fin r)`. -/
 abbrev GrothSquareSubgroup (r : ℕ) : Type :=

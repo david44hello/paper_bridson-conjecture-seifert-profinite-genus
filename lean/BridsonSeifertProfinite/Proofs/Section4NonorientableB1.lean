@@ -13,7 +13,7 @@ open scoped BigOperators Classical
 
 /-! ### Nonorientable Orbifold First Betti Number (`b₁ = g - 1`)
 
-Completes the base-surface genus recovery for nonorientable bases (matching `Helper13`'s
+Completes the base-surface genus recovery for nonorientable bases (matching `Helper13_Section4AssemblyCore`'s
 orientable `b₁ = 2g`): for `g ≥ 1` crosscaps and any cone orders `orders` with `∀ p ∈ orders, 1 ≤ p`,
 `rationalB1 (OrbifoldGroup (.nonorientable g hg) orders) = g - 1`. -/
 

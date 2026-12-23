@@ -13,7 +13,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Matrix
 open Equiv (swap)
 
-/-! ### Helper 25: Cone clauses for Euclidean base orbifolds
+/-! ### Cone clauses for Euclidean base orbifolds
 
 For a closed Euclidean 2-orbifold group `B` with orientation-preserving subgroup `P`, the cone
 subgroups `⟨a_i⟩` are maximal finite in `P`, they represent every nontrivial maximal finite

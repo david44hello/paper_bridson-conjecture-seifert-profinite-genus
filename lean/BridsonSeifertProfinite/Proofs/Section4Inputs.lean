@@ -19,7 +19,7 @@ open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
 /-! ### Inputs of Section 4
 
-Shared definitions for the Section 4 assembly (`Helper 21`, `Helper 22`, and
+Shared definitions for the Section 4 assembly (`Helper21_Section4Compare`, `Helper22_Section4NilAndHypCompetitors`, and
 `Section4PrintedTheorems`), each stated on concrete groups with its sources. -/
 
 /-- Orbifold Euler characteristic of a closed 2-orbifold `(base; orders)`. -/
@@ -34,9 +34,8 @@ lemma orbChi_seifertSymbol (S : SeifertSymbol) :
 lemma orbifoldConeGen_mem_oriChar_ker (base : BaseSurface) (orders : List ℕ)
     (i : Fin orders.length) :
     (PresentedGroup.of (.a i) : OrbifoldGroup base orders) ∈
-      (orbifoldOrientationChar base orders).ker := by
-  change orbifoldOrientationChar base orders (PresentedGroup.of (.a i)) = 1
-  simp [orbifoldOrientationChar]
+      (orbifoldOrientationChar base orders).ker :=
+  MonoidHom.mem_ker.mpr (PresentedGroup.toGroup.of _)
 
 /-- Continuous extension of `orbifoldOrientationChar base orders` to the profinite completion. -/
 noncomputable def orbifoldProfOriChar (base : BaseSurface) (orders : List ℕ) :
@@ -45,7 +44,8 @@ noncomputable def orbifoldProfOriChar (base : BaseSurface) (orders : List ℕ) :
   have _ : DiscreteTopology ℤˣ := ⟨rfl⟩
   have _ : IsTopologicalGroup ℤˣ := {}
   have _ : CompactSpace ℤˣ := Finite.compactSpace
-  have _ : TotallyDisconnectedSpace ℤˣ := inferInstance
+  have _ : TotallyDisconnectedSpace ℤˣ :=
+    @TotallySeparatedSpace.totallyDisconnectedSpace _ _ (TotallySeparatedSpace.of_discrete _)
   profHom (lift (P := ProfiniteGrp.of ℤˣ) (GrpCat.ofHom (orbifoldOrientationChar base orders)))
 
 /-- Continuous extension of the base orientation character of `S` to `completion (SeifertBaseGroup S)`. -/
@@ -78,7 +78,7 @@ For every closed 2-orbifold `(base; orders)` with all `p > 1` and `orbChi ≤ 0`
 4. when `orbChi base orders < 0` (hyperbolic case only), in the orientation-preserving index-`≤ 2`
    subgroup `P = ker ε`, each `⟨a_i⟩` is maximal finite, every nontrivial maximal finite subgroup
    of `P` is `B`-conjugate to some `⟨a_i⟩`, and distinct `⟨a_i⟩, ⟨a_j⟩` are not `B`-conjugate.
-(Sources for clauses 4–6 in the hyperbolic case: orientable bases — Davis–Pearson, Proc. AMS 131
+(Sources for clause 4 in the hyperbolic case: orientable bases — Davis–Pearson, Proc. AMS 131
 (2003), arXiv:math/0201091, Introduction; Katok, *Fuchsian Groups* (1992), Thm. 3.5.2;
 Broughton–Wootton, arXiv:1003.3262, Thm. 2(3); nonorientable bases — `[GoelNEC, Lem. 8.4]`.
 The Euclidean case `orbChi = 0` is proved directly in Lean in
@@ -159,7 +159,8 @@ def OrientableHypRecognitionInput : Prop :=
 A finitely generated residually finite `A` with the same profinite completion as a nonorientable
 hyperbolic base `SeifertBaseGroup S` and no orientation-reversing involution (`χA x = -1 → x^2 ≠ 1`)
 is isomorphic to a reflection-free nonorientable orbifold group with matching orientation character
-and equal orbifold Euler characteristic (`GoelNEC 8.3(3)`). -/
+and equal orbifold Euler characteristic (`GoelNEC 8.3(3)`). Here `χA` is the pullback of the orientation character of the base
+along the given isomorphism of the profinite completions. -/
 def NECRecognitionInput : Prop :=
   ∀ S : SeifertSymbol, S.isHyperbolicBase → S.base.isOrientable = false →
   ∀ (A : Type) [Group A] [Group.FG A], IsResiduallyFinite A →
@@ -174,8 +175,8 @@ def NECRecognitionInput : Prop :=
         ∀ x : A, orbifoldOrientationChar (.nonorientable g' hg') orders' (eA x) = χA x
 
 /-- **Textbook Euclidean 2-Orbifold Lattice (`orbChi = 0`):**
-Every closed Euclidean 2-orbifold group `B = OrbifoldGroup base orders` (`orbChi = 0`) has a
-normal finite-index translation lattice `L ≃* ℤ²` inside `P = ker ε` such that `B ⧸ L` acts
+Every closed Euclidean 2-orbifold group without mirrors `B = OrbifoldGroup base orders` (`orbChi = 0`)
+has a normal finite-index translation lattice `L ≃* ℤ²` inside `P = ker ε` such that `B ⧸ L` acts
 faithfully on `L` with determinant `ε`, `P ⧸ L` is cyclic, and no element of `P \ L` fixes a
 nontrivial element of `L`. -/
 def EuclideanLatticeInput : Prop :=

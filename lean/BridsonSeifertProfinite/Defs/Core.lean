@@ -218,16 +218,16 @@ def seifertRP2_14 : SeifertSymbol where
   b := -1
   base := .nonorientable 1 (Nat.le_refl 1)
   cones :=
-    [ ⟨5, 1, by omega, by omega, by omega, by decide⟩,
-      ⟨5, 4, by omega, by omega, by omega, by decide⟩ ]
+    [ ⟨5, 1, by decide, by decide, by decide, by decide⟩,
+      ⟨5, 4, by decide, by decide, by decide, by decide⟩ ]
 
 /-- Second concrete symbol of Proposition 4.3: `(-1, ℝP²; (5, 2), (5, 3))`. -/
 def seifertRP2_23 : SeifertSymbol where
   b := -1
   base := .nonorientable 1 (Nat.le_refl 1)
   cones :=
-    [ ⟨5, 2, by omega, by omega, by omega, by decide⟩,
-      ⟨5, 3, by omega, by omega, by omega, by decide⟩ ]
+    [ ⟨5, 2, by decide, by decide, by decide, by decide⟩,
+      ⟨5, 3, by decide, by decide, by decide, by decide⟩ ]
 
 /-- Generators of the standard closed orientable Seifert presentation. -/
 inductive SeifertGen (S : SeifertSymbol) where
@@ -276,9 +276,10 @@ abbrev OrientableSurfaceGroup (g : ℕ) : Type :=
   PresentedGroup ({ orientableSurfaceRelator g } : Set (FreeGroup (OrientableSurfaceGen g)))
 
 /-- Elements of `G` that generate it and satisfy the relations of the Seifert presentation of `S`
-over `ℝP²`. The structure does not say that these relations present `G`, that `S.base` is `ℝP²`,
-or that `h` has infinite order. For a symbol `S` over `ℝP²` the group `SeifertGroup S` has this
-structure (`SeifertGroup.rp2Presentation`). -/
+over `ℝP²`, except one: the structure does not ask that the cone generators commute with `h`. It
+also does not say that these relations present `G`, that `S.base` is `ℝP²`, or that `h` has
+infinite order. For a symbol `S` over `ℝP²` the group `SeifertGroup S` has this structure
+(`SeifertGroup.rp2Presentation`). -/
 structure IsRP2SeifertPresentation (G : Type*) [Group G] (S : SeifertSymbol) where
   h : G
   c : G

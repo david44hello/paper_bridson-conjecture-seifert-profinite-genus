@@ -13,7 +13,7 @@ namespace BridsonSeifertProfinite.Proofs
 
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 28: Torsion-Free Profinite Completion of Closed Seifert Groups (`χ ≤ 0`)
+/-! ### Torsion-Free Profinite Completion of Closed Seifert Groups (`χ ≤ 0`)
 
 Combines `Helper26_TorsionFreeCompletion` and `Helper27_NoReversingInvolution` with
 finite-subgroup conjugacy in the orientation-preserving base subgroup `P = ker ε`. -/

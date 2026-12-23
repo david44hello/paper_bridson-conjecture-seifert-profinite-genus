@@ -16,7 +16,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators
 open Filter Topology Matrix
 
-/-! ### Section 2.1 Deepened Unconditional Cores (`SL_{2^k}`, Embedding, `|SL_n|`, Centralizer) -/
+/-! ### Section 2.1 Unconditional Cores (`SL_{2^k}`, Embedding, `|SL_n|`, Centralizer) -/
 
 /-- Full trivial center of `SL_{2^k}(K)` over any field `K` of characteristic `2`:
 combines Mathlib's `Matrix.SpecialLinearGroup.mem_center_iff` (central matrices in `SL_n`

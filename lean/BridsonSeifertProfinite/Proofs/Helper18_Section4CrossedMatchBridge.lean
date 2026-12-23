@@ -16,10 +16,10 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 18: Completed Fibre & `Φ ↦ HasCrossedCompletionConeMatch` Bridge (Subsection 4.3)
+/-! ### Completed Fibre & `Φ ↦ HasCrossedCompletionConeMatch` Bridge (Subsection 4.3)
 
 Proves the three cleared bridge theorems connecting completed base cone-conjugacy to
-`Helper 15`'s `HasCrossedCompletionConeMatch`:
+`Helper15_Section4PieceT_CrossedHom`'s `HasCrossedCompletionConeMatch`:
 1. `seifertCompletedFibre_normal_and_conj`: normality, commutativity, and `x * z * x⁻¹ = z ^ ε(x)`.
 2. `seifertCompletedFibre_iso_completion_int`: `H(S) ≃ₜ* completion (Multiplicative ℤ)`.
 3. `crossed_completion_cone_match_of_base_conj`: derives `lam : (ZMod n)ˣ`, `k, m, g`, mod-`H₂^n`
@@ -344,7 +344,7 @@ private lemma cone_power_identity {K : Type*} [Group K] {A T b g t w : K} {k m e
     mul_comm n p]
 
 /-- **Bridge `Φ ↦ HasCrossedCompletionConeMatch` (Subsection 4.3):**
-Derives the exact mod-`H₂^n` fibre/cone lifts and crossed cone equation matching `Helper 15`'s
+Derives the exact mod-`H₂^n` fibre/cone lifts and crossed cone equation matching `Helper15_Section4PieceT_CrossedHom`'s
 `HasCrossedCompletionConeMatch` directly from fibre preservation and base cone-conjugacy modulo `H₂`. -/
 theorem crossed_completion_cone_match_of_base_conj
     (S₁ S₂ : SeifertSymbol)

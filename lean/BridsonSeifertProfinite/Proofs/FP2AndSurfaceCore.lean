@@ -29,7 +29,7 @@ theorem augmentationMap_single (G : Type*) [Group G] (g : G) (c : ℚ) :
     augmentationMap G (MonoidAlgebra.single g c) = c := by
   simp [augmentationMap]
 
-/-- Unconditional Section 3 Corollary 3.2 proof (`FP₂(ℚ) ⇒ FP₁(ℚ) ⇒ Group.FG`, Section 3, Corollary 3.2):
+/-- One step in the proof of Corollary 3.2(a), with no outside input:
 if the augmentation ideal `ker (augmentationMap G)` is finitely generated as a left `ℚ[G]`-module,
 then the finitely many group elements appearing in the supports of the generators generate `G`. -/
 theorem group_fg_of_augmentation_ideal_fg (G : Type*) [Group G]
@@ -136,9 +136,11 @@ theorem group_fg_of_augmentation_ideal_fg (G : Type*) [Group G]
 
 /-- Wrapper `TrivialRat G` for `ℚ` carrying the trivial `MonoidAlgebra ℚ G`-module structure
 `a • q = ⟨(augmentationMap G a) * q.val⟩` without polluting global `Module _ ℚ` typeclass search. -/
-@[ext]
 structure TrivialRat (_G : Type*) where
   val : ℚ
+
+@[ext] theorem TrivialRat.ext {G : Type*} {x y : TrivialRat G} (h : x.val = y.val) : x = y :=
+  congrArg TrivialRat.mk h
 
 instance instAddCommGroupTrivialRat (G : Type*) : AddCommGroup (TrivialRat G) where
   add x y := ⟨x.val + y.val⟩

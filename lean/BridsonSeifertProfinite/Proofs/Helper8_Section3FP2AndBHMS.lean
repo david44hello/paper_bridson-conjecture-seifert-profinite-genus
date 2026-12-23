@@ -21,7 +21,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 8: Real `FP₂(ℚ)` Definition, `[BHMS]` / `[BW]` Outside Inputs, and Section 3 Closure
+/-! ### Real `FP₂(ℚ)` Definition, `[BHMS]` / `[BW]` Outside Inputs, and Section 3 Closure
 
 Supplies:
 1. Textbook definitions `IsFP2Q`, `IsResiduallyFree`, `IsFinitelyPresented`, and `IsProfiniteClosed`.
@@ -32,7 +32,7 @@ Supplies:
    - `BWThmBInput` (`[BW Thm B]`, arXiv:0706.4247)
    - `SurfaceResiduallyFreeInput` (`[BW pp. 1–2]`, Baumslag 1962)
 3. Our own Section 3 proofs closing Theorem 3.1(c), Corollary 3.2, and all three prepared
-   hypotheses of Theorem 3.3 (`Helper7`). -/
+   hypotheses of Theorem 3.3 (`Helper7_Section3FullAssembly`). -/
 
 /-- Type `FP₂(ℚ)` (Bieri): the trivial `ℚ[G]`-module `TrivialRat G` admits an exact sequence
 `P₂ → P₁ → P₀ → TrivialRat G → 0` of finitely generated projective left `ℚ[G]`-modules. -/
@@ -522,10 +522,10 @@ theorem stallings_fp2_closed_of_bhms_bw
   range_isProfiniteClosed_of_fp2 hBHMS_D hBW_B
     (isResiduallyFree_pi fun _ => freeGroup_isResiduallyFree) hfp2 u hu
 
-/-- **Theorem 3.3 Own Steps (Subsection 3.3):**
+/-- **Theorem 3.3, the steps of Subsection 3.3:**
 For `D = ∀ i : Fin s, FreeGroup (Fin (rank i))` (`3 ≤ s`) and `χ : D →* ℤ^m` surjective on each
 factor, `S = χ.ker` projects onto every pair of factors, so `[BHMS Thm A, Prop 3.2(3), Thm D]`
-and `[BW Thm B]` yield all three hypotheses needed by `Helper7`'s `thm_stallings_assembled`:
+and `[BW Thm B]` yield all three hypotheses needed by `Helper7_Section3FullAssembly`'s `thm_stallings_assembled`:
 1. Every coordinate projection `S → F_{r_i}` has finitely generated kernel.
 2. `S` inherits the full profinite topology of `D` (`ProfiniteSubgroupInjective S`).
 3. For any `G` of type `IsFP2Q G` and any injective `u : G →* D`, `u.range` is profinitely
@@ -554,7 +554,7 @@ theorem stallings_hypotheses_of_bhms_bw
 Note that `G` is NOT assumed finitely generated (`Group.FG G` is DERIVED from `IsFP2Q G` via
 `isFP2Q_imp_fg`, matching Section 3, Corollary 3.2!), and NO surface residual-freeness input is needed
 since every factor is free or `ℤ`. Takes the Theorem 3.1(a) embedding property as a hypothesis
-so this module builds independently in parallel with `Helper7`. -/
+so this module builds independently in parallel with `Helper7_Section3FullAssembly`. -/
 theorem cor_bridson_conjecture_fp2_full
     (hBHMS_D : BHMSThmDInput)
     (hBW_B : BWThmBInput)

@@ -33,7 +33,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical Matrix
 open Filter Topology
 
-/-! ### Helper 6: Lemma 2.2 Commutative-Algebra & Lang–Weil Core (Pieces P2, P3, P5)
+/-! ### Lemma 2.2 Commutative-Algebra & Lang–Weil Core
 No completed local rings or smoothness required — purely Krull height + `det W = 1` + Lang–Weil! -/
 
 /-- If a prime `m` of a Noetherian ring is minimal over `J`, then some element `u ∉ m`
@@ -63,7 +63,7 @@ private lemma exists_notMem_mul_pow_le {S : Type*} [CommRing S] [IsNoetherianRin
   rw [mul_pow, Ideal.span_singleton_pow]
   exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self _) ha
 
-/-- **Piece P2 (Comparing Heights Through Finite Quotients `T ⧸ t^k`):**
+/-- **Comparing Heights Through Finite Quotients `T ⧸ t^k`:**
 Let `S, T` be commutative Noetherian rings with maximal ideals `m ⊂ S`, `t ⊂ T`.
 If for every `k : ℕ` there is a surjective ring homomorphism `φ k : S →+* T ⧸ t ^ k` such that
 for `k ≥ 1`, the preimage of `t / t^k` under `φ k` equals `m`, then **`t.height ≤ m.height`**! -/
@@ -304,7 +304,7 @@ private lemma spanFinrank_surfaceSLIdeal_le (g n : ℕ) (hn : 1 ≤ n) :
     rw [Set.ncard_compl, Set.ncard_singleton]
     simp [sq]
 
-/-- **Piece P3a (Free Model Representation-Ring Height Bound, No Smoothness Needed):**
+/-- **Free Model Representation-Ring Height Bound, No Smoothness Needed:**
 Let `T := MatTuplePoly r₀ n ⧸ freeSLIdeal r₀ n` (`n ≥ 1`). Every `𝔽₂`-rational maximal ideal
 `t : Ideal T` (arising as the kernel of an `𝔽₂`-algebra map `T →ₐ[ZMod 2] ZMod 2`) satisfies
 **`((r₀ * (n ^ 2 - 1) : ℕ) : WithBot ℕ∞) ≤ t.height`** (i.e. `r₀ * (n² - 1) ≤ t.height`)! -/
@@ -322,7 +322,7 @@ theorem freeSLRing_f2_point_height_ge
   rw [hk, Nat.add_sub_cancel_left]
   exact le_of_eq (by ring)
 
-/-- **Piece P3b (Surface Model Representation-Ring Height Bound via `det W = 1`, No Smoothness Needed):**
+/-- **Surface Model Representation-Ring Height Bound via `det W = 1`, No Smoothness Needed:**
 Let `T := MatTuplePoly (2 * g) n ⧸ surfaceSLIdeal g n` (`n ≥ 1`, `g ≥ 1`). Every `𝔽₂`-rational
 maximal ideal `t : Ideal T` (kernel of `ev : T →ₐ[ZMod 2] ZMod 2`) satisfies
 **`(((2 * g - 1) * (n ^ 2 - 1) : ℕ) : ℕ∞) ≤ t.height`**!
@@ -552,7 +552,7 @@ private lemma exists_ringKrullDim_quotient_eq (S : Type) [CommRing S] [Algebra (
   have h' : Order.coheight p ≤ (n : ℕ∞) := by exact_mod_cast h
   exact ⟨_, (ENat.natCast_toNat (ne_top_of_le_ne_top (ENat.natCast_ne_top n) h')).symm⟩
 
-/-- **Piece P5 (Uniqueness of Top-Dimensional Prime & Final Lemma 2.2 Contradiction):**
+/-- **Uniqueness of Top-Dimensional Prime & Final Lemma 2.2 Contradiction:**
 Let `S` be a finitely generated `𝔽₂`-algebra whose point count satisfies
 `#(S →ₐ[ZMod 2] GaloisField 2 (a + 1)) / (2 ^ (a + 1)) ^ D → 1` (`a → ∞`).
 Assuming `AffineLangWeilInput` (`[LW, TaoLW Thm 9.0.3]`):

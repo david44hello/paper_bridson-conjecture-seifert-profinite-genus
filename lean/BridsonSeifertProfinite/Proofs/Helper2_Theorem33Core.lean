@@ -13,7 +13,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 2: Closing Theorem 3.3 (Stallings–Bieri Subdirect Rigidity)
+/-! ### Closing Theorem 3.3 (Stallings–Bieri Subdirect Rigidity)
 Pure-Mathlib elimination of `StallingsSubdirectSystem.hcoabelian` -/
 
 /-! ### Continuous extensions to finite groups and Hom-counting for `ℤ^m` -/

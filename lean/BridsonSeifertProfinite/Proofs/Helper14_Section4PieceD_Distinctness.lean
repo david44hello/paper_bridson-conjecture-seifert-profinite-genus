@@ -13,7 +13,7 @@ namespace BridsonSeifertProfinite.Proofs
 
 open scoped BigOperators Classical
 
-/-! ### Helper 14: Section 4 Piece D (Circle Rotation Conjugacy, D1+D2 Distinctness, Proposition 4.3)
+/-! ### Section 4: Circle Rotation Conjugacy, Distinctness, Proposition 4.3
 
 Proves the complete "no further identifications" theorem (Subsection 4.3, distinctness) AND Proposition 4.3
 (Section 4, Proposition 4.3) without assuming "geometric isomorphism":
@@ -21,8 +21,8 @@ Proves the complete "no further identifications" theorem (Subsection 4.3, distin
    `CircleHomeoLift.sign` and rotation number `CircleHomeoLift.rotationNumber` (from Mathlib's
    `CircleDeg1Lift.translationNumber`), proving unconditionally that conjugation by `h` preserves
    rotation numbers if `h.isOriPres = true` and negates them if `h.isOriPres = false`.
-2. Piece D1 (pure algebra): geometric base isomorphism + fibre preservation ⇒ `S.DiscreteEquiv S'`.
-3. Piece D2 (geometry + D1): for symbols with the same base and Euler number zero,
+2. Pure algebra: geometric base isomorphism + fibre preservation ⇒ `S.DiscreteEquiv S'`.
+3. Geometry, using item 2: for symbols with the same base and Euler number zero,
    `Nonempty (SeifertGroup S ≃* SeifertGroup S') → S.DiscreteEquiv S'`, from the hypotheses listed
    at `seifert_discreteEquiv_of_iso_piece_D`.
 4. Full Proposition 4.3 (`prop_nonorientable_example_from_piece_D`). -/
@@ -31,13 +31,16 @@ Proves the complete "no further identifications" theorem (Subsection 4.3, distin
 
 /-- A homeomorphism `h : ℝ ≃ₜ ℝ` lifting a homeomorphism of `ℝ / ℤ`: either orientation-preserving
 (`Monotone` and `h (x + 1) = h x + 1`) or orientation-reversing (`Antitone` and `h (x + 1) = h x - 1`). -/
-@[ext]
 structure CircleHomeoLift where
   toHomeomorph : ℝ ≃ₜ ℝ
   isOriPres : Bool
   mono_or_anti : if isOriPres then Monotone toHomeomorph else Antitone toHomeomorph
   map_add_one' : ∀ x : ℝ,
     toHomeomorph (x + 1) = if isOriPres then toHomeomorph x + 1 else toHomeomorph x - 1
+
+@[ext] theorem CircleHomeoLift.ext {f g : CircleHomeoLift}
+    (h₁ : f.toHomeomorph = g.toHomeomorph) (h₂ : f.isOriPres = g.isOriPres) : f = g := by
+  cases f; cases g; cases h₁; cases h₂; rfl
 
 /-- Orientation sign `+1` or `-1` of a lifted circle homeomorphism. -/
 def CircleHomeoLift.sign (h : CircleHomeoLift) : ℤˣ :=
@@ -55,103 +58,41 @@ noncomputable def CircleHomeoLift.rotationNumber (h : CircleHomeoLift)
     (hpos : h.isOriPres = true) : AddCircle (1 : ℝ) :=
   ((h.toDeg1Lift hpos).translationNumber : AddCircle (1 : ℝ))
 
-private lemma monotone_symm_of_monotone (e : ℝ ≃ₜ ℝ) (hm : Monotone e) : Monotone e.symm := by
-  intro x y hxy
-  by_contra hlt
-  have h1 : e.symm y < e.symm x := lt_of_not_ge hlt
-  have h2 : e (e.symm y) ≤ e (e.symm x) := hm h1.le
-  rw [e.apply_symm_apply, e.apply_symm_apply] at h2
-  have heq : y = x := le_antisymm h2 hxy
-  subst heq
-  exact lt_irrefl _ h1
-
-private lemma antitone_symm_of_antitone (e : ℝ ≃ₜ ℝ) (ha : Antitone e) : Antitone e.symm := by
-  intro x y hxy
-  by_contra hlt
-  have h1 : e.symm x < e.symm y := lt_of_not_ge hlt
-  have h2 : e (e.symm y) ≤ e (e.symm x) := ha h1.le
-  rw [e.apply_symm_apply, e.apply_symm_apply] at h2
-  have heq : y = x := le_antisymm h2 hxy
-  subst heq
-  exact lt_irrefl _ h1
-
 /-- Group structure on `CircleHomeoLift` (composition of homeomorphisms of `ℝ`). -/
 instance instGroupCircleHomeoLift : Group CircleHomeoLift where
   mul f g :=
-    { toHomeomorph := g.toHomeomorph.trans f.toHomeomorph
-      isOriPres := (f.isOriPres == g.isOriPres)
+    { toHomeomorph := g.toHomeomorph.trans f.toHomeomorph, isOriPres := (f.isOriPres == g.isOriPres)
       mono_or_anti := by
-        have hf := f.mono_or_anti
-        have hg := g.mono_or_anti
-        cases hfb : f.isOriPres <;> cases hgb : g.isOriPres <;> simp [hfb, hgb] at hf hg ⊢
-        · intro x y hxy; exact hf (hg hxy)
-        · intro x y hxy; exact hf (hg hxy)
-        · intro x y hxy; exact hf (hg hxy)
-        · intro x y hxy; exact hf (hg hxy)
+        rcases f with ⟨f, _ | _, hf, _⟩ <;> rcases g with ⟨g, _ | _, hg, _⟩ <;>
+          exact fun _ _ h => hf (hg h)
       map_add_one' := fun x => by
-        change f.toHomeomorph (g.toHomeomorph (x + 1)) = _
-        have hg := g.map_add_one' x
-        have hf_add : ∀ y : ℝ, f.toHomeomorph (y + 1) =
-            if f.isOriPres then f.toHomeomorph y + 1 else f.toHomeomorph y - 1 := f.map_add_one'
-        have hf_sub : ∀ y : ℝ, f.toHomeomorph (y - 1) =
-            if f.isOriPres then f.toHomeomorph y - 1 else f.toHomeomorph y + 1 := fun y => by
-          have h1 := f.map_add_one' (y - 1)
-          rw [sub_add_cancel] at h1
-          cases hfb : f.isOriPres <;> simp [hfb] at h1 ⊢ <;> linarith
-        cases hfb : f.isOriPres <;> cases hgb : g.isOriPres <;>
-          simp [hgb] at hg ⊢ <;> rw [hg]
-        · simpa [hfb] using hf_sub (g.toHomeomorph x)
-        · simpa [hfb] using hf_add (g.toHomeomorph x)
-        · simpa [hfb] using hf_sub (g.toHomeomorph x)
-        · simpa [hfb] using hf_add (g.toHomeomorph x) }
-  one :=
-    { toHomeomorph := Homeomorph.refl ℝ
-      isOriPres := true
-      mono_or_anti := by simpa using monotone_id
-      map_add_one' := fun _ => by simp }
+        rcases f with ⟨f, _ | _, _, hf⟩ <;> rcases g with ⟨g, _ | _, _, hg⟩ <;>
+          refine (congrArg f (hg x)).trans ?_
+        · exact eq_add_of_sub_eq ((hf (g x - 1)).symm.trans (congrArg f (sub_add_cancel _ _)))
+        · exact hf (g x)
+        · exact eq_sub_of_add_eq ((hf (g x - 1)).symm.trans (congrArg f (sub_add_cancel _ _)))
+        · exact hf (g x) }
+  one := ⟨Homeomorph.refl ℝ, true, monotone_id, fun _ => rfl⟩
   inv f :=
-    { toHomeomorph := f.toHomeomorph.symm
-      isOriPres := f.isOriPres
+    { toHomeomorph := f.toHomeomorph.symm, isOriPres := f.isOriPres
       mono_or_anti := by
-        have hf := f.mono_or_anti
-        cases hfb : f.isOriPres <;> simp [hfb] at hf ⊢
-        · exact antitone_symm_of_antitone f.toHomeomorph hf
-        · exact monotone_symm_of_monotone f.toHomeomorph hf
+        rcases f with ⟨f, _ | _, hf, _⟩ <;> intro x y hxy
+        · exact (Antitone.strictAnti_of_injective hf f.injective).le_iff_ge.mp
+            (by rwa [f.apply_symm_apply, f.apply_symm_apply])
+        · exact (Monotone.strictMono_of_injective hf f.injective).le_iff_le.mp
+            (by rwa [f.apply_symm_apply, f.apply_symm_apply])
       map_add_one' := fun y => by
-        apply f.toHomeomorph.injective
-        rw [f.toHomeomorph.apply_symm_apply]
-        cases hfb : f.isOriPres
-        · simp only [Bool.false_eq_true, ↓reduceIte]
-          have h1 := f.map_add_one' (f.toHomeomorph.symm y - 1)
-          rw [sub_add_cancel, f.toHomeomorph.apply_symm_apply] at h1
-          simp only [hfb, Bool.false_eq_true, ↓reduceIte] at h1
-          linarith
-        · simp only [↓reduceIte]
-          have h1 := f.map_add_one' (f.toHomeomorph.symm y)
-          rw [f.toHomeomorph.apply_symm_apply] at h1
-          simp only [hfb, ↓reduceIte] at h1
-          exact h1.symm }
-  mul_assoc a b c := by
-    apply CircleHomeoLift.ext
-    · ext x; rfl
-    · change ((a.isOriPres == b.isOriPres) == c.isOriPres) =
-        (a.isOriPres == (b.isOriPres == c.isOriPres))
-      cases a.isOriPres <;> cases b.isOriPres <;> cases c.isOriPres <;> rfl
-  one_mul a := by
-    apply CircleHomeoLift.ext
-    · ext x; rfl
-    · change (true == a.isOriPres) = a.isOriPres
-      cases a.isOriPres <;> rfl
-  mul_one a := by
-    apply CircleHomeoLift.ext
-    · ext x; rfl
-    · change (a.isOriPres == true) = a.isOriPres
-      cases a.isOriPres <;> rfl
-  inv_mul_cancel a := by
-    apply CircleHomeoLift.ext
-    · ext x; exact a.toHomeomorph.symm_apply_apply x
-    · change (a.isOriPres == a.isOriPres) = true
-      cases a.isOriPres <;> rfl
+        rcases f with ⟨f, _ | _, _, hf⟩ <;> refine f.symm_apply_eq.mpr (Eq.symm ?_)
+        · have h := hf (f.symm y - 1)
+          rw [sub_add_cancel, f.apply_symm_apply] at h
+          exact eq_add_of_sub_eq h.symm
+        · exact (hf (f.symm y)).trans (congrArg (· + 1) (f.apply_symm_apply y)) }
+  mul_assoc _ _ _ := CircleHomeoLift.ext rfl
+    ((by decide : ∀ p q r : Bool, ((p == q) == r) = (p == (q == r))) _ _ _)
+  one_mul a := CircleHomeoLift.ext rfl (Bool.true_beq a.isOriPres)
+  mul_one a := CircleHomeoLift.ext rfl (beq_true a.isOriPres)
+  inv_mul_cancel a := CircleHomeoLift.ext (Homeomorph.ext a.toHomeomorph.symm_apply_apply)
+    (beq_self_eq_true a.isOriPres)
 
 /-- Integer translations inside `CircleHomeoLift` (`x ↦ x + n`). -/
 def circleIntTrans (n : ℤ) : CircleHomeoLift where
@@ -341,31 +282,25 @@ def seifertFibreGen (S : SeifertSymbol) : SeifertGroup S :=
 def seifertBaseConeGen (S : SeifertSymbol) (i : Fin S.cones.length) : SeifertBaseGroup S :=
   PresentedGroup.of (.a (i.cast (List.length_map _).symm))
 
+/-- The generator map of `orbifoldOrientationChar` sends every relator to `1`. -/
+theorem orbifoldOrientationChar_rel (base : BaseSurface) (orders : List ℕ) :
+    ∀ r ∈ {r | OrbifoldRel base orders r}, FreeGroup.lift (fun g : OrbifoldGen base orders.length =>
+      match g with | .crosscap _ => (-1 : ℤˣ) | _ => 1) r = 1 := by
+  have h1 : ∀ {G : Type} [Group G] (φ : G →* ℤˣ) {n : ℕ} (w : Fin n → G),
+      (∀ i, φ (w i) = 1) → φ (List.ofFn w).prod = 1 := by
+    intro G _ φ n w hw; rw [map_list_prod, List.map_ofFn]
+    exact List.prod_eq_one fun x hx => by obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx; exact hw i
+  intro r hr; cases hr with
+  | conePow i => rw [map_pow, FreeGroup.lift_apply_of]; exact one_pow _
+  | surfRel => rw [orbifoldSurfaceWord, map_mul, map_mul, h1 _ _ fun _ => rfl,
+      h1 _ _ fun _ => rfl, h1 _ _ fun _ => rfl, one_mul, one_mul]
+
 /-- Orientation character `ε : OrbifoldGroup base orders →* ℤˣ` sending crosscap generators to `-1`
 and all cone / orientable surface generators to `+1`. -/
 def orbifoldOrientationChar (base : BaseSurface) (orders : List ℕ) :
     OrbifoldGroup base orders →* ℤˣ :=
   PresentedGroup.toGroup (f := fun g : OrbifoldGen base orders.length =>
-    match g with
-    | .crosscap _ => -1
-    | _ => 1) (by
-    rintro r hr
-    cases hr with
-    | conePow i => simp
-    | surfRel =>
-      simp only [map_mul, orbifoldSurfaceWord, map_list_prod, List.map_ofFn, Function.comp_def,
-        map_inv, map_pow]
-      have h1 : ∀ l : List ℤˣ, (∀ x ∈ l, x = 1) → l.prod = 1 := by
-        intro l hl
-        induction l with
-        | nil => rfl
-        | cons a t ih =>
-          rw [List.prod_cons, hl a (by simp), one_mul]
-          exact ih fun x hx => hl x (by simp [hx])
-      rw [h1 _ (by intro x hx; rcases List.mem_ofFn.mp hx with ⟨i, rfl⟩; simp),
-          h1 _ (by intro x hx; rcases List.mem_ofFn.mp hx with ⟨j, rfl⟩; simp),
-          h1 _ (by intro x hx; rcases List.mem_ofFn.mp hx with ⟨j, rfl⟩; simp)]
-      simp)
+    match g with | .crosscap _ => -1 | _ => 1) (orbifoldOrientationChar_rel base orders)
 
 /-- Canonical base projection `SeifertGroup S →* SeifertBaseGroup S` killing `h`. -/
 def seifertBaseProj (S : SeifertSymbol) : SeifertGroup S →* SeifertBaseGroup S :=
@@ -429,7 +364,7 @@ def seifertBaseProj (S : SeifertSymbol) : SeifertGroup S →* SeifertBaseGroup S
       rw [hprod]
       exact hrel)
 
-/-! ### 3. Piece D1 (Pure Algebra) & Piece D2 (Circle Rotation Numbers → Full Distinctness) -/
+/-! ### 3. Pure Algebra & Circle Rotation Numbers → Full Distinctness -/
 
 private lemma int_units_mul_self_val (u : ℤˣ) : (u : ℤ) * (u : ℤ) = 1 := by
   rcases Int.units_eq_one_or u with rfl | rfl <;> simp
@@ -672,7 +607,7 @@ private lemma int_units_eq_neg_of_ne {u v : ℤˣ} (huv : u ≠ v) : u = -v := b
   · rfl
   · exact absurd rfl huv
 
-/-- **Step 2 (Piece D1 — Pure Algebra, 100% Unconditional):**
+/-- **Step 2 (Pure Algebra, 100% Unconditional):**
 Let `Ψ : SeifertGroup S ≃* SeifertGroup S'` (`S.base = S'.base`, `S.eulerNumber = 0`,
 `S'.eulerNumber = 0`) map `⟨h⟩` onto `⟨h'⟩` (with `h` and `h'` of infinite order), and suppose the
 induced base isomorphism `φ` is geometric: there exist ONE `δ : ℤˣ`, a bijection `σ` matching cone
@@ -975,7 +910,7 @@ private lemma cone_image_exponent (S S' : SeifertSymbol)
   rw [zpow_sub, mul_inv_eq_one] at h1
   rw [hφ, h1]
 
-/-- **Step 3 (Piece D2, Subsection 4.3).** For two symbols with the same base and Euler number
+/-- **Step 3 (Subsection 4.3).** For two symbols with the same base and Euler number
 zero: if `SeifertGroup S ≃* SeifertGroup S'`, then `S.DiscreteEquiv S'`. Hypotheses: the fibre of
 `S'` has infinite order; the base groups have no nontrivial cyclic normal subgroup; each cone
 generator has its exact order; every nontrivial element of finite order is conjugate to a power of
@@ -1037,7 +972,7 @@ theorem seifert_discreteEquiv_of_iso_piece_D
     hφ_comm h.sign ⟨σf, τf, hleft, hright⟩ horders g fun i =>
       cone_image_exponent S S' hord_S' act act' φ h hh i (σf i) (horders i) (g i) (k i) (hσ i)
 
-/-- **Step 4 (Full Proposition 4.3 from Piece D + Unconditional `Section4Main`):**
+/-- **Step 4 (Full Proposition 4.3 from the Steps Above + Unconditional `Section4Main`):**
 `seifertRP2_14` and `seifertRP2_23` have the same finite quotients, are NOT isomorphic, have
 finite abelianizations, and have no nontrivial homomorphism to `ℤ` (hence neither fibres over `S¹`). -/
 theorem prop_nonorientable_example_from_piece_D

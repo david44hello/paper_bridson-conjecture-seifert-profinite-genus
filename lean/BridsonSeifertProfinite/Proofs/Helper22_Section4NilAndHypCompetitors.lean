@@ -23,14 +23,14 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 22: Pieces P3 (Nil Competitor) & P4 (Hyperbolic Competitor)
+/-! ### Nil Competitor & Hyperbolic Competitor
 
 Produces, for any finitely generated residually finite competitor `G` with
 `Φ : completion G ≅ completion (SeifertGroup S)` in either the Nil (`χ = 0, e ≠ 0`) or
 hyperbolic (`χ < 0`) geometry, a Seifert symbol `S'` of the same base geometry, an isomorphism
 `e : G ≃* SeifertGroup S'`, and a completion isomorphism
 `Ψ : completion (SeifertGroup S') ≅ completion (SeifertGroup S)` preserving `seifertCompletedFibre`
-(feeding directly into `Helper 21` P1). -/
+(feeding directly into `Helper21_Section4Compare`). -/
 
 /-! ### The completed base projection and the completed fibre -/
 
@@ -1062,7 +1062,7 @@ theorem nil_lattice_preimage_iso_torus_bundle
 
 /-! ### The two competitor theorems -/
 
-/-- **Piece P3 (Nil Competitor Seifert Realization with Completed-Fibre Matching, Subsection 4.2, Nil):** -/
+/-- **Nil Competitor Seifert Realization with Completed-Fibre Matching, Subsection 4.2, Nil:** -/
 theorem nil_competitor_seifert_with_fibre_iso
     (hOrb : OrbifoldBaseFactsInput)
     (hEuc : EuclideanLatticeInput)
@@ -1117,7 +1117,7 @@ theorem nil_competitor_seifert_with_fibre_iso
     horders' hχ'.le eA fun a => Units.ext ((heA a).trans (hdet' a))
   exact ⟨S', hS'.trans hχ', hrest⟩
 
-/-- **Piece P4 (Hyperbolic Competitor Seifert Realization with Completed-Fibre Matching, Subsection 4.2, Hyperbolic base):** -/
+/-- **Hyperbolic Competitor Seifert Realization with Completed-Fibre Matching, Subsection 4.2, Hyperbolic base:** -/
 theorem hyperbolic_competitor_seifert_with_fibre_iso
     (hPro2 : ProTwoDetectionStmt)
     (hSurf : SurfaceFiniteCoverInput)

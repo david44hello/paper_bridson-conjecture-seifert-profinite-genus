@@ -22,7 +22,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 4: Closing Section 5 (Theorem 5.1 — Boundary Seifert Rigidity) &
+/-! ### Closing Section 5 (Theorem 5.1 — Boundary Seifert Rigidity) &
 Section 4.2 `S² × ℝ` Infinite Dihedral Rigidity -/
 
 /-! #### Matching a homomorphism to a finite group through all finite quotients -/
@@ -794,8 +794,8 @@ theorem infiniteDihedral_profinite_rigid
         rw [map_mul, map_inv, c2_eq_of_ne_one hx hsχ, mul_inv_cancel])
       exact ⟨(m, true), by simp [hm]⟩
 
-/-- Concrete free-product base orbifold group `B = F_ℓ * C_{p_1} * ⋯ * C_{p_a}` (`p_i ≥ 2`):
-`⟨c_1, ..., c_a, x_1, ..., x_ℓ | c_i^{p_i} = 1⟩`. -/
+/-- Concrete free-product base orbifold group `B = F_ℓ * C_{p_1} * ⋯ * C_{p_a}`
+(the statements take `p_i ≥ 2`): `⟨c_1, ..., c_a, x_1, ..., x_ℓ | c_i^{p_i} = 1⟩`. -/
 inductive BoundaryBaseGen (a ℓ : ℕ) where
   | c (i : Fin a)
   | x (j : Fin ℓ)

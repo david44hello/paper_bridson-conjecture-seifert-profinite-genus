@@ -17,7 +17,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 11: Profinite Completion Bridge, Printed Corollary 2.4, and Section 4 Cores
+/-! ### Profinite Completion Bridge, Printed Corollary 2.4, and Section 4 Cores
 
 Proves four clean theorems (Theorems 1, 3, and 4 unconditional; Theorem 2 conditional on
 `ProTwoDetectionStmt`, `SurfaceFiniteCoverInput`, and `IndividualProfiniteRigid Gamma`):
@@ -29,7 +29,7 @@ Proves four clean theorems (Theorems 1, 3, and 4 unconditional; Theorem 2 condit
 3. `torus_circle_bundle_rationalB1_eq_two`: For any nonzero integer `b ≠ 0`, the circle bundle
    over the torus `SeifertGroup (b, Σ₁; ∅)` (Euler number `e = -b ≠ 0`) has `rationalB1 = 2`
    (used in Subsection 4.2, Nil).
-4. `seifert_mod_euler_scaling_with_ki`: Strengthened Step 3b of `Helper3` also outputting
+4. `seifert_mod_euler_scaling_with_ki`: Strengthened Step 3b of `Helper3_Section4RealizeAndScale` also outputting
    `∀ i, ∃ t : ZMod n, (k i : ZMod n) = κ + ((O₁.cones.get i).p : ZMod n) * t` and
    `∀ i, (((O₁.cones.get i).p : ℤ) : ZMod n) = 0 → (lam : ZMod n) * ((O₁.cones.get i).q : ZMod n) = κ * ((O₂.cones.get (σ i)).q : ZMod n)`
    (used in Subsection 4.3, Comparison over the base). -/

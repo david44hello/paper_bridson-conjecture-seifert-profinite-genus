@@ -18,8 +18,8 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 7: Intermediate Assembly of Section 3 (Theorem 3.1(a)–(c) and Theorem 3.3)
-Assembles Theorem 3.1(a),(b),(c) and Theorem 3.3 from `Helper1`, `Helper2`, `Helper5`,
+/-! ### Intermediate Assembly of Section 3 (Theorem 3.1(a)–(c) and Theorem 3.3)
+Assembles Theorem 3.1(a),(b),(c) and Theorem 3.3 from `Helper1_Theorem21Full`, `Helper2_Theorem33Core`, `Helper5_ProductBridge`,
 `Section3AbelianCore`, and `Section3Main` given `ProTwoDetectionStmt`, `SurfaceFiniteCoverInput`,
 `IndividualProfiniteRigid`, and the `[BHMS, BW]` separability inputs. The top-level printed
 statements (including Corollary 3.2, `IsFP2Q`, `AffineLangWeilInput`, and

@@ -18,13 +18,13 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical Matrix
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 19: Concrete Flat 3-Manifold Groups (Option (a)) & Rigidity Assembly
+/-! ### Concrete Flat 3-Manifold Groups & Rigidity Assembly
 
 Proves the three cleared Flat geometry theorems using the concrete crystallographic
 predicate `IsOrientableClosedFlat3ManifoldGroup` (free orientation-preserving `SL₃(ℤ) ⋉ ℝ³`
-affine action on `ℝ³`), tying `Helper 3` (`bieberbach_cocycle_averaging`), `Helper 10`
-(`flat_lattice_recognition`), `Helper 11` (`completion_iso_of_sameFiniteQuotientSet`),
-and `Helper 13` (`flat_det_one_and_faithful_of_completion_intertwining`) to `[Platycosms, Table 6]`. -/
+affine action on `ℝ³`), tying `Helper3_Section4RealizeAndScale` (`bieberbach_cocycle_averaging`), `Helper10_Section4GeometriesCore`
+(`flat_lattice_recognition`), `Helper11_BridgeAndSection4Prep` (`completion_iso_of_sameFiniteQuotientSet`),
+and `Helper13_Section4AssemblyCore` (`flat_det_one_and_faithful_of_completion_intertwining`) to `[Platycosms, Table 6]`. -/
 
 /-- Conjugation action `(G ⧸ L) →* MulAut L` induced on a normal lattice `L ≃* ℤ^d`. -/
 def flatLatticeConjAct {G : Type} [Group G] {d : ℕ}
@@ -32,11 +32,15 @@ def flatLatticeConjAct {G : Type} [Group G] {d : ℕ}
     (G ⧸ L) →* MulAut L :=
   QuotientGroup.lift L
     { toFun := fun g => conjOnNormal L g
-      map_one' := by ext x; simp [conjOnNormal]
-      map_mul' := fun a b => by ext x; simp [conjOnNormal]; group }
+      map_one' := MulEquiv.ext fun x => Subtype.ext (by
+        change 1 * x.1 * 1⁻¹ = x.1
+        rw [one_mul, inv_one, mul_one])
+      map_mul' := fun a b => MulEquiv.ext fun x => Subtype.ext (by
+        change a * b * x.1 * (a * b)⁻¹ = a * (b * x.1 * b⁻¹) * a⁻¹
+        simp only [mul_inv_rev, mul_assoc]) }
     (by
       intro x hx
-      ext y
+      refine MulEquiv.ext fun y => Subtype.ext ?_
       change x * y.1 * x⁻¹ = y.1
       have hcomm : (⟨x, hx⟩ : L) * y = y * ⟨x, hx⟩ := by
         apply eL.injective

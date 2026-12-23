@@ -16,12 +16,12 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 20: Section 4 Pieces P2 (Euclidean 3 Clauses) & P5 (`SeifertGroup S` RF for `χ ≤ 0`)
+/-! ### Section 4: Euclidean 3 Clauses & `SeifertGroup S` RF for `χ ≤ 0`
 
-1. **Piece P2 (`euclidean_bcr_clauses_of_lattice`):** Derives all three `BCRFiniteSubgroupInput`
+1. **`euclidean_bcr_clauses_of_lattice`:** Derives all three `BCRFiniteSubgroupInput`
    clauses for the orientation-preserving subgroup `P` of a Euclidean orbifold base directly from
-   `Helper 10`'s `euclidean_max_finite_subgroups_conj`.
-2. **Piece P5 (`seifertGroup_isResiduallyFinite_of_base_rf`):** Proves `IsResiduallyFinite (SeifertGroup S)`
+   `Helper10_Section4GeometriesCore`'s `euclidean_max_finite_subgroups_conj`.
+2. **`seifertGroup_isResiduallyFinite_of_base_rf`:** Proves `IsResiduallyFinite (SeifertGroup S)`
    for every symbol with `χ ≤ 0` (residually finite base with positive-genus surface cover and
    infinite-order fibre `h`), directly from `Lemma42Main.lem_cyclic_kernel_unconditional`. -/
 
@@ -42,7 +42,7 @@ private lemma map_conj_eq_of_maximal_finite {P : Type} [Group P] {C E : Subgroup
     exact hb x hx
   · exact ⟨b⁻¹ * y * b, hge ⟨y, hy, by simp⟩, by simp [mul_assoc]⟩
 
-/-- **Piece P2 (Three Finite-Subgroup Clauses for a Euclidean Base, Subsection 4.3, Euclidean base):** -/
+/-- **Three Finite-Subgroup Clauses for a Euclidean Base, Subsection 4.3, Euclidean base:** -/
 theorem euclidean_bcr_clauses_of_lattice
     (P : Type) [Group P] [Group.FG P] (hP_RF : IsResiduallyFinite P)
     (L : Subgroup P) [L.Normal] [L.FiniteIndex]
@@ -262,7 +262,7 @@ private lemma isFinitelyPresented_orbifoldGroup (base : BaseSurface) (orders : L
     · exact Or.inr rfl
   infer_instance
 
-/-- **Piece P5 (Residual Finiteness of `SeifertGroup S` for `χ ≤ 0`, Subsection 4.1):** -/
+/-- **Residual Finiteness of `SeifertGroup S` for `χ ≤ 0`, Subsection 4.1:** -/
 theorem seifertGroup_isResiduallyFinite_of_base_rf
     (S : SeifertSymbol)
     (hB_RF : IsResiduallyFinite (SeifertBaseGroup S))

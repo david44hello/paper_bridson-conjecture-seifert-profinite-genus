@@ -18,7 +18,7 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 12: Final Assembly of Lemma 2.2 (`ProTwoDetectionStmt`) from Lang–Weil ONLY
+/-! ### Final Assembly of Lemma 2.2 (`ProTwoDetectionStmt`) from Lang–Weil ONLY
 
 Proves `ProTwoDetectionStmt` (the complete printed Lemma 2.2)
 from ONLY `AffineLangWeilInput` (`[LW, TaoLW Thm 9.0.3]`) by assembling:

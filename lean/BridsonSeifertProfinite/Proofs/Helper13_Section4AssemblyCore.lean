@@ -31,21 +31,21 @@ namespace BridsonSeifertProfinite.Proofs
 open scoped BigOperators Classical Matrix
 open CategoryTheory Topology ProfiniteGrp.ProfiniteCompletion
 
-/-! ### Helper 13: Section 4 Assembly Cores (Genus, Flat `det = 1`, Hyperbolic Recognition, Comparison)
+/-! ### Section 4 Assembly Cores (Genus, Flat `det = 1`, Hyperbolic Recognition, Comparison)
 
-Proves four clean Section 4 theorems bridging `Helper 1`, `Helper 3`, `Helper 10`, `Lemma42Main`,
+Proves four clean Section 4 theorems bridging `Helper1_Theorem21Full`, `Helper3_Section4RealizeAndScale`, `Helper10_Section4GeometriesCore`, `Lemma42Main`,
 and `Section4Main` directly to the printed Theorem 4.1 (Section 4, Theorem 4.1):
 1. `orbifoldGroup_orientable_rationalB1_eq_two_mul_genus`: `rationalB1` of an orientable
    orbifold group equals `2 * g` (determines the underlying orientable genus from `Ab(B)`).
 2. `flat_det_one_and_faithful_of_completion_intertwining`: Faithfulness and `det = 1` transfer
    from `Π/L` on `L ≃* ℤ^d` to `G/L'` on `L' ≃* ℤ^d` via the `completion L' ≅ completion L`
-   intertwining of `Helper 10` (using reduction modulo every `m ≥ 1`).
+   intertwining of `Helper10_Section4GeometriesCore` (using reduction modulo every `m ≥ 1`).
 3. `seifert_compare_of_orientable_ab_homs`: Direct comparison of orientable Seifert symbols
    `O₁, O₂` (and nonorientable halving for `S₁, S₂`) from two-way mod-`n` abelianization homs
-   via `Helper 3`, concluding `DiscreteEquiv` (`e ≠ 0`) or `CommonUnitRelated` (`e = 0`)
+   via `Helper3_Section4RealizeAndScale`, concluding `DiscreteEquiv` (`e ≠ 0`) or `CommonUnitRelated` (`e = 0`)
    purely via `ZMod` arithmetic (no `RawSeifertScaling` ring needed!).
 4. `hyperbolic_seifert_recognition_step`: Full hyperbolic-base competitor recognition
-   (Theorem 2.1 + Lemma 4.2 + `Helper 3` torsion-free Seifert realization). -/
+   (Theorem 2.1 + Lemma 4.2 + `Helper3_Section4RealizeAndScale` torsion-free Seifert realization). -/
 
 /-- **Step 1 (Unconditional Orientable Orbifold First Betti Number, Subsection 4.3):**
 For any `g : ℕ` and cone orders `orders : List ℕ` with `∀ p ∈ orders, 1 ≤ p`,
@@ -299,7 +299,7 @@ private lemma exists_mod_conjugator {d : ℕ} {F F' L L' : Type} [Group F] [Grou
 /-- **Step 2 (Flat Holonomy Faithfulness & Determinant-1 Transfer, Subsection 4.2, Flat):**
 Given finite groups `F, F'` acting on `L ≃* ℤ^d`, `L' ≃* ℤ^d`, an isomorphism `eF : F' ≃* F`,
 and a continuous isomorphism `eLHat : completion L' ≅ completion L` intertwining the actions
-(the exact output of `Helper 10`'s `flat_lattice_recognition`):
+(the exact output of `Helper10_Section4GeometriesCore`'s `flat_lattice_recognition`):
 1. If `F` acts faithfully on `L`, then `F'` acts faithfully on `L'`.
 2. If every `f ∈ F` has `det = 1` on `L ≃* ℤ^d`, then every `f' ∈ F'` has `det = 1` on `L' ≃* ℤ^d`. -/
 theorem flat_det_one_and_faithful_of_completion_intertwining

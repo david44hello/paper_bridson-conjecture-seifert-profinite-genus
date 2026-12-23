@@ -115,7 +115,7 @@ theorem thm_stallings (St : StallingsSubdirectSystem) (hfp2 : St.G_isFP2Q) :
     Nonempty (St.G ≃* St.χ.ker) :=
   Proofs.thm_stallings_of_fuchsianRecovery (@Proofs.cor_fuchsian_recovery) St hfp2
 
-/-- Concrete Stallings-Bieri specialization (`s ≥ 3`, `rank i = 2`, `m = 1`, `stallingsBieriSum s`). -/
+/-- The sum `stallingsBieriSum s` maps each factor `F_2` onto `ℤ`. Theorem 3.3 needs this as a hypothesis. -/
 theorem stallings_bieri_factor_surj (s : ℕ) (i : Fin s) :
     Function.Surjective (fun x : FreeGroup (Fin 2) => stallingsBieriSum s (Pi.mulSingle i x)) :=
   Proofs.stallings_bieri_factor_surj s i
