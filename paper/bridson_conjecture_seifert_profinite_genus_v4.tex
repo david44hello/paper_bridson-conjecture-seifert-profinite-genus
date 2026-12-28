@@ -1,31 +1,37 @@
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
-  pdftitle={Bridson's Conjecture Proven, Settling When Finite Quotients Identify Seifert 3-Manifold Groups},
+  pdftitle={Bridson's Conjecture Holds; When Finite Quotients Identify Compact Orientable Seifert 3-Manifold Groups},
   pdfauthor={Dave Goel}
 }
 
 \setlength{\emergencystretch}{2em}
 \raggedbottom
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
 
-\title[Bridson's Conjecture and Seifert 3-Manifold Groups]{Bridson's Conjecture Proven, Settling When Finite Quotients Identify Seifert 3-Manifold Groups}
+\title[Bridson's Conjecture and Seifert 3-Manifold Groups]{Bridson's Conjecture Holds; When Finite Quotients Identify Compact Orientable Seifert 3-Manifold Groups}
 \author{Dave Goel}
 \subjclass[2020]{Primary 20E18, 20E26; Secondary 20H10, 57K30}
 \keywords{Profinite rigidity, Bridson's conjecture, Fuchsian groups, Seifert 3-manifolds, profinite genus, Grothendieck embeddings, Stallings--Bieri groups}
@@ -33,6 +39,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -41,112 +48,99 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove that every continuous epimorphism from the profinite completion of a finitely generated group onto the profinite completion of a non-elementary finitely generated Fuchsian group with topologically finitely generated kernel comes from a discrete epimorphism up to an automorphism of the target completion, and the discrete kernel is dense in the profinite kernel. As applications, we prove Bridson's conjecture on finite direct products of free groups and resolve the embedding question of Bridson, Reid and Spitler: every finitely generated residually finite group with the same finite quotients as a finite product of non-elementary finitely generated Fuchsian groups and a finitely generated free abelian group embeds in that product inducing an isomorphism of profinite completions, and under rational $\mathrm{FP}_2$ the embedding is onto (and likewise for a family of subdirect products including the Stallings--Bieri groups). We also classify all finitely generated residually finite groups with the same finite quotients as the fundamental group of any compact orientable Seifert three-manifold. For nonempty boundary the group is determined uniquely; for closed manifolds, ambiguity occurs only when the base is hyperbolic and the Euler number vanishes, governed by a single common unit acting on the exceptional fibre residues. Over nonorientable bases this yields nonisomorphic pairs with finite abelianization that do not fibre over the circle, correcting the periodic surface-bundle description of Wilkes, and realizes every positive integer as the size of the absolute profinite genus of a Seifert rational homology three-sphere.\footnotemark[2]
+We prove Bridson's conjecture on direct products of free groups and classify all finitely generated residually finite groups sharing the finite quotients of any compact orientable Seifert three-manifold group. At the core is a discrete kernel-density theorem: if a continuous epimorphism from the profinite completion of a finitely generated group onto the completion of a non-elementary finitely generated Fuchsian group has topologically finitely generated kernel, it lifts up to a continuous automorphism of the completed target to a discrete epimorphism whose kernel has dense image in the profinite kernel. Consequently, every finitely generated residually finite group with the same finite quotients as a finite product of non-elementary finitely generated Fuchsian groups and a finitely generated free abelian group---or as the kernel of a homomorphism from a finite product of at least three finite-rank nonabelian free groups to $\mathbb Z^m$ that is surjective on each factor---admits a Grothendieck embedding into that group, which is onto among finitely presented (more generally, type $\mathrm{FP}_2(\mathbb Q)$) groups, resolving the question of Bridson, Reid and Spitler. For a compact connected orientable Seifert three-manifold $M$, $\pi_1 M$ is rigid except possibly when $M$ is closed with hyperbolic base orbifold and zero Euler number, where one common unit acts on the exceptional fibre residues (modulo permutations of equal orders and simultaneous negation). Over nonorientable bases this corrects Wilkes's periodic surface-bundle description; moreover, every positive integer occurs as the size of the absolute profinite genus of a Seifert rational homology three-sphere.\footnotemark[2]
 \end{abstract}
-{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://mathpreprints.org/THEHV.YVLNI}{mathpreprints.org/THEHV.YVLNI} master record and \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/main/timestamps}{timestamp proofs} on GitHub):
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://mathpreprints.org/THEHV.YVLNI}{mathpreprints.org/THEHV.YVLNI} \textperiodcentered{} \href{https://hexagonmath.org/2612.05946}{Hexagon 2612.05946} \textperiodcentered{} \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.2pt,itemsep=0.1pt,parsep=0pt,partopsep=0pt]
-\item \textbf{2026-12-20, 05:45 UTC} --- v1: Zenodo \href{https://doi.org/10.5281/zenodo.25439878}{doi:10.5281/zenodo.25439878} and GitHub \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v1}{tag v1}
-\item \textbf{2026-12-20, 12:05 UTC} --- v2: Zenodo \href{https://doi.org/10.5281/zenodo.25448740}{doi:10.5281/zenodo.25448740} and GitHub \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v2}{tag v2} (initial Lean~4 files added; mathematics unchanged).
-\item \textbf{2026-12-22, 10:56 UTC} --- v3 (GitHub): \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v3}{tag v3} (updated Lean~4 formalization; mathematics unchanged).
-\item \textbf{2026-12-22, 10:58 UTC} --- v3 (Zenodo \& MathPreprints): \href{https://doi.org/10.5281/zenodo.25523220}{doi:10.5281/zenodo.25523220} (latest: \href{https://doi.org/10.5281/zenodo.25439877}{doi:10.5281/zenodo.25439877} and \href{https://mathpreprints.org/THEHV.YVLNI/mv3/}{MathPreprints mv3}).
+\item \textbf{2026-12-20, 05:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25439878}{doi:10.5281/zenodo.25439878} (latest \href{https://doi.org/10.5281/zenodo.25439877}{25439877}) \textperiodcentered{} \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 12:05 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25448740}{doi:10.5281/zenodo.25448740} \textperiodcentered{} \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 11:05 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25523220}{doi:10.5281/zenodo.25523220} \textperiodcentered{} \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/THEHV.YVLNI/mv3/}{MathPreprints mv3}
+\item \textbf{2026-12-28, 01:00 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25701300}{doi:10.5281/zenodo.25701300} \textperiodcentered{} \href{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v4}{GitHub v4}
 \end{itemize}}}
-{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 6 of 19 checked statements (Lemmas~\ref{lem:compare-towers} and~\ref{lem:cyclic-kernel} and four supporting statements: surjectivity for the Stallings--Bieri factors, the finite quotients of the pair in Proposition~\ref{prop:nonorientable-example}, finite generation from the augmentation ideal, and the completion criterion for Grothendieck homomorphisms) are proved unconditionally, and 13 (Theorems~\ref{thm:kernel-density}, \ref{thm:products}, \ref{thm:stallings}, \ref{thm:closed-genus} and~\ref{thm:boundary}, Lemma~\ref{lem:pro-two-detection}, Proposition~\ref{prop:nonorientable-example}, Corollaries~\ref{cor:fuchsian-recovery}, \ref{cor:bridson} and~\ref{cor:prescribed}, and the embedding in the abstract) are proved from textbook facts and cited results passed as theorem inputs (not formalized in Lean, and not custom Lean axioms), among them the recognition of single Fuchsian and nonorientable orbifold groups~\cite{GoelCoc,GoelNonCoc,GoelNEC} and the infinite family for Corollary~\ref{cor:bridson}(b)~\cite{Bridson,BRS}. For three of these inputs this paper gives a short reason itself: up to conjugacy, the finite subgroups of a hyperbolic base group lie in the groups generated by the cone generators (Section~4.3), a finite group of integer matrices preserves an inner product (Section~4.1), and the fundamental group of a Seifert manifold with nonempty boundary is torsion-free (Section~5). In Lean, ``does not fibre over the circle'' means that every homomorphism to $\mathbb{Z}$ is trivial, and ``rational homology sphere'' means that the abelianization is finite.}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_bridson-conjecture-seifert-profinite-genus/tree/main/lean}}}
 
 \section{Introduction}
 
-A list of finite quotients can determine an infinite group even
-when the list for its direct square leaves infinitely many possibilities.
-Nonabelian free groups provide such an example
-\cite[Theorem A]{GoelFree}, \cite[Theorem 4.3]{Bridson}.
-We show that in the square all the possibilities occur as
-subgroups inducing isomorphisms of completions, and that only the
-square itself is finitely presented. The underlying principle is a
-way to recover individual discrete quotients inside a profinite diagram.
+How much of an infinite group can we recover from its finite quotients? This question goes back to Grothendieck~\cite{Grothendieck} and to Remeslennikov's 1976 problem in the \emph{Kourovka Notebook}~\cite[Problem~5.48]{Kourovka}, which asked whether a free group $F_r$ is determined by its finite images. Even when a single group is rigid, its direct square can behave very differently.
 
-For a finitely generated group $G$, write $\widehat G$ for its
-profinite completion. Its \emph{absolute profinite genus} consists
-of the isomorphism classes of finitely generated residually finite
-groups with the same finite quotients. Equivalently their completions
-are isomorphic. Indeed, if every finite quotient of one group is a
-quotient of the other, compactness applied to the finite sets of
-epimorphisms onto these quotients gives a continuous surjection of
-completions in the reverse direction. Compatibility for finitely many
-quotients follows by taking their common refinement. A surjective
-endomorphism of a finitely generated profinite group is injective,
-since preimage permutes the finite set of open normal subgroups of
-each index. This proves the equivalence.
+Every nonabelian free group $F_r$ is profinitely rigid~\cite[Theorem~A]{GoelFree}. Yet Platonov and Tavgen~\cite{PT} constructed finitely generated proper subgroups $P\hookrightarrow F_r\times F_r$ inducing isomorphisms on profinite completions---so-called \emph{Grothendieck pairs}---and Bridson~\cite[Theorem~4.3]{Bridson} showed that infinitely many pairwise nonisomorphic subgroups arise this way. By a theorem of Baumslag and Roseblade~\cite{BaumslagRoseblade}, none of these proper subgroups can be finitely presented, even though finitely presented Grothendieck pairs exist in general~\cite{BG}.
 
-\paragraph{The main result.}
-Let $P$ have an open subgroup isomorphic to the completion of
-a nonabelian free group of finite rank or of a closed orientable
-surface group of genus at least two. If an epimorphism
-$\widehat G\to P$ has topologically finitely generated kernel, the
-image of $G$ in $P$ carries its full profinite topology
-(Theorem~\ref{thm:kernel-density}). In particular, individual
-recognition results for discrete subgroups of
-$\mathrm{PSL}_2(\mathbb R)$
-\cite{GoelFree,GoelSurf,GoelCoc,GoelNonCoc}
-recover a discrete Fuchsian quotient
-(Corollary~\ref{cor:fuchsian-recovery}).
-The group $G$ need only be finitely generated.
-No particular identification of a completed Fuchsian group with itself
-is required to preserve its discrete subgroup.
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.97\textwidth]{fig1_products.pdf}
+  \caption{Previously known vs.\ proved here: profinite rigidity and Grothendieck embeddings for direct products $D=\prod_{j=1}^s\Gamma_j\times\mathbb Z^b$ of non-elementary finitely generated Fuchsian groups and subdirect Stallings--Bieri kernels $S=\ker(\prod_{i=1}^s F_{r_i}\twoheadrightarrow\mathbb Z^m)$ ($s\ge 3$, $2\le r_i<\infty$, factorwise surjective) across residually finite competitor classes (with $r\ge 2$ in the $F_r\times F_r$ row). Panel~(a) shows prior work: single-factor rigidity~\cite{GoelCoc,GoelFree,GoelNonCoc,GoelSurf}, the three arithmetic triangle Seifert squares of Bridson, Reid and Spitler~\cite{BRS}, and relative rigidity in residually free~\cite{FM} and K\"ahler~\cite{Kahler} classes (noting that~\cite{Kahler} treats K\"ahler surface-group kernels, whereas free-group Stallings--Bieri kernels were open). Panel~(b) shows what this paper proves: Theorems~\ref{thm:products} and~\ref{thm:stallings} and Corollary~\ref{cor:bridson} establish Grothendieck embeddings for every finitely generated residually finite competitor and unique identification under type $\mathrm{FP}_2(\mathbb Q)$.}
+  \label{fig:products}
+\end{figure}
 
-Both restrictions on the profinite map matter. Choose
-$\lambda\in\widehat{\mathbb Z}$ with irrational $2$-adic component.
-The map $(x,y)\mapsto x+\lambda y$ from
-$\widehat{\mathbb Z}^{\,2}$ to $\widehat{\mathbb Z}$ has procyclic
-kernel meeting $\mathbb Z^2$ trivially. For an example with nonabelian
-target, send a free basis of $F_3$ to $x,y,x^\lambda$ in
-$\widehat F_2$ for a basis $x,y$ of $F_2$. The discrete image has
-abelianization of rank three, as seen by projecting into
-$\widehat{\mathbb Z}^{\,2}$. Its completion cannot be $\widehat F_2$.
-In this example the completed map must have kernel that is not
-topologically finitely generated.
+Bridson~\cite[Conjecture~4.4]{Bridson} conjectured that any direct product $F\times F'$ of finitely generated free groups is determined by its finite quotients among finitely presented residually finite groups. Later, Bridson, Reid and Spitler~\cite[Theorem~1.1]{BRS} produced the first finitely presented groups that are rigid among finitely presented groups yet have countably infinite genus among finitely generated groups, using squares of Seifert groups over three arithmetic triangle orbifolds. On~\cite[p.~2]{BRS}, they asked whether $F_r\times F_r$ has the same property and noted that profinite rigidity of $F_r$ alone would not settle it: an isomorphism $\widehat G\cong\widehat F_r\times\widehat F_r$ supplies profinite projections onto $\widehat F_r$, and we still have to recover discrete quotients from those maps.
 
-\paragraph{Applications.}
-Bridson's conjecture \cite[Conjecture 4.4]{Bridson} concerns two
-free factors. Fruchter and Morales \cite[Theorem F]{FM} proved
-rigidity of products of free and surface groups among finitely
-presented residually free groups. Hughes, Llosa Isenrich, Py, Stover
-and Vidussi \cite[Theorems A--C]{Kahler} recovered products and
-orbifold quotients in the K\"ahler setting.
-Bridson, Reid and Spitler \cite[Theorem 1.1 and p.~2]{BRS} obtained
-the embedding and rigidity conclusions for squares of certain Seifert
-groups and proposed the free group case. Theorem~\ref{thm:products}
-and Corollary~\ref{cor:bridson} give the conclusions for products
-with arbitrary numbers of non-elementary Fuchsian and infinite cyclic
-factors, keeping the distinction between existence of an embedding
-inducing an isomorphism on completions and realizing a prescribed
-profinite identification without automorphisms of the target factors.
-Theorem~\ref{thm:stallings} treats kernels of sums of
-epimorphisms from free groups to a common free abelian group.
+For a finitely generated group $G$, we write $\widehat G$ for its profinite completion. Following Grunewald and Zalesskii~\cite{GZ}, its \emph{absolute profinite genus} $\mathcal G(G)$ is the set of isomorphism classes of finitely generated residually finite groups with the same finite quotients as~$G$. Two finitely generated groups have the same finite quotients if and only if their completions are isomorphic. Indeed, compactness on the finite sets of epimorphisms onto finite quotients produces continuous surjections in both directions, and a surjective continuous endomorphism of a finitely generated profinite group is injective because preimage permutes the open normal subgroups of each index.
 
-For Seifert manifolds we remove the assumption that the competing
-group comes from a manifold. In the closed case we give the exact
-list in Theorem~\ref{thm:closed-genus}. The distinction between
-orientability of the total space and of the base is essential.
-The pair in Proposition~\ref{prop:nonorientable-example} has finite
-abelianizations and therefore cannot arise from bundles over the
-circle. Corollary~\ref{cor:prescribed} gives any prescribed positive
-finite genus. Theorem~\ref{thm:boundary} gives rigidity when the
-boundary is nonempty.
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.97\textwidth]{fig2_seifert.pdf}
+  \caption{Absolute profinite genus of compact orientable Seifert three-manifold groups among finitely generated residually finite groups across the six Thurston geometries (by base orbifold Euler characteristic $\chi_{\mathrm{orb}}$ and Seifert Euler number~$e$) and compact orientable Seifert manifolds with nonempty boundary. Panel~(a) shows what was known for arbitrary finitely generated residually finite competitors alongside the three-manifold results of Wilkes~\cite{WilkesPublished} and Xu~\cite{Xu}. Panel~(b) shows our full classification (Theorems~\ref{thm:closed-genus} and~\ref{thm:boundary}): every non-hyperbolic-base or $e\neq 0$ closed manifold and every bounded manifold is rigid, while on closed hyperbolic-base manifolds with $e=0$ a single common unit governs the exact genus modulo permutations of equal orders and simultaneous negation, refuting the periodic surface-bundle-over-$S^1$ description over nonorientable bases (Proposition~\ref{prop:nonorientable-example}) and realizing every positive finite genus on Seifert rational homology three-spheres (Corollary~\ref{cor:prescribed}).}
+  \label{fig:seifert}
+\end{figure}
 
-\paragraph{Idea of the proof.}
-The extra kernel of the completion of a dense subgroup need not
-be visible in its discrete presentation. We count representations
-over finite fields of characteristic two on large covers. The cost
-of prescribing a map on the extra kernel stays bounded in the
-exponent of the field size, while a nontrivial restriction imposes
-a centralizer condition on each new generator. Consequently there
-is a unique component of maximal dimension. Comparing completed
-local rings at just two points on it proves injectivity into a
-specified pro-$2$ quotient. Two towers of covers can now be made
-to have the same intersection. A finite presentation preserving
-one mod-two Betti number suffices to compare them, even when the
-original group is infinitely presented.
+\subsection*{Main results}
+
+We first prove a quotient-recovery theorem that requires only finite generation of~$G$, with no geometric, linear, or finite-presentation assumption.
+
+\begin{maintheorem}[Kernel density and Fuchsian recovery; Theorem~\ref{thm:kernel-density} and Corollary~\ref{cor:fuchsian-recovery}]\label{thm:A}
+Let $G$ be a finitely generated group, and let $P$ be a profinite group with an open subgroup isomorphic to the profinite completion of a nonabelian free group of finite rank or of a closed orientable surface group of genus at least two. If $f\colon\widehat G\twoheadrightarrow P$ is a continuous epimorphism with topologically finitely generated kernel, then the kernel of $G\to P$ is dense in $\ker f$. Equivalently, the image $A$ of $G$ in $P$ satisfies $\widehat A\xrightarrow{\sim} P$.
+
+When $P=\widehat\Gamma$ for a non-elementary finitely generated Fuchsian group $\Gamma$, we obtain a discrete epimorphism $u\colon G\twoheadrightarrow\Gamma$ and a continuous automorphism $\alpha\in\operatorname{Aut}(\widehat\Gamma)$ such that $f=\alpha\circ\widehat u$ and $\overline{\ker u}=\ker f$.
+\end{maintheorem}
+
+The first half of Theorem~\ref{thm:A} (Theorem~\ref{thm:kernel-density}) is completely self-contained. In the second half (Corollary~\ref{cor:fuchsian-recovery}) and in Theorems~\ref{thm:B}--\ref{thm:D} below, we combine Theorem~\ref{thm:kernel-density} with the single-factor profinite rigidity theorems for cocompact Fuchsian, non-cocompact Fuchsian, and cocompact hyperbolic triangle reflection groups from our earlier preprints~\cite{GoelCoc,GoelNEC,GoelNonCoc}.
+
+Both hypotheses on $f$ in Theorem~\ref{thm:A} are needed. First, choose $\lambda\in\widehat{\mathbb Z}$ with irrational $2$-adic component. The map $(x,y)\mapsto x+\lambda y$ from $\widehat{\mathbb Z}^{\,2}$ to $\widehat{\mathbb Z}$ has procyclic kernel meeting $\mathbb Z^2$ trivially, so the target cannot be abelian. Second, using the same $\lambda$ (so $1$ and $\lambda$ are $\mathbb Z$-linearly independent in $\widehat{\mathbb Z}$), we can send a free basis of $F_3$ to $x,y,x^\lambda$ in $\widehat F_2$ for a free basis $x,y$ of $F_2$. Projecting to $\widehat{\mathbb Z}^{\,2}$ shows that the discrete image has abelianization of rank three. Its completion cannot be $\widehat F_2$, so the completed kernel cannot be topologically finitely generated.
+
+We next apply Theorem~\ref{thm:A} to direct and subdirect products (Figure~\ref{fig:products}). Earlier rigidity theorems for products assumed strong structure on the competitor: Fruchter and Morales~\cite[Theorem~F]{FM} treated finitely presented residually free groups, and Hughes, Llosa Isenrich, Py, Stover and Vidussi~\cite[Theorems~A--C]{Kahler} treated residually finite K\"ahler groups. We call an injection $G\hookrightarrow D$ a \emph{Grothendieck embedding} if it induces an isomorphism $\widehat G\xrightarrow{\sim}\widehat D$. Every finitely presented group has type $\mathrm{FP}_2(\mathbb Q)$, meaning that the trivial $\mathbb QG$-module admits a projective resolution finitely generated through degree two. As we note in Section~\ref{sec:products}, Theorem~\ref{thm:B} extends verbatim to any finite product of individually profinitely rigid finitely generated factors containing finite-index nonabelian free or closed orientable hyperbolic surface subgroups (together with $\mathbb Z^b$).
+
+\begin{maintheorem}[Direct products and Bridson's conjecture; Theorem~\ref{thm:products} and Corollary~\ref{cor:bridson}]\label{thm:B}
+Let $D=\prod_{j=1}^s\Gamma_j\times\mathbb Z^b$ ($b\ge 0$) be a finite product of non-elementary finitely generated Fuchsian groups $\Gamma_j$ and a finitely generated free abelian group. If $G$ is finitely generated and residually finite with $\widehat G\cong\widehat D$, then there is a Grothendieck embedding $G\hookrightarrow D$. When $b=0$, we can choose it to realize any prescribed isomorphism $\widehat G\cong\widehat D$ up to postcomposition by continuous automorphisms of the individual factors $\widehat\Gamma_j$. If $G$ is of type $\mathrm{FP}_2(\mathbb Q)$, the embedding is onto, so $G\cong D$.
+
+In particular, Bridson's conjecture holds: finite products of finitely generated free groups are determined by their finite quotients among residually finite groups of type $\mathrm{FP}_2(\mathbb Q)$. For $r\ge 2$, the absolute profinite genus of $F_r\times F_r$ among finitely generated residually finite groups is countably infinite, and every member admits a Grothendieck embedding into $F_r\times F_r$.
+\end{maintheorem}
+
+\begin{maintheorem}[Stallings--Bieri subdirect products; Theorem~\ref{thm:stallings}]\label{thm:C}
+Let $D=\prod_{i=1}^s F_{r_i}$ with $s\ge 3$ and $2\le r_i<\infty$, let $\chi\colon D\to\mathbb Z^m$ restrict to a surjection on each factor, and set $S=\ker\chi$. Every finitely generated residually finite group $G$ with $\widehat G\cong\widehat S$ admits a Grothendieck embedding $G\hookrightarrow S$. If $G$ is of type $\mathrm{FP}_2(\mathbb Q)$, then $G\cong S$.
+\end{maintheorem}
+
+Our last application settles the absolute profinite genus of every compact orientable Seifert three-manifold group (Figure~\ref{fig:seifert}). Topologically, a closed orientable Seifert fibred three-manifold $M$ is a circle fibration over a closed two-dimensional orbifold $\Sigma$ with finitely many cone points of orders $p_i>1$, encoded by normalized fibre-twist residues $q_i\pmod{p_i}$ and a rational Euler number $e$ measuring the obstruction to a section; its fundamental group is an extension of the orbifold group by $\mathbb Z$ with conjugation sign given by the base orientation character. Among closed three-manifold groups, Wilkes~\cite[Theorems~1.2 and~5.1]{WilkesPublished} and Wilton and Zalesskii~\cite{WZ} classified profinite equivalence of closed orientable Seifert fibre spaces, showing that ambiguity occurs only in the $\mathbb H^2\times\mathbb R$ geometry, where Hempel~\cite{Hempel} had built nonisomorphic periodic surface bundles over orientable bases. For bounded orientable Seifert manifolds, Xu~\cite[Corollary~8.3]{Xu} proved group-level rigidity among Seifert groups. Beyond three-manifold competitors, absolute rigidity had been known only for spherical, $\mathbb S^2\times\mathbb R$, and flat manifolds and for ten families over arithmetic hyperbolic triangle bases due to Bridson, Reid and Spitler~\cite[Theorem~1.3]{BRS} (building on~\cite{BMRS20,BMRS21}). In particular, part~(i) below proves absolute profinite rigidity for every bounded Seifert piece of a three-manifold JSJ decomposition.
+
+\begin{maintheorem}[Absolute profinite genus of Seifert three-manifold groups; Theorems~\ref{thm:closed-genus} and~\ref{thm:boundary}, Proposition~\ref{prop:nonorientable-example}, Corollary~\ref{cor:prescribed}]\label{thm:D}
+Let $M$ be a compact connected orientable Seifert fibred three-manifold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item If $\partial M\neq\emptyset$, then $\pi_1 M$ is determined by its finite quotients among all finitely generated residually finite groups.
+\item If $M$ is closed with normalized Seifert invariant $(b,\Sigma;(p_1,q_1),\dots,(p_r,q_r))$ (where $\Sigma$ is a closed surface, $p_i>1$, $0<q_i<p_i$, and $\gcd(p_i,q_i)=1$) and Euler number $e=-(b+\sum_i q_i/p_i)$, then $\pi_1 M$ is determined by its finite quotients among all finitely generated residually finite groups unless the base orbifold is hyperbolic and $e=0$. In that case, putting $d=\operatorname{lcm}_i p_i$ (with $d=1$ when $r=0$), the absolute profinite genus $\mathcal G(\pi_1 M)$ consists of the Seifert groups obtained by keeping $\Sigma$ and the orders $p_i$, replacing $q_i\mapsto uq_i\pmod{p_i}$ by one common unit $u\in(\mathbb Z/d\mathbb Z)^\times$, and adjusting $b$ to keep $e=0$, up to permutations of equal orders and simultaneous negation of all residues, with no further identifications.
+\item Over nonorientable bases, the non-rigid pairs in \textup{(ii)} need not fibre over the circle. The closed orientable manifolds $(-1,\mathbb{RP}^2;(5,1),(5,4))$ and $(-1,\mathbb{RP}^2;(5,2),(5,3))$ have nonisomorphic fundamental groups with the same finite quotients and finite abelianization, correcting the periodic surface-bundle wording of~\cite[Theorems~1.2 and~5.1]{WilkesPublished}. Moreover, every positive integer $m$ occurs as the exact size of the absolute profinite genus of a closed orientable Seifert rational homology three-sphere.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection*{Idea of the proof and organization}
+
+Suppose a finitely generated group $G$ maps with dense image $A$ into a profinite group $P$. The universal property of completion gives a short exact sequence
+\[
+  1\longrightarrow C\longrightarrow\widehat A\xrightarrow{\;\pi\;} P\longrightarrow 1,
+\]
+where $C$ is a topologically finitely generated quotient of $\ker f$. Even if $C\neq 1$, we cannot easily read $C$ off from a discrete presentation of~$A$. We force $C=1$ in two steps in Section~\ref{sec:recovery}.
+
+First, in Subsection~2.1 (Lemma~\ref{lem:pro-two-detection}), we replace $P$ by its open free or hyperbolic surface subgroup and show that $A$ injects into the maximal pro-$2$ quotient $P^{(2)}$. If some $h\in A\setminus\{1\}$ dies in $P^{(2)}$, we embed a finite quotient detecting $h$ into $\mathrm{SL}_n(\mathbb F_2)$ for a power of two $n$ and pass to a deep $2$-power-index normal cover $P_0\le P$ of abelianization rank~$r_0$. On the $\mathrm{SL}_n$-representation scheme $Y$ of $A_0=A\cap P_0$ over $\mathbb F_2$, maps factoring through $P_0$ contribute $(1+o(1))q^D$ points over $\mathbb F_q$ ($q=2^a\to\infty$). Any map nontrivial on $C$ sends each of $r_0$ lifted generators into a coset of a proper centralizer in $\mathrm{SL}_n(\mathbb F_q)$, losing at least one dimension per generator and contributing $o(q^D)$. By the affine Lang--Weil estimate~\cite{LW,TaoLW}, $Y$ has a unique geometric component of top dimension~$D$. Comparing completed local rings at the trivial point (where the congruence group is pro-$2$ and kills~$h$) and at the point detecting~$h$ places both on that unique component, a contradiction.
+
+Second, in Subsection~2.2, we assume $C\neq 1$ and pick an open normal subgroup $U\triangleleft\widehat A$ cutting out a finite quotient of $C$ of order $e>1$. Passing to a large open cover $P_0\le\pi(U)$ with negative Euler characteristic $c_0=r_0-1-\delta$, we arrange that the index-$e$ subgroup $B=A_0\cap U$ satisfies
+\[
+  b_1(B;\mathbb F_2)-1 < e c_0.
+\]
+Pulling back a residual chain from $P_0^{(2)}$ to $A_0$ via Lemma~\ref{lem:pro-two-detection} yields normal subgroups $A_i\triangleleft A_0$ of $2$-power index $s_i\to\infty$ with $b_1(A_i;\mathbb Q)\ge 1+\delta+c_0 s_i$. We avoid applying $L^2$-Betti approximation to the possibly infinitely presented group $A_0$ by lifting $A_0$ to one finitely presented group $J\twoheadrightarrow A_0$ whose preimage $B'$ of $B$ satisfies $b_1(B';\mathbb F_2)=b_1(B;\mathbb F_2)$. The two towers $J_i$ and $J_i\cap B'$ in $J$ share the same intersection $\ker(J\to A_0)$, yet Schreier's bound on $2$-power covers separates their normalized rational first Betti limits, contradicting the matrix-trace comparison of Lemma~\ref{lem:compare-towers}.
+
+In Section~\ref{sec:products}, we deduce Theorem~\ref{thm:products} and Corollary~\ref{cor:bridson} by recovering the non-elementary coordinates via Corollary~\ref{cor:fuchsian-recovery}, splitting the abelian coordinate over $\mathbb Z$ via Smith normal form, and invoking~\cite{BHMS,BW} under type $\mathrm{FP}_2(\mathbb Q)$; Subsection~3.1 handles the Stallings--Bieri kernels (Theorem~\ref{thm:stallings}). In Section~\ref{sec:closed-seifert}, we classify closed orientable Seifert groups across all six geometries (Theorem~\ref{thm:closed-genus}), prove Proposition~\ref{prop:nonorientable-example}, and construct prescribed genera on rational homology spheres (Corollary~\ref{cor:prescribed}). Section~\ref{sec:boundary} proves Theorem~\ref{thm:boundary} for Seifert manifolds with nonempty boundary. We close in Section~\ref{sec:discussion} with five conjectures and open questions on graph manifolds, products of Kleinian lattices, pro-solvable completions, and surface-group subdirect products.
 
 \section{Recovering discrete quotients}\label{sec:recovery}
+
+We prove Theorem~\ref{thm:kernel-density} in two steps. First we show that the discrete image injects into the maximal pro-$2$ quotient of a large finite-index cover (Subsection~2.1), and then we compare two towers of covers of a single finite presentation (Subsection~2.2).
 
 Write $P^{(2)}$ for the maximal pro-$2$ quotient of a profinite group $P$.
 All maps of profinite groups are continuous.
@@ -192,10 +186,9 @@ In addition, $\dim_{\mathbb F_2}\operatorname{Hom}_{\rm cont}
 
 \subsection{Detecting the image at one prime}
 
-We adapt the use of representation schemes in
+We adapt the representation-variety argument of
 Jaikin-Zapirain~\cite[\S 2]{JZ}.
-Here $C$ may contribute extra components. Passing to a large cover
-will isolate a single component of maximal dimension.
+In~\cite{JZ}, an isomorphism of completions makes the representation scheme irreducible. Here the extra kernel $C$ can create further components, so we pass to a large $2$-power cover to isolate a single component of maximal dimension. Working in $\mathrm{SL}_n(\mathbb F_2)$ with $n$ a power of two gives both a trivial center (so nontrivial centralizers drop dimension) and a pro-$2$ congruence kernel at the trivial representation, feeding the $2$-power tower in Subsection~2.2.
 
 \begin{lemma}\label{lem:pro-two-detection}
 For $P$ itself the completion of one of the free or surface models
@@ -314,9 +307,7 @@ $D$ there, placing that point on this very component, a contradiction.
 
 \subsection{Comparing two towers of covers}
 
-We use the following form of the matrix approximation argument.
-Both towers will be built from a single finite presentation chosen
-to preserve one prescribed Betti number.
+We next prove an elementary matrix-trace form of L\"uck's approximation theorem. Because $A_0$ need not be finitely presented, we lift it to a single finite presentation $J$ preserving one prescribed mod-$2$ Betti number and compare two normal towers of $J$ sharing the same intersection.
 
 \begin{lemma}\label{lem:compare-towers}
 Let $J$ be finitely presented. For descending sequences of finite-index
@@ -457,13 +448,7 @@ composed with $\widehat v^{-1}$ gives $\alpha$.
 
 \section{Products and their profinite genus}\label{sec:products}
 
-An embedding is called a \emph{Grothendieck embedding} here if it induces
-an isomorphism of profinite completions. It may be surjective.
-Recall that a group is of type $\mathrm{FP}_2(\mathbb Q)$ if the trivial
-module has a projective resolution over its rational group ring with
-finitely generated terms through degree two. A finite presentation
-suffices, by using the universal cover of the presentation complex
-through degree two.
+Recall that a \emph{Grothendieck embedding} may be surjective, and that a group is of type $\mathrm{FP}_2(\mathbb Q)$ when the trivial module admits a projective resolution over its rational group ring finitely generated through degree two (for instance, every finitely presented group, via the universal cover of its presentation complex).
 
 \begin{theorem}\label{thm:products}
 Let $X=\prod_{j=1}^{s}\Gamma_j$ be a finite product of non-elementary
@@ -531,6 +516,10 @@ Bridson--Wilton \cite[Theorem B]{BW} now shows it is closed in $D_0$.
 Thus $G_0=D_0$. Since $G$ meets every coset of $D_0$, it equals $D$.
 \end{proof}
 
+\begin{remark*}[Scope of the factor hypotheses]
+In Corollary~\ref{cor:fuchsian-recovery} and Theorem~\ref{thm:products}, our earlier preprints~\cite{GoelCoc,GoelNonCoc} supply individual profinite rigidity for non-elementary finitely generated Fuchsian groups only. Since Theorem~\ref{thm:kernel-density} asks merely for a finite-index nonabelian free or closed orientable hyperbolic surface subgroup, we obtain the same proofs of Corollary~\ref{cor:fuchsian-recovery} and Theorem~\ref{thm:products} for any finite product of finitely generated groups with such finite-index subgroups (together with a free abelian factor $\mathbb Z^b$), provided we take individual profinite rigidity of each factor as a hypothesis. Without that hypothesis, profinite rigidity already fails for single virtually free groups~\cite[\S 4]{Bridson}.
+\end{remark*}
+
 \begin{corollary}[Bridson's conjecture]\label{cor:bridson}
 Finite products of free groups of finite rank are determined by
 their finite quotients among residually finite groups of type
@@ -572,14 +561,17 @@ completion.
 
 \subsection{A subdirect application}
 
-The argument also applies when the completed projections have a
-joint constraint. We give a family including the Stallings--Bieri
-groups. This time there is no abelian factor in the ambient product.
+We now apply the same recovery method when the completed coordinate projections satisfy a joint abelian constraint. This covers a family of subdirect products that includes the Stallings--Bieri groups~\cite{Bieri,Stallings}, which are finitely presented for $s\ge 3$ yet fail higher finiteness properties (compare the K\"ahler coabelian surface-group kernels in~\cite[Theorem~B]{Kahler}).
 
 \begin{theorem}\label{thm:stallings}
 Let $D=\prod_{i=1}^s F_{r_i}$, where $s\ge3$ and $2\le r_i<\infty$.
-Let $\chi:D\to\mathbb Z^m$ restrict to a surjection on every factor.
-Then $S=\ker\chi$ is determined by its finite quotients among
+Let $\chi:D\to\mathbb Z^m$ restrict to a surjection on every factor,
+and put $S=\ker\chi$.
+Every finitely generated residually finite group $G$ with the same
+finite quotients as $S$ admits a Grothendieck embedding
+$G\hookrightarrow S$.
+If $G$ is of type $\mathrm{FP}_2(\mathbb Q)$, the embedding is onto;
+in particular, $S$ is determined by its finite quotients among
 residually finite groups of type $\mathrm{FP}_2(\mathbb Q)$.
 \end{theorem}
 
@@ -595,28 +587,40 @@ Separating representatives of the finitely many nonidentity cosets
 from that subgroup shows that $S$ inherits the full profinite
 topology of $D$. Its closure is $\ker\widehat\chi$ by right exactness.
 
-Identify $\widehat G$ with this closure for a competitor $G$.
+Identify $\widehat G$ with this closure for a finitely generated
+residually finite competitor $G$.
 Each projection has topologically finitely generated kernel by
 completion of the corresponding map from $S$.
 As in Theorem~\ref{thm:products} we obtain an embedding
-of $G$ with image $T\le D$ for which the closure is
+of $G$ with image $T\le D$ whose closure in $\widehat D$ is
 $\ker\lambda$, where $\lambda:\widehat D\to\widehat{\mathbb Z}^{\,m}$
 is $\widehat\chi$ precomposed by a product of coordinate
 automorphisms. In particular, $\lambda$ is onto on each completed
-factor. Again $T$ is residually free and of type
-$\mathrm{FP}_2(\mathbb Q)$, hence finitely presented and closed in
-$D$ by \cite[Theorem D]{BHMS} and \cite[Theorem B]{BW}.
+factor.
 
-Consequently $T=\ker(\lambda|_D)$ and $D/T$ is finitely generated
-abelian. Its completion is
-$\widehat D/\overline T\cong\widehat{\mathbb Z}^{\,m}$,
-so $D/T\cong\mathbb Z^m$. Each factor maps onto $D/T$ since its
-image is dense and the quotient by that image is finitely generated
-abelian. Finally any two surjections $F_r\to\mathbb Z^m$ differ
-by precomposition by an automorphism of $F_r$. Choose lifts of
-the target basis and a basis of the kernel in $\mathbb Z^r$,
-and lift the resulting change of basis by elementary Nielsen moves.
-Applying these changes separately identifies the kernels $S$ and $T$.
+Set $T_0=\ker(\lambda|_D)=D\cap\ker\lambda$, so that $T\le T_0$ and
+$\overline{T_0}=\ker\lambda$ in $\widehat D$.
+The quotient $D/T_0$ is a finitely generated quotient of $D$ that embeds
+in $\widehat{\mathbb Z}^{\,m}$, so $D/T_0$ is finitely generated abelian
+with completion $\widehat D/\overline{T_0}\cong\widehat{\mathbb Z}^{\,m}$,
+and hence $D/T_0\cong\mathbb Z^m$.
+Each factor $F_{r_i}$ maps onto $D/T_0$ because its image is dense and
+the quotient by that image is finitely generated abelian.
+Finally, any two surjections $F_r\to\mathbb Z^m$ differ by
+precomposition by an automorphism of $F_r$: choose lifts of the target
+basis and a basis of the kernel in $\mathbb Z^r$, and lift the
+resulting change of basis by elementary Nielsen moves. Applying these
+changes separately on each factor gives an automorphism of $D$ taking
+$T_0$ onto $S$. By the first paragraph applied to $T_0\cong S$, the
+subgroup $T_0$ inherits the full profinite topology of $D$, so
+$\widehat{T_0}=\overline{T_0}=\ker\lambda=\overline{T}$. Thus
+$G\cong T\hookrightarrow T_0\cong S$ is a Grothendieck embedding.
+
+If in addition $G$ is of type $\mathrm{FP}_2(\mathbb Q)$, then $T$ is
+residually free and of type $\mathrm{FP}_2(\mathbb Q)$, hence finitely
+presented and closed in $D$ by \cite[Theorem D]{BHMS} and
+\cite[Theorem B]{BW}. Consequently $T=\overline{T}\cap D=T_0$, so the
+embedding $G\hookrightarrow S$ is onto.
 \end{proof}
 
 \section{Closed orientable Seifert manifolds}\label{sec:closed-seifert}
@@ -649,14 +653,11 @@ normalization. Identify lists under permutations of equal orders and
 simultaneous negation of all residues. There are no further identifications.
 \end{theorem}
 
-For an orientable base these are the coprime powers of periodic monodromy
-described by Hempel \cite[Theorem~4.1, Lemma~4.4 and Proposition~5.1]{Hempel}.
-The power and the multiplier are inverse modulo $d$.
-The description by residues applies also to a nonorientable base.
-Proposition~\ref{prop:nonorientable-example} below explains why the bundle
-description in \cite[Theorems~1.2 and 5.1]{WilkesPublished} needs this
-qualification. We give the comparison of residues directly.
-The proof of Theorem~\ref{thm:closed-genus} occupies Subsections~4.1--4.3 below.
+Among closed orientable Seifert fibre spaces, and hence among all closed orientable three-manifold groups via Wilton and Zalesskii~\cite{WZ}, Wilkes~\cite[Theorems~1.2 and~5.1]{WilkesPublished} proved profinite rigidity whenever the base is non-hyperbolic or $e\neq 0$, and found the residue scaling for hyperbolic bases with $e=0$ by passing to the orientable-base double cover. In Theorem~\ref{thm:closed-genus} we remove the three-manifold restriction on the competing group through the recognition step in Subsection~4.2, using Theorem~\ref{thm:kernel-density} together with~\cite{GoelCoc,GoelNEC}.
+
+We state the $e=0$ ambiguity directly through a single common unit $u\in(\mathbb Z/d\mathbb Z)^\times$ acting on the cone residues because this rule covers orientable and nonorientable bases alike. Over an orientable base, we recover the coprime powers of periodic monodromy described by Hempel~\cite[Theorem~4.1, Lemma~4.4 and Proposition~5.1]{Hempel}, where the power and the multiplier are inverse modulo~$d$. Over a nonorientable base, the index-$2$ base-orientation cover has orientable base and vanishing Euler number~\cite[Proposition~4.1]{WilkesPublished}, so it fibres over the circle with periodic monodromy (compare~\cite[Proposition~4.2]{WilkesPublished}), yet the manifold itself need not fibre over the circle. In Proposition~\ref{prop:nonorientable-example} we exhibit nonisomorphic pairs with finite abelianization, correcting the surface-bundle wording of~\cite[Theorems~1.2 and~5.1]{WilkesPublished}.
+
+We prove Theorem~\ref{thm:closed-genus} across Subsections~4.1--4.3. First we verify exactness of the completed fibre sequence and a short crystallographic lemma (Subsection~4.1). Next we recognize every finitely generated residually finite competitor as a Seifert group across all six geometries (Subsection~4.2), and finally we compare the normalized Seifert invariants directly (Subsection~4.3).
 
 \subsection{The fibre and its topology}
 
@@ -719,7 +720,7 @@ are finite.
 
 \subsection{Recognition of the competing group}
 
-Begin the proof of Theorem~\ref{thm:closed-genus}.
+We begin the proof of Theorem~\ref{thm:closed-genus}.
 Identify any finitely generated residually finite competitor $G$
 with a dense subgroup of $\widehat\Gamma$ via the given isomorphism
 of completions. We use the six geometries listed in
@@ -810,8 +811,7 @@ symbol used below.
 
 In the hyperbolic-base and Nil cases we have obtained an isomorphism
 of profinite extensions preserving the completed fibre and the base
-orientation character. We now compare two such symbols, using primes
-for the target and $h,h'$ for their fibre generators.
+orientation character. Rather than reducing to surface bundles over the circle, we compare the normalized Seifert symbols directly so that orientable and nonorientable bases are treated uniformly. We use primes for the target and $h,h'$ for the fibre generators.
 
 First take orientable bases. The isomorphism of completed base groups
 matches the conjugacy classes of maximal nontrivial finite subgroups,
@@ -965,6 +965,8 @@ Poincar\'e duality gives the rational homology assertion.
 
 \section{Seifert groups with boundary}\label{sec:boundary}
 
+When a compact orientable Seifert three-manifold $M$ has nonempty boundary, the Euler number disappears and distinct manifolds can share the same fundamental group. Wilkes~\cite[Theorems~1.3, 5.8 and~5.9]{WilkesPublished} characterized profinite equivalence up to homeomorphism when peripheral structures are preserved. For the abstract group $\pi_1 M$ without peripheral data, Xu~\cite[\S 8.1 and Corollary~8.3]{Xu} proved profinite rigidity among compact orientable Seifert groups with nonempty boundary. Here we remove the three-manifold assumption on the competitor.
+
 \begin{theorem}\label{thm:boundary}
 Let $M$ be a compact connected orientable Seifert fibred three-manifold
 with nonempty boundary. Its fundamental group is determined by its
@@ -1042,21 +1044,91 @@ applies to $\Pi$ with its regular fibre and base $B$, giving the
 same group.
 \end{proof}
 
+\section{Discussion}\label{sec:discussion}
+
+Our kernel-density argument in Theorem~\ref{thm:kernel-density} rests on two properties of virtually free and hyperbolic surface groups. First, their finite-index covers have linear rank growth $r_0 - 1 - \delta = [P:P_0](r - 1 - \delta)$, which reflects their positive first $L^2$-Betti number. Second, we can count representations into the nonsolvable finite simple quotients $\mathrm{SL}_n(\mathbb F_{2^a})$. Both ingredients change when we pass to hyperbolic three-manifolds, JSJ decompositions along tori, or restricted classes of finite quotients. We list five directions where new ideas are needed.
+
+\begin{conjecture}[Absolute profinite genus of closed orientable graph manifolds]\label{conj:graph-manifolds}
+Let $M$ be a closed orientable graph manifold. Every finitely generated residually finite group $G$ with $\widehat G\cong\widehat{\pi_1 M}$ is isomorphic to the fundamental group of a closed orientable graph manifold. In particular, $\pi_1 M$ has finite absolute profinite genus, coinciding with its relative profinite genus among compact three-manifold groups.
+\end{conjecture}
+
+By Theorem~\ref{thm:boundary}, every bounded Seifert piece in the JSJ decomposition of $M$ is absolutely profinitely rigid. Within three-manifold groups, Wilkes~\cite{WilkesGraph} has already classified profinite equivalence of graph manifolds. To lift that classification to all finitely generated residually finite competitors, we would need to recover the discrete JSJ splitting of $G$ along $\mathbb Z^2$ edge groups from the profinite Bass--Serre tree of $\widehat{\pi_1 M}$.
+
+\begin{conjecture}[Products of rigid Kleinian lattices]\label{conj:kleinian-products}
+Let $\Gamma_1,\dots,\Gamma_s$ be finite-volume hyperbolic three-manifold groups that are individually profinitely rigid in the absolute sense (for example, the arithmetic lattices of Bridson, McReynolds, Reid and Spitler~\cite{BMRS20}). Then every finitely generated residually finite group $G$ with $\widehat G\cong\prod_{j=1}^s\widehat\Gamma_j$ admits a Grothendieck embedding $G\hookrightarrow\prod_{j=1}^s\Gamma_j$. If in addition $G$ is finitely presented, then $G\cong\prod_{j=1}^s\Gamma_j$.
+\end{conjecture}
+
+Two-dimensional hyperbolic groups from the Rips construction admit finitely presented proper Grothendieck pairs~\cite{BG}. By contrast, a finite-volume hyperbolic three-manifold group has no finitely generated infinite-index normal subgroup with non-virtually-cyclic quotient. That blocks the fibre-product construction of finitely presented Grothendieck pairs inside $\prod_{j=1}^s\Gamma_j$, so we expect the same rigidity dichotomy as in Theorem~\ref{thm:products}.
+
+\begin{openquestion}[Kernel density for hyperbolic three-manifold targets]\label{oq:kleinian-density}
+Does Theorem~\ref{thm:kernel-density} extend to continuous epimorphisms $f\colon\widehat G\twoheadrightarrow\widehat\Gamma$ with topologically finitely generated kernel when $\Gamma$ is the fundamental group of a finite-volume hyperbolic three-manifold?
+\end{openquestion}
+
+For a finite-volume hyperbolic three-manifold group $\Gamma$, the first $L^2$-Betti number vanishes, so first Betti numbers of finite covers need not grow linearly with the index. Both the dimension gap in Lemma~\ref{lem:pro-two-detection} and the Betti-number inequality in Theorem~\ref{thm:kernel-density} fail as stated. A positive answer to Open Question~\ref{oq:kleinian-density} would open a direct path to Conjecture~\ref{conj:kleinian-products}.
+
+\begin{openquestion}[Pro-solvable kernel density]\label{oq:prosolvable}
+Does Theorem~\ref{thm:kernel-density} hold when we replace profinite completions by pro-solvable completions $\widehat G^{\mathcal S}$?
+\end{openquestion}
+
+In Lemma~\ref{lem:pro-two-detection}, we count maps into $\mathrm{SL}_n(\mathbb F_{2^a})$ ($n\ge 2$), which are nonsolvable and cannot appear in a pro-solvable completion. A positive answer would match Jaikin-Zapirain's pro-solvable rigidity conjectures for free and surface groups~\cite[Conjectures~2 and~3]{JZ}. By contrast, the finitely presented rigidity of Corollary~\ref{cor:bridson} fails for pro-solvable completions: for $r\ge 2$ and any prime $p\ge 5$, the finite group $Q=\mathrm{SL}_2(\mathbb F_p)$ is two-generated and superperfect ($H_1(Q;\mathbb Z)=H_2(Q;\mathbb Z)=0$), so a fibre product $P=F_r\times_Q F_r\le F_r\times F_r$ is finitely presented and residually finite with $\chi(P)=|Q|(r-1)^2\neq(r-1)^2$, hence $P\not\cong F_r\times F_r$, yet induces an isomorphism $\widehat P^{\mathcal S}\xrightarrow{\sim}\widehat{F_r\times F_r}^{\mathcal S}$.
+
+\begin{openquestion}[Surface-group subdirect products and general subdirect kernels]\label{oq:surface-subdirect}
+Let $D=\prod_{i=1}^s\pi_1(\Sigma_{g_i})$ ($s\ge 3$, $g_i\ge 2$) be a product of closed orientable hyperbolic surface groups, and let $\chi\colon D\to\mathbb Z^m$ restrict to a surjection on each factor. Is $S=\ker\chi$ determined by its finite quotients among residually finite groups of type $\mathrm{FP}_2(\mathbb Q)$, or can inequivalent symplectic orbits on $H_1(\Sigma_{g_i};\mathbb Z)$ for $m\ge 2$ produce profinite genus strictly greater than one? More broadly, which finitely presented full subdirect products of non-elementary Fuchsian groups are profinitely rigid among groups of type $\mathrm{FP}_2(\mathbb Q)$?
+\end{openquestion}
+
+In Theorem~\ref{thm:stallings}, we identify $T_0$ with $S$ using the transitivity of $\operatorname{Aut}(F_r)$ on surjections $F_r\twoheadrightarrow\mathbb Z^m$. When we replace $F_r$ by a closed orientable surface group $\pi_1(\Sigma_g)$ and $m\ge 2$, the mapping class group preserves the symplectic intersection form on $H_1(\Sigma_g;\mathbb Z)$ up to sign. Surjections $\pi_1(\Sigma_g)\twoheadrightarrow\mathbb Z^m$ therefore break into distinct orbits indexed by the induced skew-symmetric form on the dual $(\mathbb Z^m)^*$ (for $m=1$ there is a single orbit by transitivity of $\operatorname{Sp}_{2g}(\mathbb Z)$ on primitive homology classes, whereas distinct orbits arise for $m\ge 2$), and we do not yet know which of these orbits the profinite completion distinguishes (compare the K\"ahler case $m=2$ in~\cite[Theorem~B]{Kahler}).
+
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{BaumslagRoseblade}
+G.~Baumslag and J.~E.~Roseblade,
+\emph{Subgroups of direct products of free groups},
+J. London Math. Soc. (2) \textbf{30} (1984), 44--52,
+\href{https://doi.org/10.1112/jlms/s2-30.1.44}{doi:10.1112/jlms/s2-30.1.44}
+
+\bibitem{Bieri}
+R.~Bieri,
+\emph{Homological Dimension of Discrete Groups},
+Queen Mary College Mathematics Notes, London, 1976.
+
+\bibitem{Bridson}
+M.~R.~Bridson, \emph{Profinite rigidity and free groups},
+in \emph{Mathematics Going Forward}, Lecture Notes in Math.~\textbf{2313},
+Springer, Cham, 2023, pp.~233--240.
+Numbering follows the Oxford manuscript, Conjecture~4.4,
+\url{https://ora.ox.ac.uk/objects/uuid:345e0e5e-ee2a-4bbc-b102-6ffbdb231ad4/files/sfb494960g}
+
 \bibitem{BCR}
 M.~R.~Bridson, M.~D.~E.~Conder and A.~W.~Reid,
 \emph{Determining Fuchsian groups by their finite quotients},
 Israel J. Math. \textbf{214} (2016), 1--41,
-\href{https://doi.org/10.1007/s11856-016-1341-6}{doi:10.1007/s11856-016-1341-6}.
+\href{https://doi.org/10.1007/s11856-016-1341-6}{doi:10.1007/s11856-016-1341-6}
+
+\bibitem{BG}
+M.~R.~Bridson and F.~Grunewald,
+\emph{Grothendieck's problems concerning profinite completions and representations of groups},
+Ann. of Math. (2) \textbf{160} (2004), 359--373,
+\href{https://doi.org/10.4007/annals.2004.160.359}{doi:10.4007/annals.2004.160.359}
 
 \bibitem{BHMS}
 M.~R.~Bridson, J.~Howie, C.~F.~Miller III and H.~Short,
 \emph{On the finite presentation of subdirect products and the nature
 of residually free groups}, arXiv:1205.6175v1 (2012).
+
+\bibitem{BMRS20}
+M.~R.~Bridson, D.~B.~McReynolds, A.~W.~Reid and R.~Spitler,
+\emph{Absolute profinite rigidity and hyperbolic geometry},
+Ann. of Math. (2) \textbf{192} (2020), 679--719,
+\href{https://doi.org/10.4007/annals.2020.192.3.1}{doi:10.4007/annals.2020.192.3.1}
+
+\bibitem{BMRS21}
+M.~R.~Bridson, D.~B.~McReynolds, A.~W.~Reid and R.~Spitler,
+\emph{On the profinite rigidity of triangle groups},
+Bull. Lond. Math. Soc. \textbf{53} (2021), 1849--1862,
+\href{https://doi.org/10.1112/blms.12546}{doi:10.1112/blms.12546}
 
 \bibitem{BRS}
 M.~R.~Bridson, A.~W.~Reid and R.~Spitler,
@@ -1068,15 +1140,9 @@ revised manuscript, 16 February 2025,
 M.~R.~Bridson and H.~Wilton, \emph{Subgroup separability in residually
 free groups}, arXiv:0706.4247v1 (2007).
 
-\bibitem{BoundarySurvey}
-I.~Kapovich and N.~Benakli, \emph{Boundaries of hyperbolic groups},
-arXiv:math/0202286v1 (2002).
-
-\bibitem{Bridson}
-M.~R.~Bridson, \emph{Profinite rigidity and free groups},
-in \emph{Mathematics Going Forward}, 233--240.
-Numbering follows the Oxford manuscript, Conjecture 4.4,
-\url{https://ora.ox.ac.uk/objects/uuid:345e0e5e-ee2a-4bbc-b102-6ffbdb231ad4/files/sfb494960g}
+\bibitem{Platycosms}
+J.~H.~Conway and J.~P.~Rossetti, \emph{Describing the platycosms},
+arXiv:math/0311476v1 (2003).
 
 \bibitem{FM}
 J.~Fruchter and I.~Morales, \emph{Virtual homology of limit groups and
@@ -1085,58 +1151,87 @@ profinite rigidity of direct products}, arXiv:2209.14925v3 (2024).
 \bibitem{GoelCoc}
 D.~Goel, \emph{Finite quotients determine every cocompact Fuchsian group},
 preprint, 18 December 2026,
-\href{https://hexagonmath.org/2612.04106}{Hexagon 2612.04106v1},
-\href{https://doi.org/10.5281/zenodo.25338563}{doi:10.5281/zenodo.25338563}.
+\href{https://hexagonmath.org/2612.04106}{Hexagon 2612.04106v1} \textperiodcentered{}
+\href{https://doi.org/10.5281/zenodo.25338563}{doi:10.5281/zenodo.25338563}
 
 \bibitem{GoelFree}
 D.~Goel, \emph{Remeslennikov's (1976) conjecture proved\textup{;}
 finite quotients uniquely identify free groups},
 preprint, 17 December 2026,
-\href{https://hexagonmath.org/2612.03296}{Hexagon 2612.03296v2},
-\href{https://doi.org/10.5281/zenodo.25317712}{doi:10.5281/zenodo.25317712}.
+\href{https://hexagonmath.org/2612.03296}{Hexagon 2612.03296v2} \textperiodcentered{}
+\href{https://doi.org/10.5281/zenodo.25317712}{doi:10.5281/zenodo.25317712}
 
 \bibitem{GoelNEC}
 D.~Goel, \emph{Finite quotients determine every cocompact hyperbolic triangle
 reflection group}, preprint, 17 December 2026,
-\href{https://hexagonmath.org/2612.04108}{Hexagon 2612.04108v1},
-\href{https://doi.org/10.5281/zenodo.25341101}{doi:10.5281/zenodo.25341101}.
+\href{https://hexagonmath.org/2612.04108}{Hexagon 2612.04108v1} \textperiodcentered{}
+\href{https://doi.org/10.5281/zenodo.25341101}{doi:10.5281/zenodo.25341101}
 
 \bibitem{GoelNonCoc}
 D.~Goel, \emph{Finite quotients identify the modular group and its cousins},
 preprint, 17 December 2026,
-\href{https://hexagonmath.org/2612.04543}{Hexagon 2612.04543v1},
-\href{https://doi.org/10.5281/zenodo.25338508}{doi:10.5281/zenodo.25338508}.
+\href{https://hexagonmath.org/2612.04543}{Hexagon 2612.04543v1} \textperiodcentered{}
+\href{https://doi.org/10.5281/zenodo.25338508}{doi:10.5281/zenodo.25338508}
 
 \bibitem{GoelSurf}
 D.~Goel, \emph{Finite quotients determine every closed surface group},
 preprint, 18 December 2026,
-\href{https://hexagonmath.org/2612.04105}{Hexagon 2612.04105v1},
-\href{https://doi.org/10.5281/zenodo.25323543}{doi:10.5281/zenodo.25323543}.
+\href{https://hexagonmath.org/2612.04105}{Hexagon 2612.04105v1} \textperiodcentered{}
+\href{https://doi.org/10.5281/zenodo.25323543}{doi:10.5281/zenodo.25323543}
+
+\bibitem{Grothendieck}
+A.~Grothendieck,
+\emph{Repr\'esentations lin\'eaires et compactification profinie des groupes discrets},
+Manuscripta Math. \textbf{2} (1970), 375--396,
+\href{https://doi.org/10.1007/BF01719593}{doi:10.1007/BF01719593}
+
+\bibitem{GZ}
+F.~Grunewald and P.~A.~Zalesskii,
+\emph{Genus for groups},
+J. Algebra \textbf{326} (2011), 130--168,
+\href{https://doi.org/10.1016/j.jalgebra.2010.05.018}{doi:10.1016/j.jalgebra.2010.05.018}
 
 \bibitem{Hempel}
 J.~Hempel, \emph{Some 3-manifold groups with the same finite quotients},
 arXiv:1409.3509v2 (2014).
-
-\bibitem{JZ}
-A.~Jaikin-Zapirain,
-\emph{The finite and solvable genus of finitely generated free and surface groups},
-Res. Math. Sci. \textbf{10} (2023), article 44,
-\href{https://doi.org/10.1007/s40687-023-00408-9}{doi:10.1007/s40687-023-00408-9}.
 
 \bibitem{Kahler}
 S.~Hughes, C.~Llosa Isenrich, P.~Py, M.~Stover and S.~Vidussi,
 \emph{Profinite rigidity of K\"ahler groups: Riemann surfaces and
 subdirect products}, arXiv:2501.13761v2 (2026).
 
+\bibitem{JZ}
+A.~Jaikin-Zapirain,
+\emph{The finite and solvable genus of finitely generated free and surface groups},
+Res. Math. Sci. \textbf{10} (2023), article 44,
+\href{https://doi.org/10.1007/s40687-023-00408-9}{doi:10.1007/s40687-023-00408-9}
+
+\bibitem{BoundarySurvey}
+I.~Kapovich and N.~Benakli, \emph{Boundaries of hyperbolic groups},
+arXiv:math/0202286v1 (2002).
+
+\bibitem{Kourovka}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.),
+\emph{Unsolved Problems in Group Theory: The Kourovka Notebook},
+18th ed., Institute of Mathematics, Novosibirsk, 2014, arXiv:1401.0300.
+
 \bibitem{LW}
 S.~Lang and A.~Weil,
 \emph{Number of points of varieties in finite fields},
 Amer. J. Math. \textbf{76} (1954), 819--827,
-\href{https://doi.org/10.2307/2372655}{doi:10.2307/2372655}.
+\href{https://doi.org/10.2307/2372655}{doi:10.2307/2372655}
 
-\bibitem{Platycosms}
-J.~H.~Conway and J.~P.~Rossetti, \emph{Describing the platycosms},
-arXiv:math/0311476v1 (2003).
+\bibitem{PT}
+V.~P.~Platonov and O.~I.~Tavgen',
+\emph{Grothendieck's problem on profinite completions and representations of groups},
+K-Theory \textbf{4} (1990), 89--101,
+\href{https://doi.org/10.1007/BF00534194}{doi:10.1007/BF00534194}
+
+\bibitem{Stallings}
+J.~R.~Stallings,
+\emph{A finitely presented group whose $3$-dimensional integral homology is not finitely generated},
+Amer. J. Math. \textbf{85} (1963), 541--543,
+\href{https://doi.org/10.2307/2373106}{doi:10.2307/2373106}
 
 \bibitem{TaoLW}
 T.~Tao, \emph{Expansion in finite simple groups of Lie type},
@@ -1145,8 +1240,19 @@ author's notes, Chapter 9, Theorem 9.0.3, p.~191,
 
 \bibitem{WilkesPublished}
 G.~Wilkes, \emph{Profinite rigidity for Seifert fibre spaces},
-Geom. Dedicata \textbf{188} (2017), 141--163,
-\href{https://doi.org/10.1007/s10711-016-0209-6}{doi:10.1007/s10711-016-0209-6}. References use the published numbering.
+Geom. Dedicata \textbf{188} (2017), 141--163 (published numbering),
+\href{https://doi.org/10.1007/s10711-016-0209-6}{doi:10.1007/s10711-016-0209-6}
+
+\bibitem{WilkesGraph}
+G.~Wilkes, \emph{Profinite rigidity of graph manifolds and JSJ decompositions of 3-manifolds},
+J. Algebra \textbf{502} (2018), 538--587,
+\href{https://doi.org/10.1016/j.jalgebra.2017.12.039}{doi:10.1016/j.jalgebra.2017.12.039}
+
+\bibitem{WZ}
+H.~Wilton and P.~A.~Zalesskii,
+\emph{Distinguishing geometries using finite quotients},
+Geom. Topol. \textbf{21} (2017), 345--384,
+\href{https://doi.org/10.2140/gt.2017.21.345}{doi:10.2140/gt.2017.21.345}
 
 \bibitem{Xu}
 X.~Xu, \emph{Profinite almost rigidity in 3-manifolds},
