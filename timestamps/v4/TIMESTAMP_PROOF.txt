@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-28 01:04:35 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 4fd1b425c7737dbb00aa19ca1060d0acd861a424f6ccfb6ff15ba0177d7d393c
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-28 01:04:29 UTC (signed by DigiCert, serial 0x29D9722ACB13AB0280BB0F44A48D8D3D; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-28 01:04 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981916 at 2026-12-28 01:32:16 UTC (block hash 00000000000000000000816dd7565ed2e251b3fbd3647e66fdba6fc9b6078206; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 4fd1b425c7737dbb00aa19ca1060d0acd861a424f6ccfb6ff15ba0177d7d393c) at 2026-12-28 01:04:29 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): bridson_conjecture_seifert_profinite_genus_v4.pdf.tsr certifies bridson_conjecture_seifert_profinite_genus_v4.pdf (SHA-256 8406bbd07c52a47d0a29f8fe0e347a0effc6c7247be59d1d4e78bb897304b777) at 2026-12-28 01:04:29 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 4fd1b425c7737dbb00aa19ca1060d0acd861a424f6ccfb6ff15ba0177d7d393c) — Pending Bitcoin confirmation — submitted 2026-12-28 01:04 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): bridson_conjecture_seifert_profinite_genus_v4.pdf.ots certifies bridson_conjecture_seifert_profinite_genus_v4.pdf (SHA-256 8406bbd07c52a47d0a29f8fe0e347a0effc6c7247be59d1d4e78bb897304b777) — Pending Bitcoin confirmation — submitted 2026-12-28 01:04 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 4fd1b425c7737dbb00aa19ca1060d0acd861a424f6ccfb6ff15ba0177d7d393c) — Confirmed in Bitcoin block #981916 at 2026-12-28 01:32:16 UTC (block 00000000000000000000816dd7565ed2e251b3fbd3647e66fdba6fc9b6078206).
+- OpenTimestamps (.ots): bridson_conjecture_seifert_profinite_genus_v4.pdf.ots certifies bridson_conjecture_seifert_profinite_genus_v4.pdf (SHA-256 8406bbd07c52a47d0a29f8fe0e347a0effc6c7247be59d1d4e78bb897304b777) — Confirmed in Bitcoin block #981916 at 2026-12-28 01:32:16 UTC (block 00000000000000000000816dd7565ed2e251b3fbd3647e66fdba6fc9b6078206).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
