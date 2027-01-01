@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-23-000155](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000155&version=1).**
 
-All main theorems of the paper are proved, given cited theorems from the literature (listed below; zero custom Lean axioms).
+All main theorems of the paper are proved, given cited theorems from the literature and three short steps of this paper's own proof (listed below; zero custom Lean axioms).
 
 | Check | What it tells the reader | Result |
 |---|---|---|
